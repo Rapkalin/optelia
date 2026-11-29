@@ -2,7 +2,9 @@
 
 /**
  * Search engines and sharing — no SEO plugin on the site. Title, description
- * and sharing image come from Settings → Configuration. See readme/seo.md.
+ * and sharing image: computed from each page, replaced by its « Référencement
+ * et partage » box when filled; the homepage's in Settings → Configuration.
+ * See readme/seo.md.
  *
  * @package optelya
  */
@@ -128,6 +130,31 @@ function optelya_front_page_title(array $parts): array
 add_filter('document_title_parts', 'optelya_front_page_title');
 
 /**
+ * A value of the page's « Référencement et partage » box (group
+ * optelya_share): written, it replaces the automatic one. The homepage's are
+ * in Settings → Configuration.
+ */
+function optelya_share_field(string $name): mixed
+{
+    return is_singular() && ! is_front_page() ? optelya_field($name, (int) get_queried_object_id()) : null;
+}
+
+/**
+ * The title written in the box, whole: no « – Optelya » added to it.
+ *
+ * @param array<string, string> $parts
+ * @return array<string, string>
+ */
+function optelya_share_title(array $parts): array
+{
+    $title = optelya_text(optelya_share_field('share_title'));
+
+    return $title === '' ? $parts : ['title' => $title];
+}
+// After the automatic titles, before the form's « Erreur : » prefix (inc/contact.php).
+add_filter('document_title_parts', 'optelya_share_title', 15);
+
+/**
  * What the organisation does, in one or two sentences: the homepage's
  * description and the organisation's in the structured data.
  */
@@ -150,8 +177,9 @@ function optelya_meta_description(): string
 
     $postId = (int) get_queried_object_id();
     $listHead = optelya_list_head();
+    $written = optelya_text(optelya_share_field('share_description'));
 
-    return optelya_text(match (true) {
+    return $written !== '' ? $written : optelya_text(match (true) {
         is_singular(OptelyaPostType::Solution->value) => optelya_field('promise', $postId),
         is_singular(OptelyaPostType::Industry->value) => optelya_field('lead', $postId),
         is_singular(OptelyaPostType::Vendor->value) => optelya_field('tagline', $postId),
@@ -161,14 +189,16 @@ function optelya_meta_description(): string
 }
 
 /**
- * The visual of a solution, industry or vendor on its page, the site's
- * sharing image elsewhere, cropped to the size of the previews.
+ * The image of the page's box, else the visual of a solution, industry or
+ * vendor on its page, else the site's sharing image, cropped to the size of
+ * the previews.
  *
  * @return array{url: string, width: int, height: int, alt: string}|null
  */
 function optelya_share_image(): ?array
 {
-    $id = is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value]) ? optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id())) : 0;
+    $id = optelya_attachment_id(optelya_share_field('share_image'));
+    $id = $id > 0 || ! is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value]) ? $id : optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id()));
     $id = $id > 0 ? $id : optelya_attachment_id(optelya_option(OptelyaSetting::ShareImage));
     $source = $id > 0 ? wp_get_attachment_image_src($id, OPTELYA_SHARE_IMAGE_SIZE) : false;
 

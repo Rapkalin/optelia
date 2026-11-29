@@ -1,10 +1,11 @@
 <?php
 
 /**
- * Industry page (template G5): the sector's name as title, its issues and
- * answers, its figures and studies — or, without any study yet, the closest
- * cases. The section titles are written once in Industries → Réglages; the
- * rest comes from the industry. An optional zone left empty is not shown.
+ * Industry page (template G5): the head, then the blocks in the order chosen
+ * in the admin (layouts/industry/): its issues and answers, its figures and
+ * studies — or, without any study yet, the closest cases. The section titles
+ * are written once in Industries → Réglages. An optional block left empty is
+ * not shown.
  *
  * @package optelya
  */
@@ -17,38 +18,32 @@ get_header();
 
 $industryId = (int) get_the_ID();
 $sector = get_the_title($industryId);
-$catalog = optelya_catalog();
+$blocks = optelya_blocks($industryId);
+$studiesBlock = optelya_block($blocks, 'studies') ?? [];
 
 $studies = optelya_studies_where(static fn(array $study): bool => $study['industry'] === $industryId);
 ['figured' => $figured, 'others' => $others] = optelya_split_studies($studies);
-$near = array_values(array_filter(array_map('optelya_study', optelya_ids(optelya_field('near_studies', $industryId)))));
-$video = optelya_video($industryId, $sector);
 $hasStudies = $studies !== [];
+$near = array_values(array_filter(array_map('optelya_study', optelya_ids($studiesBlock['near_studies'] ?? []))));
+$video = optelya_video($studiesBlock, $sector);
 $noStudy = [
-    'title' => optelya_text(optelya_field('no_study_title', $industryId)),
-    'text' => optelya_text(optelya_field('no_study_text', $industryId)),
+    'title' => optelya_text($studiesBlock['no_study_title'] ?? ''),
+    'text' => optelya_text($studiesBlock['no_study_text'] ?? ''),
 ];
-// Studies of the sector, or what stands in for them: the head links to the first of these sections.
-$hasStudiesZone = $hasStudies ? $others !== [] || $video !== null : $near !== [] || $video !== null || $noStudy['title'] !== '';
-$anchoredSection = $figured !== [] ? 'figures' : ($hasStudiesZone ? 'studies' : '');
-$anchorOf = static fn(string $section): string => $section === $anchoredSection ? ' id="' . esc_attr(OptelyaSection::Studies->value) . '"' : '';
 
-$answers = array_map(static function (array $row) use ($catalog): array {
-    $solutions = array_values(array_filter(array_map(static fn(int $id): ?array => $catalog['solutions'][$id] ?? null, optelya_ids($row['solutions'] ?? []))));
-    $products = implode(' · ', array_column($solutions, 'title'));
+// Studies of the sector, or what stands in for them: the head links to the first of these blocks shown.
+$shown = [
+    'figures' => optelya_block($blocks, 'figures') !== null && $figured !== [],
+    'studies' => $studiesBlock !== [] && ($hasStudies ? $others !== [] || $video !== null : $near !== [] || $video !== null || $noStudy['title'] !== ''),
+];
+$anchored = '';
 
-    return [
-        'vendors' => optelya_vendors_named_in($products),
-        'title' => optelya_text($row['title'] ?? ''),
-        'text' => optelya_text($row['text'] ?? ''),
-        'products' => $products,
-        'proof' => optelya_study_proof(optelya_study((int) ($row['proof'] ?? 0))),
-        'link' => $solutions !== [] ? optelya_view_link($solutions[0], OptelyaPostType::Solution) : [],
-    ];
-}, optelya_rows(optelya_field('answers', $industryId)));
-
-$sectionClass = optelya_section_classes();
-$studiesLabel = OptelyaCatalog::studiesLabel(count($studies), $sector, count($figured) + count($others));
+foreach ($blocks as $block) {
+    if ($shown[$block['acf_fc_layout']] ?? false) {
+        $anchored = $block['acf_fc_layout'];
+        break;
+    }
+}
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
@@ -60,61 +55,30 @@ $studiesLabel = OptelyaCatalog::studiesLabel(count($studies), $sector, count($fi
         'primary' => optelya_contact_link(),
         'secondary' => [
             'label' => optelya_catalog_text($hasStudies ? OptelyaCatalogSetting::IndustryStudiesLink : OptelyaCatalogSetting::IndustryNearLink),
-            'url' => $anchoredSection !== '' ? OptelyaSection::Studies->anchor() : '',
+            'url' => $anchored !== '' ? OptelyaSection::Studies->anchor() : '',
             'target' => '',
         ],
         /* translators: %s: sector name */
         'media' => optelya_head_media($industryId, __('Visuel secteur', 'optelya'), sprintf(__('%s — image à fournir', 'optelya'), $sector)),
     ]); ?>
 
-    <?php if ($answers !== []) : ?>
-        <section class="<?php echo esc_attr($sectionClass()); ?>">
-            <div class="section__inner">
-                <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::IndustryIssues, $sector)); ?>
-                <?php get_template_part('components/card-grid', null, ['cards' => $answers]); ?>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <?php if ($figured !== []) : ?>
-        <section<?php echo $anchorOf('figures'); ?> class="<?php echo esc_attr($sectionClass()); ?>">
-            <div class="section__inner">
-                <div class="section__header">
-                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::IndustryFigures, $sector)); ?>
-                    <?php if ($others === []) : ?>
-                        <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($studiesLabel), 'class' => 'text-link']); ?>
-                    <?php endif; ?>
-                </div>
-                <?php get_template_part('components/card-grid', null, ['cards' => optelya_study_cards($figured, false), 'keep_width' => true]); ?>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <?php if ($hasStudiesZone) : ?>
-        <section<?php echo $anchorOf('studies'); ?> class="<?php echo esc_attr($sectionClass()); ?>">
-            <div class="section__inner">
-                <?php if (! $hasStudies) : ?>
-                    <?php get_template_part('components/empty-state', null, $noStudy); ?>
-                    <?php get_template_part('components/card-grid', null, ['cards' => optelya_study_cards($near)]); ?>
-                <?php elseif ($others !== []) : ?>
-                    <div class="section__header">
-                        <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::IndustryStudies, $sector)); ?>
-                        <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($studiesLabel), 'class' => 'text-link']); ?>
-                    </div>
-                    <?php get_template_part('components/card-grid', null, ['cards' => optelya_study_cards($others, false)]); ?>
-                <?php endif; ?>
-                <?php if ($video !== null) : ?>
-                    <?php get_template_part('components/video-card', null, $video); ?>
-                <?php endif; ?>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <?php get_template_part('components/contact-block', null, optelya_contact_args(
-        optelya_text(optelya_field('contact_title', $industryId)),
-        optelya_catalog_text(OptelyaCatalogSetting::IndustryContactTitle),
-        $sector,
-    )); ?>
+    <?php optelya_render_blocks(OptelyaPostType::Industry, $blocks, [
+        'post_id' => $industryId,
+        'name' => $sector,
+        'figured' => $shown['figures'] ? $figured : [],
+        'others' => $others,
+        'has_studies' => $hasStudies,
+        'shows_studies' => $shown['studies'],
+        'near' => $near,
+        'video' => $video,
+        'no_study' => $noStudy,
+        'anchored' => $anchored,
+        // « See every study » once per page: under the other studies when they are shown, under the figures otherwise.
+        'studies_label' => OptelyaCatalog::studiesLabel(count($studies), $sector, count($figured) + count($others)),
+        'figures_link' => ! ($shown['studies'] && $hasStudies && $others !== []),
+        'contact_title' => OptelyaCatalogSetting::IndustryContactTitle,
+        'section_class' => optelya_section_classes(),
+    ]); ?>
 </main>
 
 <?php

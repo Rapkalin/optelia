@@ -3,23 +3,6 @@
     "title": "Solution",
     "fields": [
         {
-            "key": "field_optelya_solution_tab_head",
-            "label": "En-tête",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
             "key": "field_optelya_solution_vendor",
             "label": "Éditeur",
             "name": "vendor",
@@ -153,232 +136,12 @@
             "append": ""
         },
         {
-            "key": "field_optelya_solution_tab_benefits",
-            "label": "Bénéfices",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_solution_benefits",
-            "label": "Ce que le logiciel résout",
-            "name": "benefits",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "Exactement 3 bénéfices.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "block",
-            "pagination": 0,
-            "min": 3,
-            "max": 3,
-            "collapsed": "",
-            "button_label": "Ajouter",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_optelya_solution_benefits_title",
-                    "label": "Titre",
-                    "name": "title",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": 40,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
-                    "key": "field_optelya_solution_benefits_text",
-                    "label": "Texte",
-                    "name": "text",
-                    "aria-label": "",
-                    "type": "textarea",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": 140,
-                    "rows": 2,
-                    "placeholder": "",
-                    "new_lines": ""
-                }
-            ]
-        },
-        {
-            "key": "field_optelya_solution_tab_video",
-            "label": "Démonstration",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_solution_video_file",
-            "label": "Vidéo de démonstration",
-            "name": "video_file",
-            "aria-label": "",
-            "type": "file",
-            "instructions": "Moins de 3 minutes. Chargée seulement si le visiteur clique. Vide : la zone n'apparaît pas.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "library": "all",
-            "min_size": "",
-            "max_size": "",
-            "mime_types": "mp4,webm"
-        },
-        {
-            "key": "field_optelya_solution_video_poster",
-            "label": "Image d'attente",
-            "name": "video_poster",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "preview_size": "medium",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "jpg,jpeg,png,webp"
-        },
-        {
-            "key": "field_optelya_solution_video_duration",
-            "label": "Durée",
-            "name": "video_duration",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Ex. 2 min 30.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_optelya_solution_video_captions",
-            "label": "Sous-titres (VTT)",
-            "name": "video_captions",
-            "aria-label": "",
-            "type": "file",
-            "instructions": "Fichier de sous-titres en français, exigé pour l'accessibilité.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "library": "all",
-            "min_size": "",
-            "max_size": "",
-            "mime_types": "vtt"
-        },
-        {
-            "key": "field_optelya_solution_video_transcript",
-            "label": "Transcription",
-            "name": "video_transcript",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "rows": 4,
-            "placeholder": "",
-            "new_lines": ""
-        },
-        {
-            "key": "field_optelya_solution_tab_proofs",
-            "label": "Preuves",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
             "key": "field_optelya_solution_proofs",
             "label": "Études mises en avant",
             "name": "proofs",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "3 études au plus, de secteurs différents de préférence, avec un chiffre clé. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel.",
+            "instructions": "3 études au plus, de secteurs différents de préférence, avec un chiffre clé : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -404,12 +167,12 @@
             "bidirectional_target": []
         },
         {
-            "key": "field_optelya_solution_applications",
-            "label": "Applications (sans étude)",
-            "name": "applications",
+            "key": "field_optelya_solution_sections",
+            "label": "Blocs de la page",
+            "name": "sections",
             "aria-label": "",
-            "type": "repeater",
-            "instructions": "Affichées à la place des preuves tant qu'aucune étude n'est mise en avant.",
+            "type": "flexible_content",
+            "instructions": "Glissez un bloc pour changer sa place sur la page. Chaque bloc ne figure qu’une fois ; un bloc retiré disparaît de la page. Le fond des blocs alterne seul, selon leur position.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -417,244 +180,440 @@
                 "class": "",
                 "id": ""
             },
-            "layout": "block",
-            "pagination": 0,
-            "min": 0,
-            "max": 3,
-            "collapsed": "",
-            "button_label": "Ajouter",
-            "rows_per_page": 20,
-            "sub_fields": [
+            "layouts": [
                 {
-                    "key": "field_optelya_solution_applications_title",
-                    "label": "Titre",
-                    "name": "title",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
+                    "key": "layout_optelya_solution_benefits",
+                    "name": "benefits",
+                    "label": "Bénéfices",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_benefits",
+                            "label": "Ce que le logiciel résout",
+                            "name": "benefits",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Exactement 3 bénéfices.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 3,
+                            "max": 3,
+                            "collapsed": "",
+                            "button_label": "Ajouter",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_optelya_solution_benefits_title",
+                                    "label": "Titre",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": 40,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": ""
+                                },
+                                {
+                                    "key": "field_optelya_solution_benefits_text",
+                                    "label": "Texte",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": 140,
+                                    "rows": 2,
+                                    "placeholder": "",
+                                    "new_lines": ""
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
                 },
                 {
-                    "key": "field_optelya_solution_applications_text",
-                    "label": "Texte",
-                    "name": "text",
-                    "aria-label": "",
-                    "type": "textarea",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "rows": 2,
-                    "placeholder": "",
-                    "new_lines": ""
+                    "key": "layout_optelya_solution_demo",
+                    "name": "demo",
+                    "label": "Démonstration",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_video",
+                            "label": "Vidéo",
+                            "name": "video_part",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_video"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_solution_proofs",
+                    "name": "proofs",
+                    "label": "Preuves",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_proofs_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Les études de ce bloc se choisissent plus haut, dans « Études mises en avant ». Sans étude, il montre les applications ci-dessous.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_optelya_solution_applications",
+                            "label": "Applications (sans étude)",
+                            "name": "applications",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Affichées à la place des preuves tant qu'aucune étude n'est mise en avant.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 3,
+                            "collapsed": "",
+                            "button_label": "Ajouter",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_optelya_solution_applications_title",
+                                    "label": "Titre",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": ""
+                                },
+                                {
+                                    "key": "field_optelya_solution_applications_text",
+                                    "label": "Texte",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "rows": 2,
+                                    "placeholder": "",
+                                    "new_lines": ""
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_optelya_solution_applications_source",
+                            "label": "Source des applications",
+                            "name": "applications_source",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Ex. « Applications décrites par FunctionBay ».",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_optelya_solution_industries",
+                            "label": "Industries liées",
+                            "name": "industries",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Pastilles sous les applications.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "optelya_industry"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search"
+                            ],
+                            "return_format": "id",
+                            "min": "",
+                            "max": "",
+                            "elements": "",
+                            "bidirectional": 0,
+                            "bidirectional_target": []
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_solution_others",
+                    "name": "others",
+                    "label": "Autres solutions de l’éditeur",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_others_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Ce bloc se remplit seul : les autres solutions publiées du même éditeur, 3 au plus. Il n’apparaît pas si l’éditeur n’en a pas d’autre.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_solution_readers",
+                    "name": "readers",
+                    "label": "Ce qu’Optelya ajoute",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_readers_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Ce bloc se remplit seul : panneaux saisis dans Solutions → Réglages, avec l’ancienneté de l’éditeur.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_solution_details",
+                    "name": "details",
+                    "label": "Détails techniques",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_details",
+                            "label": "Dépliants",
+                            "name": "details",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Vide : la zone n'apparaît pas.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Ajouter",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_optelya_solution_details_title",
+                                    "label": "Titre",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": ""
+                                },
+                                {
+                                    "key": "field_optelya_solution_details_text",
+                                    "label": "Texte",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "rows": 4,
+                                    "placeholder": "",
+                                    "new_lines": ""
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_optelya_solution_datasheet",
+                            "label": "Fiche produit (PDF)",
+                            "name": "datasheet",
+                            "aria-label": "",
+                            "type": "file",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_size": "",
+                            "max_size": "",
+                            "mime_types": "pdf"
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_solution_contact",
+                    "name": "contact",
+                    "label": "Contact",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_solution_contact_title",
+                            "label": "Titre du bloc contact",
+                            "name": "contact_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Vide : celui des réglages (Solutions → Réglages, « Fiche solution »). Introduction, étapes et mention viennent de la section contact de l'accueil.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
                 }
-            ]
-        },
-        {
-            "key": "field_optelya_solution_applications_source",
-            "label": "Source des applications",
-            "name": "applications_source",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Ex. « Applications décrites par FunctionBay ».",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_optelya_solution_industries",
-            "label": "Industries liées",
-            "name": "industries",
-            "aria-label": "",
-            "type": "relationship",
-            "instructions": "Pastilles sous les applications.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "post_type": [
-                "optelya_industry"
             ],
-            "post_status": [
-                "publish"
-            ],
-            "taxonomy": "",
-            "filters": [
-                "search"
-            ],
-            "return_format": "id",
             "min": "",
             "max": "",
-            "elements": "",
-            "bidirectional": 0,
-            "bidirectional_target": []
-        },
-        {
-            "key": "field_optelya_solution_tab_details",
-            "label": "Détails techniques",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_solution_details",
-            "label": "Dépliants",
-            "name": "details",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "Vide : la zone n'apparaît pas.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "block",
-            "pagination": 0,
-            "min": 0,
-            "max": 0,
-            "collapsed": "",
-            "button_label": "Ajouter",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_optelya_solution_details_title",
-                    "label": "Titre",
-                    "name": "title",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
-                    "key": "field_optelya_solution_details_text",
-                    "label": "Texte",
-                    "name": "text",
-                    "aria-label": "",
-                    "type": "textarea",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "rows": 4,
-                    "placeholder": "",
-                    "new_lines": ""
-                }
-            ]
-        },
-        {
-            "key": "field_optelya_solution_datasheet",
-            "label": "Fiche produit (PDF)",
-            "name": "datasheet",
-            "aria-label": "",
-            "type": "file",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "library": "all",
-            "min_size": "",
-            "max_size": "",
-            "mime_types": "pdf"
-        },
-        {
-            "key": "field_optelya_solution_tab_contact",
-            "label": "Contact",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_solution_contact_title",
-            "label": "Titre du bloc contact",
-            "name": "contact_title",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Vide : celui des réglages (Solutions → Réglages, « Fiche solution »). Introduction, étapes et mention viennent de la section contact de l'accueil.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "button_label": "Ajouter un bloc"
         }
     ],
     "location": [

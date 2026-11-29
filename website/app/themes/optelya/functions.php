@@ -34,6 +34,7 @@ require_once __DIR__ . '/inc/editor.php';
 require_once __DIR__ . '/inc/menus.php';
 require_once __DIR__ . '/inc/content-types.php';
 require_once __DIR__ . '/inc/catalog.php';
+require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/roles.php';
 require_once __DIR__ . '/inc/contact.php';
 require_once __DIR__ . '/inc/seed.php';

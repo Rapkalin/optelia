@@ -10,6 +10,31 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.0.0
+
+### Modifié
+
+- **Les fiches solution, éditeur et industrie se construisent par blocs**,
+  comme la page d'accueil : plus d'onglets. En haut, les champs fixes de
+  l'en-tête et de la carte ; en dessous, « Blocs de la page », qu'on glisse
+  pour changer leur ordre, qu'on retire ou qu'on rajoute. Chaque type a ses
+  propres blocs. Le fond alterne seul selon la position.
+- **Le contenu déjà saisi passe dans les blocs au déploiement**, dans l'ordre
+  d'aujourd'hui : les pages publiques ne changent pas.
+- Une nouvelle fiche s'ouvre avec tous ses blocs.
+- Sans bloc Contact sur une fiche, « Parler à un expert » mène au formulaire de
+  l'accueil.
+- Sur une fiche industrie, la vidéo se saisit dans le bloc « Études et
+  vidéo », où elle s'affiche déjà.
+
+### Ajouté
+
+- **Boîte « Référencement et partage »** dans la colonne de droite de chaque
+  fiche et de chaque page (sauf l'accueil) : titre, description et image pour
+  Google et pour l'aperçu d'un lien partagé sur LinkedIn ou Teams.
+  Facultative : vide, la page garde son titre, sa description et son image
+  automatiques.
+
 ## 2.3.1
 
 ### Corrigé

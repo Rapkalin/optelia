@@ -3,23 +3,6 @@
     "title": "Éditeur",
     "fields": [
         {
-            "key": "field_optelya_vendor_tab_head",
-            "label": "En-tête",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
             "key": "field_optelya_vendor_tagline",
             "label": "Positionnement",
             "name": "tagline",
@@ -82,12 +65,12 @@
             "prefix_name": 0
         },
         {
-            "key": "field_optelya_vendor_tab_tools",
-            "label": "Outils",
-            "name": "",
+            "key": "field_optelya_vendor_sections",
+            "label": "Blocs de la page",
+            "name": "sections",
             "aria-label": "",
-            "type": "tab",
-            "instructions": "",
+            "type": "flexible_content",
+            "instructions": "Glissez un bloc pour changer sa place sur la page. Chaque bloc ne figure qu’une fois ; un bloc retiré disparaît de la page. Le fond des blocs alterne seul, selon leur position.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -95,104 +78,177 @@
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_vendor_tools_intro",
-            "label": "Introduction du tableau des outils",
-            "name": "tools_intro",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "Sous « Quel outil … pour quel besoin ? ». La liste des outils se remplit seule (logiciels publiés de l’éditeur).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "rows": 2,
-            "placeholder": "",
-            "new_lines": ""
-        },
-        {
-            "key": "field_optelya_vendor_tab_video",
-            "label": "Démonstration",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_vendor_video",
-            "label": "Vidéo",
-            "name": "video_part",
-            "aria-label": "",
-            "type": "clone",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "clone": [
-                "group_optelya_part_video"
+            "layouts": [
+                {
+                    "key": "layout_optelya_vendor_tools",
+                    "name": "tools",
+                    "label": "Outils",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_vendor_tools_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Ce bloc se remplit seul : la liste des logiciels publiés de l’éditeur, avec leur phrase de carte.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_optelya_vendor_tools_intro",
+                            "label": "Introduction du tableau des outils",
+                            "name": "tools_intro",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Sous « Quel outil … pour quel besoin ? ». La liste des outils se remplit seule (logiciels publiés de l’éditeur).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "placeholder": "",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_vendor_figures",
+                    "name": "figures",
+                    "label": "Études chiffrées",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_vendor_figures_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Ce bloc se remplit seul : les études chiffrées qui citent ses logiciels, 3 au plus. Il n’apparaît pas sans étude chiffrée.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_vendor_demo",
+                    "name": "demo",
+                    "label": "Démonstration",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_vendor_video",
+                            "label": "Vidéo",
+                            "name": "video_part",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_video"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_vendor_readers",
+                    "name": "readers",
+                    "label": "Ce qu’Optelya ajoute",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_vendor_readers_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Ce bloc se remplit seul : panneaux saisis dans Solutions → Réglages, avec l’ancienneté de l’éditeur.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_vendor_contact",
+                    "name": "contact",
+                    "label": "Contact",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_vendor_contact_title",
+                            "label": "Titre du bloc contact",
+                            "name": "contact_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Vide : celui des réglages (fiche éditeur). Introduction, étapes et mention viennent de la section contact de l’accueil.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                }
             ],
-            "display": "seamless",
-            "layout": "block",
-            "prefix_label": 0,
-            "prefix_name": 0
-        },
-        {
-            "key": "field_optelya_vendor_tab_contact",
-            "label": "Contact",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_optelya_vendor_contact_title",
-            "label": "Titre du bloc contact",
-            "name": "contact_title",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Vide : celui des réglages (fiche éditeur). Introduction, étapes et mention viennent de la section contact de l’accueil.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "min": "",
+            "max": "",
+            "button_label": "Ajouter un bloc"
         }
     ],
     "location": [

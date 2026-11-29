@@ -74,12 +74,12 @@ function optelya_seed_catalog(): string
         update_field('vendor', $postIds['vendor'][$solution['vendor']], $postId);
         update_field('promise', $solution['promise'], $postId);
         update_field('card_text', $solution['card_text'], $postId);
-        update_field('benefits', $solution['benefits'], $postId);
+        optelya_seed_write('benefits', $solution['benefits'], $postId);
         update_field('proofs', array_map(static fn(string $slug): int => $postIds['study'][$slug], $solution['proofs']), $postId);
-        update_field('applications', $solution['applications'], $postId);
-        update_field('applications_source', $solution['applications_source'], $postId);
-        update_field('industries', array_map(static fn(string $slug): int => $postIds['industry'][$slug], $solution['industries']), $postId);
-        update_field('details', $solution['details'], $postId);
+        optelya_seed_write('applications', $solution['applications'], $postId);
+        optelya_seed_write('applications_source', $solution['applications_source'], $postId);
+        optelya_seed_write('industries', array_map(static fn(string $slug): int => $postIds['industry'][$slug], $solution['industries']), $postId);
+        optelya_seed_write('details', $solution['details'], $postId);
     }
 
     update_field(OptelyaCatalogSetting::ReadersTitle->value, $data['readers']['title'], 'option');
@@ -243,13 +243,133 @@ function optelya_seed_page_headings(): string
  */
 function optelya_seed_fill(string $selector, mixed $value, int|string $target): bool
 {
-    if (! optelya_seed_is_empty(optelya_field($selector, $target)) || optelya_seed_is_empty($value)) {
+    $blockField = optelya_seed_block_field($selector, $target);
+    $current = $blockField !== null ? acf_get_value($target, $blockField) : optelya_field($selector, $target);
+
+    if (! optelya_seed_is_empty($current) || optelya_seed_is_empty($value)) {
         return false;
     }
 
-    update_field($selector, $value, $target);
+    optelya_seed_write($selector, $value, $target);
 
     return true;
+}
+
+/**
+ * A field of a block, written as it was before 3.0.0 (flat on the content):
+ * optelya_seed_blocks() then moves it into its block, like the content of a
+ * site seeded earlier.
+ */
+function optelya_seed_write(string $selector, mixed $value, int|string $target): void
+{
+    $blockField = optelya_seed_block_field($selector, $target);
+
+    if ($blockField !== null) {
+        acf_update_value($value, $target, $blockField);
+
+        return;
+    }
+
+    update_field($selector, $value, $target);
+}
+
+/**
+ * The field of that name among the blocks of the content's type, or null.
+ *
+ * @return array<string, mixed>|null
+ */
+function optelya_seed_block_field(string $selector, int|string $target): ?array
+{
+    $type = is_int($target) ? OptelyaPostType::tryFrom((string) get_post_type($target)) : null;
+    $field = $type !== null ? optelya_blocks_field($type) : null;
+
+    foreach ($field !== null ? optelya_block_fields($field) : [] as $subField) {
+        if ($subField['name'] === $selector) {
+            return $subField;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Fields of a block, the automatic text (message) left out.
+ *
+ * @param array<string, mixed> $layout
+ * @return list<array<string, mixed>>
+ */
+function optelya_layout_fields(array $layout): array
+{
+    return array_values(array_filter($layout['sub_fields'], static fn(array $subField): bool => $subField['name'] !== ''));
+}
+
+/**
+ * Fields of every block of a type.
+ *
+ * @param array<string, mixed> $field
+ * @return list<array<string, mixed>>
+ */
+function optelya_block_fields(array $field): array
+{
+    return array_merge(...array_map('optelya_layout_fields', $field['layouts']));
+}
+
+/**
+ * Until 3.0.0 the fields of a page lay flat, in tabs. Each content gets its
+ * blocks in the default order — its page looks the same — its fields moved
+ * into them, then the flat copies are removed. A content whose blocks were
+ * already saved is never touched: rerunning changes nothing.
+ */
+function optelya_seed_blocks(): string
+{
+    if (! function_exists('acf_get_value')) {
+        return 'ACF absent : blocs des fiches non posés, ils seront rejoués.';
+    }
+
+    $moved = 0;
+
+    foreach (optelya_block_types() as $type) {
+        $field = optelya_blocks_field($type);
+        $postIds = $field !== null ? get_posts(['post_type' => $type->value, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids']) : [];
+
+        foreach ($postIds as $postId) {
+            $postId = (int) $postId;
+
+            if (metadata_exists('post', $postId, OPTELYA_BLOCKS_FIELD)) {
+                continue;
+            }
+
+            acf_update_value(array_map(static fn(array $layout): array => array_reduce(
+                optelya_layout_fields($layout),
+                static fn(array $row, array $subField): array => $row + [$subField['key'] => acf_get_value($postId, $subField)],
+                ['acf_fc_layout' => $layout['name']],
+            ), $field['layouts']), $postId, $field);
+
+            foreach (optelya_block_fields($field) as $subField) {
+                optelya_delete_flat_field($postId, $subField['name']);
+            }
+
+            $moved++;
+        }
+    }
+
+    return sprintf('Blocs des fiches : %d fiche(s) passée(s) en blocs.', $moved);
+}
+
+/**
+ * The flat copy of a field: its value, its rows (`name_0_title`) and the
+ * references ACF keeps beside them (`_name`). Never `name_source`: only
+ * numbered rows belong to the field.
+ */
+function optelya_delete_flat_field(int $postId, string $name): void
+{
+    $pattern = '/^_?' . preg_quote($name, '/') . '(_\d+_.+)?$/';
+
+    foreach (array_keys((array) get_post_meta($postId)) as $metaKey) {
+        if (preg_match($pattern, (string) $metaKey) === 1) {
+            delete_post_meta($postId, (string) $metaKey);
+        }
+    }
 }
 
 /**
