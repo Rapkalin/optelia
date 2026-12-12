@@ -74,8 +74,10 @@ y est renommé `.htaccess.dist` (voir plus bas).
    dossier de ce nom à n'importe quelle profondeur (incident LCDS : un dossier
    `shared/` du cœur WordPress supprimé) ;
 3. recréation des liens vers `shared/` ;
-4. si WP-CLI tourne avec un PHP ≥ 8.5 : activation des plugins de
-   `shared/plugins/`, contenu initial (`optelya_seed()`, joué une seule fois
+4. si WP-CLI tourne avec un PHP ≥ 8.5 : mise à jour de la base au niveau du
+   cœur livré (`wp core update-db`, sans effet si elle est à jour ; **en
+   échec, le déploiement finit en rouge** après avoir joué les étapes
+   suivantes), activation des plugins de `shared/plugins/`, contenu initial (`optelya_seed()`, joué une seule fois
    par environnement), `wp cache flush`, `wp rewrite flush` et
    `wp rapkalin-cache flush`. WP-CLI est cherché d'abord en `/usr/bin/wp`
    (le phar, celui qui marche à la main : `php8.5 /usr/bin/wp …`), puis par

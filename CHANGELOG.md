@@ -10,6 +10,22 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.0.1
+
+### Modifié
+
+- **Mise à jour de la pile** : WordPress 7.2.0, WP Super Cache 3.1.7, PHP
+  8.5.13 (image Docker locale), Node 26.15, toutes les dépendances PHP et
+  JavaScript à leur dernière version compatible, aucune vulnérabilité connue
+  (`composer audit`, `npm audit`).
+- Aucun changement visible : styles et scripts compilés identiques, octet par
+  octet, à la version précédente ; seule la police IBM Plex Mono est livrée
+  dans sa nouvelle version.
+- **Le déploiement met à jour la base de données de WordPress** quand une
+  nouvelle version du cœur l'exige : plus de message « Mise à jour de la base
+  de données nécessaire » à l'ouverture de l'admin. En cas d'échec, le
+  déploiement passe en rouge et indique la commande à lancer.
+
 ## 3.0.0
 
 ### Modifié
