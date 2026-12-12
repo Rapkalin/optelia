@@ -13,7 +13,7 @@ function optelya_test_template_files(): array
 {
     $files = [];
 
-    foreach (['', 'components/', 'layouts/', 'admin/'] as $directory) {
+    foreach (['', 'components/', 'layouts/', 'layouts/*/', 'admin/'] as $directory) {
         foreach (glob(OPTELYA_THEME_DIR . $directory . '*.php') ?: [] as $file) {
             if ($directory !== '' || ! str_contains((string) file_get_contents($file), "require_once __DIR__ . '/inc/")) {
                 $files[] = $file;

@@ -10,6 +10,47 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.0.1
+
+### Modifié
+
+- **Mise à jour de la pile** : WordPress 7.2.0, WP Super Cache 3.1.7, PHP
+  8.5.13 (image Docker locale), Node 26.15, toutes les dépendances PHP et
+  JavaScript à leur dernière version compatible, aucune vulnérabilité connue
+  (`composer audit`, `npm audit`).
+- Aucun changement visible : styles et scripts compilés identiques, octet par
+  octet, à la version précédente ; seule la police IBM Plex Mono est livrée
+  dans sa nouvelle version.
+- **Le déploiement met à jour la base de données de WordPress** quand une
+  nouvelle version du cœur l'exige : plus de message « Mise à jour de la base
+  de données nécessaire » à l'ouverture de l'admin. En cas d'échec, le
+  déploiement passe en rouge et indique la commande à lancer.
+
+## 3.0.0
+
+### Modifié
+
+- **Les fiches solution, éditeur et industrie se construisent par blocs**,
+  comme la page d'accueil : plus d'onglets. En haut, les champs fixes de
+  l'en-tête et de la carte ; en dessous, « Blocs de la page », qu'on glisse
+  pour changer leur ordre, qu'on retire ou qu'on rajoute. Chaque type a ses
+  propres blocs. Le fond alterne seul selon la position.
+- **Le contenu déjà saisi passe dans les blocs au déploiement**, dans l'ordre
+  d'aujourd'hui : les pages publiques ne changent pas.
+- Une nouvelle fiche s'ouvre avec tous ses blocs.
+- Sans bloc Contact sur une fiche, « Parler à un expert » mène au formulaire de
+  l'accueil.
+- Sur une fiche industrie, la vidéo se saisit dans le bloc « Études et
+  vidéo », où elle s'affiche déjà.
+
+### Ajouté
+
+- **Boîte « Référencement et partage »** dans la colonne de droite de chaque
+  fiche et de chaque page (sauf l'accueil) : titre, description et image pour
+  Google et pour l'aperçu d'un lien partagé sur LinkedIn ou Teams.
+  Facultative : vide, la page garde son titre, sa description et son image
+  automatiques.
+
 ## 2.3.1
 
 ### Corrigé

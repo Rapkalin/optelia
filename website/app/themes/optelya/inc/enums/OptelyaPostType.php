@@ -35,6 +35,20 @@ enum OptelyaPostType: string
     }
 
     /**
+     * Name in the keys of its fields (`field_optelya_solution_…`) and in the
+     * folder of its block templates (layouts/solution/).
+     */
+    public function fieldPrefix(): string
+    {
+        return strtolower($this->name);
+    }
+
+    public function fieldKey(string $name): string
+    {
+        return 'field_optelya_' . $this->fieldPrefix() . '_' . $name;
+    }
+
+    /**
      * The vendors are reached from the solutions: no list of their own.
      */
     public function hasArchive(): bool

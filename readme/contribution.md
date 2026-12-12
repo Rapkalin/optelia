@@ -153,10 +153,52 @@ servent. Changer un libellé ou une consigne dans le composant le change sur
 tous les écrans. Le visuel et la vidéo de l'éditeur et de l'industrie
 reprennent les noms de champs de la solution.
 
-**Champs fixes par type**, pas de contenu flexible : une fiche solution a
-toujours la même structure, dans le même ordre. Un champ facultatif laissé vide
-retire sa zone (vidéo, détails), et le fond alterné se recale
-sur les zones affichées.
+### Une fiche : un en-tête fixe, puis des blocs (3.0.0)
+
+Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
+
+1. **En haut, les champs fixes** : ce que montre l'en-tête (titre principal,
+   promesse ou accroche, visuel) et ce que le site lit **hors de la page** —
+   l'éditeur, la phrase et la preuve de carte, les études mises en avant d'une
+   solution (preuve de sa carte dans la liste). Ils ne bougent pas : le titre
+   principal doit rester en tête, et ACF ne sait pas imposer la position d'un
+   bloc.
+2. **Puis « Blocs de la page »** : un bloc par section, qu'on **glisse** pour
+   changer sa place, qu'on retire ou qu'on rajoute (« Ajouter un bloc »).
+
+**Chaque type a ses propres blocs**, jamais mélangés :
+
+| Type | Blocs, dans l'ordre par défaut |
+| --- | --- |
+| Solution | Bénéfices · Démonstration · Preuves (applications et industries ; les études viennent du champ fixe) · Autres solutions de l'éditeur · Ce qu'Optelya ajoute · Détails techniques · Contact |
+| Éditeur | Outils · Études chiffrées · Démonstration · Ce qu'Optelya ajoute · Contact |
+| Industrie | Vos enjeux, nos réponses · Chiffres du secteur · Études et vidéo · Contact |
+
+- **Chaque bloc ne figure qu'une fois** : certains portent l'ancre que vise un
+  lien (le lien secondaire de l'en-tête, le bouton « Parler à un expert »).
+- **Un bloc automatique** (autres solutions, outils, études chiffrées, « Ce
+  qu'Optelya ajoute ») n'a rien à saisir : on choisit seulement sa place. Le
+  bloc le dit dans l'admin.
+- **Un bloc vide ne s'affiche pas** (pas de vidéo, pas de détail…), et le fond
+  alterné se recale sur les blocs affichés, quel que soit leur ordre : le
+  contributeur ne choisit jamais la couleur.
+- **Une nouvelle fiche s'ouvre avec tous ses blocs**, dans l'ordre par défaut ;
+  une fiche dont on a retiré tous les blocs reste vide.
+- **Sans bloc Contact**, le bouton « Parler à un expert » de l'en-tête mène au
+  formulaire de l'accueil ; le lien secondaire de l'en-tête disparaît si le
+  bloc qu'il vise est retiré.
+
+**Les prochains types de contenu suivent la même règle** (événement, étude…) :
+en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à
+blocs](#ajouter-un-type-à-blocs).
+
+### Référencement et partage d'une page
+
+Dans la **colonne de droite** de chaque fiche (et de chaque page sauf
+l'accueil), la boîte **« Référencement et partage »** : titre, description et
+image pour Google et pour l'aperçu d'un lien partagé (LinkedIn, Teams,
+messageries). **Facultative** : vide, la page garde ses valeurs automatiques —
+voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
 
 **Ce qui est calculé, pas saisi** :
 
@@ -252,6 +294,41 @@ dans un chemin).
 
 `tests/Unit/HomepageLayoutsTest.php` échoue si un layout n'a pas de gabarit, si
 un gabarit n'a pas de layout, ou si une section peut être ajoutée deux fois.
+
+### Ajouter un bloc à une fiche
+
+1. Ajouter le layout au champ `sections` du groupe du type
+   (`acf-json/group_optelya_<type>.json`), `"max": "1"`.
+2. Créer `layouts/<type>/<nom>.php` (ou `layouts/common/<nom>.php` si
+   plusieurs types l'affichent de la même façon). Il reçoit dans `$args` les
+   valeurs calculées par la fiche et ses propres champs sous `block` ; il ne
+   rend rien quand il est vide et prend sa classe de fond par
+   `$context['section_class']()`.
+
+Le gabarit de la fiche (`single-optelya_<type>.php`) rend l'en-tête puis
+`optelya_render_blocks()` (`inc/blocks.php`), qui choisit le fichier par le nom
+du layout, filtré par la liste des fichiers présents.
+
+### Ajouter un type à blocs
+
+Son groupe : les champs fixes sans onglet, puis un champ de contenu flexible
+`sections` de clé `field_optelya_<type>_sections`. L'ajouter à
+`optelya_block_types()`, à la boîte de partage (`group_optelya_share.json`) et
+au jeu de données de `tests/Unit/BlocksTest.php`, qui échoue si un bloc n'a pas
+de gabarit, si un gabarit n'a pas de bloc, si un bloc peut figurer deux fois,
+si le groupe a des onglets ou si la boîte de partage manque.
+
+### Le passage en blocs (3.0.0)
+
+Avant la 3.0.0, les champs d'une fiche étaient à plat, en onglets.
+`optelya_seed_blocks()` (`inc/seed-catalog.php`), appelé par l'amorçage à
+chaque déploiement, range chaque fiche qui n'a pas encore de blocs : tous ses
+blocs dans l'ordre par défaut — la page reste identique —, ses champs déplacés
+dedans, puis les copies à plat supprimées. Une fiche qui a déjà ses blocs n'est
+jamais touchée : le rejouer ne change rien. Vérifié en local : 16 fiches
+converties, rendu identique avant et après, deuxième passage à 0. L'amorçage
+d'un site neuf écrit encore les champs à plat (`optelya_seed_write()`) et
+laisse ce passage les ranger.
 
 ### La garde ACF
 

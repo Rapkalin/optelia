@@ -1,0 +1,115 @@
+{
+    "key": "group_optelya_share",
+    "title": "Référencement et partage",
+    "fields": [
+        {
+            "key": "field_optelya_share_title",
+            "label": "Titre",
+            "name": "share_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Titre dans Google et dans l’aperçu d’un lien partagé (LinkedIn, Teams, messageries). 50 à 60 caractères. Vide : le titre automatique de la page, ex. « Optimus – Noesis Solutions – Optelya ».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 70,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_share_description",
+            "label": "Description",
+            "name": "share_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Texte sous le titre, dans Google et dans l’aperçu. 160 caractères au plus. Vide : la promesse d’une solution, l’introduction d’une industrie, le positionnement d’un éditeur.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 160,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_share_image",
+            "label": "Image",
+            "name": "share_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Aperçu d’un lien partagé, recadré en 1200 × 630 px : garder l’essentiel au centre. Texte alternatif à renseigner dans la médiathèque. Vide : le visuel de la page, sinon l’image de partage du site.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "optelya_solution"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "optelya_vendor"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "optelya_industry"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            },
+            {
+                "param": "page_type",
+                "operator": "!=",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Titre, description et image d’une page pour les moteurs et les aperçus de partage. Facultatifs : vide, la page garde ses valeurs automatiques. L’accueil se règle dans Réglages → Configuration.",
+    "show_in_rest": 0
+}

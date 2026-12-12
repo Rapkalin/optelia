@@ -301,6 +301,7 @@ jobs:
             # déploiement finit en ROUGE pour qu'on le voie (un avertissement
             # vert est passé inaperçu pendant trois versions).
             WP_FAILED=1
+            DB_FAILED=0
             if [ -z "$PHP_BIN" ]; then
               echo "::warning::Aucun PHP >= 8.5 en ligne de commande sur le serveur (défaut : $(php -v 2>/dev/null | head -1)). Activation des plugins, amorçage et purge NON exécutés."
             elif [ -z "$WP_BIN" ]; then
@@ -311,6 +312,13 @@ jobs:
               echo "::warning::WordPress n'est pas encore installé : lancer wp core install (readme/deploiement.md), puis relancer ce déploiement."
             else
               echo "WP-CLI via $WP ($("$WP" --info 2>/dev/null | grep '^PHP version:'))."
+              # Une nouvelle version du cœur peut changer le schéma de la base :
+              # sans cette étape, l'admin bloque sur « Mise à jour de la base de
+              # données nécessaire ». Sans effet quand la base est à jour.
+              if ! "$WP" core update-db; then
+                echo "::error::Mise à jour de la base WordPress en échec. À la main sur le serveur : php8.5 /usr/bin/wp core update-db"
+                DB_FAILED=1
+              fi
               for PLUGIN_DIR in "$ROOT"/shared/plugins/*/; do
                 [ -d "$PLUGIN_DIR" ] && "$WP" plugin activate "$(basename "$PLUGIN_DIR")"
               done
@@ -335,7 +343,7 @@ jobs:
               echo "::error::Release en ligne, mais amorçage et purge non faits. À la main sur le serveur : php8.5 /usr/bin/wp eval 'foreach (optelya_seed() as \$l) { echo \$l, PHP_EOL; }' puis php8.5 /usr/bin/wp rapkalin-cache flush (candidats essayés : $WP_CANDIDATES)."
               exit 1
             fi
-            exit 0
+            exit "$DB_FAILED"
 
       # Seul composer.lock est nécessaire ici (voir l'étape suivante) : on évite
       # de cloner tout le dépôt pour un fichier.

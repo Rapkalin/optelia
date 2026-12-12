@@ -48,14 +48,20 @@ add_action('acf/init', 'optelya_register_catalogue_settings');
 
 /**
  * Pages showing the contact block: the header button then targets the form
- * of the page itself, not the homepage's.
+ * of the page itself, not the homepage's. On the homepage and a page of the
+ * catalogue, only while its contact block is in place.
  */
 function optelya_has_contact_block(): bool
 {
     $builtPages = optelya_built_types();
+    $contact = 'contact';
 
-    // A list of types, never an empty one: WordPress reads [] as « any ».
-    return is_front_page() || ($builtPages !== [] && is_singular($builtPages)) || optelya_current_list() !== null;
+    return match (true) {
+        is_front_page() => optelya_has_block((int) get_option('page_on_front'), $contact),
+        // A list of types, never an empty one: WordPress reads [] as « any ».
+        $builtPages !== [] && is_singular($builtPages) => optelya_has_block((int) get_queried_object_id(), $contact),
+        default => optelya_current_list() !== null,
+    };
 }
 
 /**
@@ -783,14 +789,15 @@ function optelya_head_media(int $postId, string $placeholderLabel, string $place
 }
 
 /**
- * The demonstration video of a page (part « vidéo »), as
+ * The demonstration video of a block (part « vidéo »), as
  * components/video-card.php takes it; null without a video.
  *
+ * @param array<string, mixed> $block
  * @return array<string, string>|null
  */
-function optelya_video(int $postId, string $name): ?array
+function optelya_video(array $block, string $name): ?array
 {
-    $videoId = optelya_attachment_id(optelya_field('video_file', $postId));
+    $videoId = optelya_attachment_id($block['video_file'] ?? null);
 
     if ($videoId <= 0) {
         return null;
@@ -798,14 +805,14 @@ function optelya_video(int $postId, string $name): ?array
 
     return [
         'video_url' => (string) wp_get_attachment_url($videoId),
-        'poster_url' => (string) wp_get_attachment_image_url(optelya_attachment_id(optelya_field('video_poster', $postId)), 'large'),
-        'captions_url' => (string) wp_get_attachment_url(optelya_attachment_id(optelya_field('video_captions', $postId))),
+        'poster_url' => (string) wp_get_attachment_image_url(optelya_attachment_id($block['video_poster'] ?? null), 'large'),
+        'captions_url' => (string) wp_get_attachment_url(optelya_attachment_id($block['video_captions'] ?? null)),
         /* translators: %s: product or vendor name */
         'title' => sprintf(__('Lire la vidéo de démonstration %s', 'optelya'), $name),
         /* translators: %s: product or vendor name */
         'player_label' => sprintf(__('Vidéo de démonstration %s', 'optelya'), $name),
-        'meta' => implode(' · ', array_filter([optelya_text(optelya_field('video_duration', $postId)), __('sous-titres français', 'optelya')])),
-        'transcript' => optelya_text(optelya_field('video_transcript', $postId)),
+        'meta' => implode(' · ', array_filter([optelya_text($block['video_duration'] ?? ''), __('sous-titres français', 'optelya')])),
+        'transcript' => optelya_text($block['video_transcript'] ?? ''),
     ];
 }
 
