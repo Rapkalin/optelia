@@ -10,6 +10,19 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.3.0
+
+### Modifié
+
+- **Les panneaux « Ce qu'Optelya ajoute » se saisissent sur chaque fiche
+  Éditeur**, dans son bloc, et non plus une fois pour toutes dans *Solutions →
+  Réglages*. Une fiche solution peut avoir les siens ; vide, elle montre ceux de
+  son éditeur. Le titre par défaut reste dans les réglages.
+- Au déploiement, les panneaux communs actuels sont recopiés sur chaque fiche
+  éditeur, et sur les solutions sans éditeur : aucune page ne change le jour de
+  la mise en ligne (vérifié sur la copie de la production, 26 fiches sur 26
+  identiques).
+
 ## 3.2.0
 
 ### Ajouté

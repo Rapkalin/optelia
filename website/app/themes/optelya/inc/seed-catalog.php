@@ -17,6 +17,7 @@ const OPTELYA_CARD_TEXTS_SEEDED_OPTION = 'optelya_card_texts_seeded';
 const OPTELYA_CATALOG_PAGES_SEEDED_OPTION = 'optelya_catalog_pages_seeded';
 const OPTELYA_PAGE_HEADINGS_SEEDED_OPTION = 'optelya_page_headings_seeded';
 const OPTELYA_EVENT_SETTINGS_SEEDED_OPTION = 'optelya_event_settings_seeded';
+const OPTELYA_VENDOR_READERS_SEEDED_OPTION = 'optelya_vendor_readers_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
 const OPTELYA_MOVED_SETTINGS = [
@@ -84,11 +85,7 @@ function optelya_seed_catalog(): string
     }
 
     update_field(OptelyaCatalogSetting::ReadersTitle->value, $data['readers']['title'], 'option');
-    update_field(OptelyaCatalogSetting::Readers->value, array_map(static fn(array $panel): array => [
-        'reader' => $panel['reader'],
-        'is_dark' => $panel['is_dark'],
-        'items' => $panel['items'],
-    ], $data['readers']['panels']), 'option');
+    // The panels go to each vendor's page once its blocks exist: optelya_seed_vendor_readers().
 
     update_option(OPTELYA_CATALOG_SEEDED_OPTION, optelya_site_version(), false);
 
@@ -229,6 +226,64 @@ function optelya_seed_event_settings(): string
     update_option(OPTELYA_EVENT_SETTINGS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Réglages des événements posés : %d réglage(s).', $filled);
+}
+
+/**
+ * Until 3.3.0 the « Ce qu'Optelya ajoute » panels were written once, in
+ * Solutions → Réglages. Each vendor's page now has its own: the shared ones
+ * are copied into every vendor's block still without panels, and into a
+ * solution's only when it has no vendor to take them from — no page changes.
+ * On a new site, the panels of the mockups. The shared copy is left in place,
+ * unused.
+ */
+function optelya_seed_vendor_readers(): string
+{
+    if (get_option(OPTELYA_VENDOR_READERS_SEEDED_OPTION)) {
+        return 'Panneaux « Ce qu’Optelya ajoute » des fiches déjà posés sur cet environnement.';
+    }
+
+    $part = function_exists('acf_get_field') ? acf_get_field(OPTELYA_READERS_PART_FIELD) : false;
+
+    if (! is_array($part)) {
+        return 'ACF absent : panneaux des fiches non posés, ils seront rejoués.';
+    }
+
+    // Same field name (readers) on the settings page as in the part: ACF reads the shared rows with it.
+    $panels = acf_get_value('options', $part);
+
+    if (optelya_seed_is_empty($panels)) {
+        update_field(OPTELYA_READERS_PART_FIELD, optelya_seed_catalog_data()['readers']['panels'], 'options');
+        $panels = acf_get_value('options', $part);
+    }
+
+    $filled = 0;
+
+    foreach ([OptelyaPostType::Vendor, OptelyaPostType::Solution] as $type) {
+        $sections = optelya_blocks_field($type);
+        $panelsKey = $type->fieldKey('readers_panels') . '_' . OPTELYA_READERS_PART_FIELD;
+
+        foreach ($sections !== null ? get_posts(['post_type' => $type->value, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids']) : [] as $postId) {
+            $postId = (int) $postId;
+            $vendorId = $type === OptelyaPostType::Solution ? (int) optelya_field('vendor', $postId) : 0;
+            $rows = (array) acf_get_value($postId, $sections);
+
+            foreach ($rows as $index => $row) {
+                $empty = ($row['acf_fc_layout'] ?? '') === 'readers' && optelya_seed_is_empty($row[$panelsKey] ?? null);
+
+                // A solution shows its vendor's panels: it gets its own only without them.
+                if ($empty && ($type === OptelyaPostType::Vendor || optelya_readers([], $vendorId) === [])) {
+                    $rows[$index][$panelsKey] = $panels;
+                    acf_update_value($rows, $postId, $sections);
+                    $filled++;
+                    break;
+                }
+            }
+        }
+    }
+
+    update_option(OPTELYA_VENDOR_READERS_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('Panneaux « Ce qu’Optelya ajoute » recopiés sur %d fiche(s).', $filled);
 }
 
 function optelya_seed_page_headings(): string

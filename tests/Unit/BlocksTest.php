@@ -104,3 +104,14 @@ it('offers the share box on every page made of blocks', function (OptelyaPostTyp
     expect(optelya_test_group('share')['location'])
         ->toContain([['param' => 'post_type', 'operator' => '==', 'value' => $type->value]]);
 })->with('block types');
+
+it('lets each vendor and solution page write its own « Ce qu’Optelya ajoute » panels', function (OptelyaPostType $type) {
+    $readers = array_values(array_filter(optelya_test_blocks_field($type)['layouts'], static fn(array $layout): bool => $layout['name'] === 'readers'))[0];
+
+    expect(array_merge(...array_column($readers['sub_fields'], 'clone')))->toContain('group_optelya_part_readers')
+        ->and(array_column(optelya_test_group('part_readers')['fields'], 'name'))->toBe(['readers'])
+        ->and(array_column(optelya_test_group('solution_settings')['fields'], 'name'))->not->toContain('readers');
+})->with([
+    'solution' => [OptelyaPostType::Solution],
+    'vendor' => [OptelyaPostType::Vendor],
+]);

@@ -214,12 +214,12 @@
                             "append": ""
                         },
                         {
-                            "key": "field_optelya_vendor_readers_message",
-                            "label": "Contenu automatique",
-                            "name": "",
+                            "key": "field_optelya_vendor_readers_panels",
+                            "label": "Panneaux",
+                            "name": "readers_panels",
                             "aria-label": "",
-                            "type": "message",
-                            "instructions": "",
+                            "type": "clone",
+                            "instructions": "Vides : le bloc ne s’affiche pas. Les fiches solution de cet éditeur reprennent ces panneaux, sauf si elles ont les leurs.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -227,9 +227,13 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "message": "Les panneaux se remplissent seuls : ceux saisis dans Solutions → Réglages, avec l’ancienneté de l’éditeur.",
-                            "new_lines": "wpautop",
-                            "esc_html": 0
+                            "clone": [
+                                "group_optelya_part_readers"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",

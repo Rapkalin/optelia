@@ -25,7 +25,7 @@
             "name": "readers_title",
             "aria-label": "",
             "type": "text",
-            "instructions": "Commun aux fiches solution et éditeur, sauf si une fiche a le sien (bloc « Ce qu’Optelya ajoute »). « {nom} » est remplacé par le nom de la fiche.",
+            "instructions": "Titre par défaut du bloc « Ce qu’Optelya ajoute » des fiches solution et éditeur, sauf si une fiche a le sien. « {nom} » est remplacé par le nom de la fiche. Les panneaux se saisissent sur chaque fiche Éditeur.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -38,134 +38,6 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
-        },
-        {
-            "key": "field_optelya_solution_settings_readers",
-            "label": "Panneaux par lecteur",
-            "name": "readers",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "L'ancienneté de l'éditeur (fiche Éditeur) s'ajoute au panneau sombre.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "block",
-            "pagination": 0,
-            "min": 1,
-            "max": 2,
-            "collapsed": "",
-            "button_label": "Ajouter",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_optelya_solution_settings_readers_reader",
-                    "label": "Lecteur",
-                    "name": "reader",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
-                    "key": "field_optelya_solution_settings_readers_is_dark",
-                    "label": "Fond sombre",
-                    "name": "is_dark",
-                    "aria-label": "",
-                    "type": "true_false",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "message": "",
-                    "default_value": 0,
-                    "ui": 1,
-                    "ui_on_text": "",
-                    "ui_off_text": ""
-                },
-                {
-                    "key": "field_optelya_solution_settings_readers_items",
-                    "label": "Apports",
-                    "name": "items",
-                    "aria-label": "",
-                    "type": "repeater",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "layout": "block",
-                    "pagination": 0,
-                    "min": 0,
-                    "max": 0,
-                    "collapsed": "",
-                    "button_label": "Ajouter",
-                    "rows_per_page": 20,
-                    "sub_fields": [
-                        {
-                            "key": "field_optelya_solution_settings_items_title",
-                            "label": "Titre",
-                            "name": "title",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_optelya_solution_settings_items_text",
-                            "label": "Texte",
-                            "name": "text",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        }
-                    ]
-                }
-            ]
         },
         {
             "key": "field_optelya_solution_settings_proofs_heading",

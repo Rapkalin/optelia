@@ -18,7 +18,6 @@ enum OptelyaCatalogSetting: string
 {
     // Solution and vendor pages.
     case ReadersTitle = 'readers_title';
-    case Readers = 'readers';
     case ProofsHeading = 'proofs_heading';
     case DemoHeading = 'demo_heading';
 

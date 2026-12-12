@@ -15,6 +15,8 @@ const OPTELYA_SOLUTION_SETTINGS_PAGE = 'optelya-solution-settings';
 const OPTELYA_ROW_OF_CARDS = 3;
 const OPTELYA_INDUSTRY_SETTINGS_PAGE = 'optelya-industry-settings';
 const OPTELYA_EVENT_SETTINGS_PAGE = 'optelya-event-settings';
+/** The panels of a « Ce qu'Optelya ajoute » block (part group_optelya_part_readers). */
+const OPTELYA_READERS_PART_FIELD = 'field_optelya_part_readers';
 
 /**
  * Texts shared by a list and its pages, under the content type's menu.
@@ -860,7 +862,8 @@ function optelya_contact_args(string $title, string $fallback, string $name = ''
 
 /**
  * Panels by reader (components/reader-panels.php) from their repeater: the
- * homepage's section, and the settings shared by solution and vendor pages.
+ * homepage's section, and the « Ce qu'Optelya ajoute » block of a vendor or
+ * solution page.
  *
  * @return list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}>
  */
@@ -874,14 +877,20 @@ function optelya_reader_panels(mixed $value): array
 }
 
 /**
- * The shared panels, the vendor's seniority added to the dark one.
+ * The panels of a « Ce qu'Optelya ajoute » block: its own, else those of the
+ * vendor's page (a solution without panels), the vendor's seniority added to
+ * the dark one.
  *
+ * @param array<string, mixed> $block
  * @return list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}>
  */
-function optelya_solution_readers(int $vendorId): array
+function optelya_readers(array $block, int $vendorId): array
 {
-    return OptelyaCatalog::readersWithVendor(
-        optelya_reader_panels(optelya_catalog_option(OptelyaCatalogSetting::Readers)),
-        optelya_text(optelya_field('since', $vendorId)),
-    );
+    $panels = optelya_reader_panels($block['readers'] ?? null);
+
+    if ($panels === [] && $vendorId > 0) {
+        $panels = optelya_reader_panels(optelya_block(optelya_blocks($vendorId), 'readers')['readers'] ?? null);
+    }
+
+    return OptelyaCatalog::readersWithVendor($panels, optelya_text(optelya_field('since', $vendorId)));
 }

@@ -44,6 +44,7 @@ function optelya_seed(): array
     $log[] = optelya_seed_page_headings();
     $log[] = optelya_seed_event_settings();
     $log[] = optelya_seed_blocks();
+    $log[] = optelya_seed_vendor_readers();
 
     return $log;
 }

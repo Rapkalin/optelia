@@ -11,7 +11,7 @@ dans le code les chaînes d'interface et le formulaire (voir
 | Adresse qui reçoit les demandes du formulaire de contact, et leurs compteurs par mois | *Contact → Configuration* et *Contact → Tableau de bord* — administrateurs et éditeurs seulement |
 | Liens de l'en-tête et du pied de page, et lesquels sont « bientôt disponibles » | *Apparence → Menus* — voir [Une section pas encore construite](#une-section-pas-encore-construite) |
 | Logiciels, éditeurs, industries, études de cas, enjeux | *Solutions*, *Éditeurs*, *Industries*, *Études de cas* — voir [Le catalogue](#le-catalogue) |
-| Panneaux « Ce qu'Optelya ajoute » communs à toutes les fiches solution et éditeur, et leur titre par défaut | *Solutions → Réglages des solutions* — une fiche peut avoir son propre titre, dans son bloc « Ce qu'Optelya ajoute » |
+| Panneaux « Ce qu'Optelya ajoute » | **Sur chaque fiche Éditeur**, dans son bloc « Ce qu'Optelya ajoute » ; une fiche solution peut avoir les siens, sinon elle reprend ceux de son éditeur. Le titre par défaut reste dans *Solutions → Réglages des solutions* |
 
 Ces trois écrans sont ouverts au rôle **Éditeur Optelya**. Le **Contributeur
 Optelya** gère ses propres pages et médias et *Réglages → Configuration* : ni
@@ -140,7 +140,7 @@ saisit **une fois**, dans le menu du type :
 
 | Écran | Onglets |
 | --- | --- |
-| **Solutions → Réglages** | *Fiches solution et éditeur* (« Ce qu'Optelya ajoute », sections des études et de la démonstration) · *Fiche solution* (lien vers les preuves, titres des sections bénéfices, autres solutions et détails techniques, libellé des industries, lien vers la fiche produit, titre du bloc contact par défaut) · *Liste des solutions* (en-tête, bandeau d'aide, libellé du filtre, section de toutes les solutions, section des éditeurs, titre du bloc contact) · *Fiche éditeur* (lien vers les outils, section des outils, titre du bloc contact par défaut) |
+| **Solutions → Réglages** | *Fiches solution et éditeur* (titre par défaut de « Ce qu'Optelya ajoute », sections des études et de la démonstration) · *Fiche solution* (lien vers les preuves, titres des sections bénéfices, autres solutions et détails techniques, libellé des industries, lien vers la fiche produit, titre du bloc contact par défaut) · *Liste des solutions* (en-tête, bandeau d'aide, libellé du filtre, section de toutes les solutions, section des éditeurs, titre du bloc contact) · *Fiche éditeur* (lien vers les outils, section des outils, titre du bloc contact par défaut) |
 | **Industries → Réglages** | *Liste des industries* (en-tête, section des secteurs, bandeau, titre du bloc contact) · *Fiche industrie* (liens de l'en-tête, titres des sections, titre du bloc contact par défaut) |
 | **Événements → Réglages** | *Agenda* (en-tête, sections « à venir » et « passés », message sans événement, bouton vers tous les événements, titre du bloc contact) · *Tous les événements* (en-tête) · *Fiche événement* (programme jour par jour, inscription sur le site, inscription chez l'organisateur, inscriptions closes, événement terminé, autres événements, titre du bloc contact) |
 
@@ -185,8 +185,9 @@ Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
   lien (le lien secondaire de l'en-tête, le bouton « Parler à un expert »).
 - **Un bloc automatique** (autres solutions, outils, études chiffrées) n'a
   rien à saisir : on choisit seulement sa place. Le bloc le dit dans l'admin.
-  « Ce qu'Optelya ajoute » montre les panneaux communs, mais son titre peut
-  être propre à la fiche (vide : le titre commun).
+  « Ce qu'Optelya ajoute » se saisit sur la fiche Éditeur (titre et
+  panneaux) ; une fiche solution peut avoir les siens, sinon elle montre ceux
+  de son éditeur (3.3.0). Vide partout, le bloc ne s'affiche pas.
 - **Un bloc vide ne s'affiche pas** (pas de vidéo, pas de détail…), et le fond
   alterné se recale sur les blocs affichés, quel que soit leur ordre : le
   contributeur ne choisit jamais la couleur.

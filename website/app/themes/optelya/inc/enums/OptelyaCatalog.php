@@ -150,9 +150,9 @@ final class OptelyaCatalog
     }
 
     /**
-     * The reader panels shared by every solution, with the vendor's seniority
-     * second in the first dark panel (the technical director's), as in the
-     * mockup.
+     * The reader panels of a vendor or solution page, with the vendor's
+     * seniority second in the first dark panel (the technical director's), as
+     * in the mockup.
      *
      * @param list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}> $panels
      *
