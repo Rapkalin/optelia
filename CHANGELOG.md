@@ -10,6 +10,21 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.1.0
+
+### Ajouté
+
+- **Le titre du bloc « Ce qu'Optelya ajoute » se saisit fiche par fiche**,
+  sur les fiches solution et éditeur, dans le bloc lui-même. Vide, la fiche
+  garde le titre commun de *Solutions → Réglages*, où « {nom} » est désormais
+  remplacé par le nom de la fiche.
+
+### Corrigé
+
+- **La page d'une étude de cas répond « page introuvable »** tant que son
+  gabarit n'existe pas : elle affichait une page presque vide, avec son seul
+  titre. Il en va de même pour tout type de contenu sans gabarit.
+
 ## 3.0.1
 
 ### Modifié

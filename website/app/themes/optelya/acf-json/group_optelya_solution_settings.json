@@ -25,7 +25,7 @@
             "name": "readers_title",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Commun aux fiches solution et éditeur, sauf si une fiche a le sien (bloc « Ce qu’Optelya ajoute »). « {nom} » est remplacé par le nom de la fiche.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {

@@ -842,7 +842,7 @@ function optelya_section_classes(bool $startOnBand = false): Closure
  */
 function optelya_contact_args(string $title, string $fallback, string $name = ''): array
 {
-    return ['title' => $title !== '' ? $title : OptelyaCatalog::withName($fallback, $name)] + optelya_contact_texts();
+    return ['title' => OptelyaCatalog::ownOrSharedTitle($title, $fallback, $name)] + optelya_contact_texts();
 }
 
 /**

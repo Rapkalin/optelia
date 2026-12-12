@@ -60,6 +60,11 @@ it('puts the name of the page in a heading written for every page', function ():
         ->and(OptelyaCatalog::withName('Vos enjeux, nos réponses', 'Sigmetrix'))->toBe('Vos enjeux, nos réponses');
 });
 
+it('keeps the title typed on a page as is, else names the page in the shared one', function (): void {
+    expect(OptelyaCatalog::ownOrSharedTitle('Pourquoi Optelya pour Optimus', 'Ce qu’Optelya ajoute à {nom}', 'Optimus'))->toBe('Pourquoi Optelya pour Optimus')
+        ->and(OptelyaCatalog::ownOrSharedTitle('', 'Ce qu’Optelya ajoute à {nom}', 'Optimus'))->toBe('Ce qu’Optelya ajoute à Optimus');
+});
+
 it('proves a product by its first figure, else by its number of studies from 3 on', function (): void {
     $figure = ['figure' => '−17 %', 'label' => 'de masse'];
 

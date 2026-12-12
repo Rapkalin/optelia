@@ -15,8 +15,9 @@ if (! defined('ABSPATH')) {
 
 /**
  * Pages, and the content types whose page is built (optelya_built_types()):
- * indexed and in the sitemap. A type without template yet (studies) and its
- * list answer `noindex`; shipping the template is enough to index it.
+ * indexed and in the sitemap. A type without template yet (studies) answers
+ * 404, page and list (optelya_refuse_unused_pages()); shipping the template
+ * is enough to show and index it.
  *
  * @return list<string>
  */
@@ -300,19 +301,23 @@ add_filter('wp_sitemaps_taxonomies', '__return_empty_array');
  * they only duplicate or thin out its content (SEO audit, 05/11/2026). So do
  * the « pages » of the homepage (/page/2/) and of the lists, copies of them
  * (SEO audit, 08/11/2026): a list shows all its content on one page. A list
- * not shown (no template yet, nothing published) answers 404 too.
+ * not shown (no template yet, nothing published) answers 404 too, and so does
+ * the page of a content type without template: WordPress showed a bare page
+ * with its title alone (a case study, 12/12/2026).
  */
-function optelya_refuse_unused_archives(): void
+function optelya_refuse_unused_pages(): void
 {
     $hiddenList = is_post_type_archive() && optelya_current_list() === null;
+    $type = is_singular() ? OptelyaPostType::tryFrom((string) get_post_type()) : null;
+    $unbuiltPage = $type !== null && ! optelya_is_built($type);
 
-    if (! ($hiddenList || is_date() || is_category() || is_tag() || is_attachment() || is_feed() || ((is_front_page() || is_post_type_archive()) && is_paged()))) {
+    if (! ($hiddenList || $unbuiltPage || is_date() || is_category() || is_tag() || is_attachment() || is_feed() || ((is_front_page() || is_post_type_archive()) && is_paged()))) {
         return;
     }
 
     optelya_force_404();
 }
-add_action('template_redirect', 'optelya_refuse_unused_archives', 1);
+add_action('template_redirect', 'optelya_refuse_unused_pages', 1);
 
 function optelya_remove_feed_links(): void
 {

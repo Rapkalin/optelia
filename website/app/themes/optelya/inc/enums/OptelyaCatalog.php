@@ -29,6 +29,12 @@ final class OptelyaCatalog
         return str_replace([self::NAME_TOKEN, self::VENDOR_TOKEN], [$name, $vendor], $text);
     }
 
+    /** A block's title: the one typed on the page as is, else the shared one with the page's name. */
+    public static function ownOrSharedTitle(string $own, string $shared, string $name): string
+    {
+        return $own !== '' ? $own : self::withName($shared, $name);
+    }
+
     /**
      * The proof line of a product card: the figure of its first figured study,
      * otherwise its number of studies when it says something (3 or more).

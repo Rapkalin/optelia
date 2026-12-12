@@ -11,7 +11,7 @@ dans le code les chaînes d'interface et le formulaire (voir
 | Adresse qui reçoit les demandes du formulaire de contact, et leurs compteurs par mois | *Contact → Configuration* et *Contact → Tableau de bord* — administrateurs et éditeurs seulement |
 | Liens de l'en-tête et du pied de page, et lesquels sont « bientôt disponibles » | *Apparence → Menus* — voir [Une section pas encore construite](#une-section-pas-encore-construite) |
 | Logiciels, éditeurs, industries, études de cas, enjeux | *Solutions*, *Éditeurs*, *Industries*, *Études de cas* — voir [Le catalogue](#le-catalogue) |
-| Titre et panneaux « Ce qu'Optelya ajoute » communs à toutes les fiches solution | *Solutions → Réglages des solutions* |
+| Panneaux « Ce qu'Optelya ajoute » communs à toutes les fiches solution et éditeur, et leur titre par défaut | *Solutions → Réglages des solutions* — une fiche peut avoir son propre titre, dans son bloc « Ce qu'Optelya ajoute » |
 
 Ces trois écrans sont ouverts au rôle **Éditeur Optelya**. Le **Contributeur
 Optelya** gère ses propres pages et médias et *Réglages → Configuration* : ni
@@ -176,9 +176,10 @@ Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
 
 - **Chaque bloc ne figure qu'une fois** : certains portent l'ancre que vise un
   lien (le lien secondaire de l'en-tête, le bouton « Parler à un expert »).
-- **Un bloc automatique** (autres solutions, outils, études chiffrées, « Ce
-  qu'Optelya ajoute ») n'a rien à saisir : on choisit seulement sa place. Le
-  bloc le dit dans l'admin.
+- **Un bloc automatique** (autres solutions, outils, études chiffrées) n'a
+  rien à saisir : on choisit seulement sa place. Le bloc le dit dans l'admin.
+  « Ce qu'Optelya ajoute » montre les panneaux communs, mais son titre peut
+  être propre à la fiche (vide : le titre commun).
 - **Un bloc vide ne s'affiche pas** (pas de vidéo, pas de détail…), et le fond
   alterné se recale sur les blocs affichés, quel que soit leur ordre : le
   contributeur ne choisit jamais la couleur.

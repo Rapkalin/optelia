@@ -194,6 +194,26 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_optelya_vendor_readers_title",
+                            "label": "Titre du bloc",
+                            "name": "readers_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Vide : le titre commun (Solutions → Réglages, onglet « Fiches solution et éditeur »).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
                             "key": "field_optelya_vendor_readers_message",
                             "label": "Contenu automatique",
                             "name": "",
@@ -207,7 +227,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "message": "Ce bloc se remplit seul : panneaux saisis dans Solutions → Réglages, avec l’ancienneté de l’éditeur.",
+                            "message": "Les panneaux se remplissent seuls : ceux saisis dans Solutions → Réglages, avec l’ancienneté de l’éditeur.",
                             "new_lines": "wpautop",
                             "esc_html": 0
                         }
