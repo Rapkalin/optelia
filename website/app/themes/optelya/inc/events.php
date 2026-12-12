@@ -1,0 +1,394 @@
+<?php
+
+/**
+ * Events: the agenda (G11), every event year by year (G13) and an event's
+ * page (G12). Dates and their wording: OptelyaEvent, without WordPress.
+ * The events are read from the cached catalogue (optelya_catalog()).
+ *
+ * @package optelya
+ */
+
+if (! defined('ABSPATH')) {
+    exit;
+}
+
+/** Query variable of the page of every event (/evenements/tous/). */
+const OPTELYA_ALL_EVENTS_VAR = 'optelya_all_events';
+const OPTELYA_ALL_EVENTS_PATH = 'tous';
+
+function optelya_register_all_events_page(): void
+{
+    add_rewrite_rule(
+        '^' . OptelyaPostType::Event->slug() . '/' . OPTELYA_ALL_EVENTS_PATH . '/?$',
+        'index.php?post_type=' . OptelyaPostType::Event->value . '&' . OPTELYA_ALL_EVENTS_VAR . '=1',
+        'top',
+    );
+}
+add_action('init', 'optelya_register_all_events_page');
+
+/**
+ * @param list<string> $vars
+ * @return list<string>
+ */
+function optelya_all_events_query_vars(array $vars): array
+{
+    return [...$vars, OPTELYA_ALL_EVENTS_VAR, OptelyaEvent::YEAR_PARAMETER];
+}
+add_filter('query_vars', 'optelya_all_events_query_vars');
+
+function optelya_now(): DateTimeImmutable
+{
+    return new DateTimeImmutable('now', new DateTimeZone(OptelyaEvent::TIMEZONE));
+}
+
+/**
+ * Every published event, from the first to start.
+ *
+ * @return list<array<string, mixed>> See optelya_catalog()['events'].
+ */
+function optelya_events(): array
+{
+    $events = array_values(optelya_catalog()['events']);
+    usort($events, static fn(array $a, array $b): int => OptelyaEvent::startsAt($a['days']) <=> OptelyaEvent::startsAt($b['days']));
+
+    return $events;
+}
+
+/**
+ * The agenda: the events not over yet, the next one first.
+ *
+ * @return list<array<string, mixed>>
+ */
+function optelya_upcoming_events(): array
+{
+    $now = optelya_now();
+
+    return array_values(array_filter(optelya_events(), static fn(array $event): bool => ! OptelyaEvent::isPast($event['days'], $now)));
+}
+
+/**
+ * The events over, the latest first.
+ *
+ * @return list<array<string, mixed>>
+ */
+function optelya_past_events(): array
+{
+    $now = optelya_now();
+
+    return array_reverse(array_values(array_filter(optelya_events(), static fn(array $event): bool => OptelyaEvent::isPast($event['days'], $now))));
+}
+
+/**
+ * The years with an event, the latest first.
+ *
+ * @return list<int>
+ */
+function optelya_event_years(): array
+{
+    $years = array_values(array_unique(array_map(static fn(array $event): int => OptelyaEvent::year($event['days']), optelya_events())));
+    rsort($years);
+
+    return $years;
+}
+
+function optelya_is_all_events(): bool
+{
+    return is_post_type_archive(OptelyaPostType::Event->value) && get_query_var(OPTELYA_ALL_EVENTS_VAR) !== '';
+}
+
+/** The year shown without parameter: the current one, else the latest with an event. */
+function optelya_default_events_year(): int
+{
+    $years = optelya_event_years();
+    $current = (int) optelya_now()->format('Y');
+
+    return in_array($current, $years, true) ? $current : ($years[0] ?? 0);
+}
+
+/** The year shown on the page of every event; 0 when the year asked has none. */
+function optelya_all_events_year(): int
+{
+    $asked = get_query_var(OptelyaEvent::YEAR_PARAMETER);
+    // ?annee[]=… arrives as an array.
+    $asked = is_string($asked) ? $asked : '-';
+
+    if ($asked === '') {
+        return optelya_default_events_year();
+    }
+
+    return ctype_digit($asked) && in_array((int) $asked, optelya_event_years(), true) ? (int) $asked : 0;
+}
+
+/**
+ * Address of the page of every event; the default year has no parameter, so
+ * one page has one address.
+ */
+function optelya_all_events_url(int $year = 0): string
+{
+    $url = trailingslashit((string) get_post_type_archive_link(OptelyaPostType::Event->value)) . OPTELYA_ALL_EVENTS_PATH . '/';
+
+    return $year === 0 || $year === optelya_default_events_year() ? $url : add_query_arg(OptelyaEvent::YEAR_PARAMETER, $year, $url);
+}
+
+/**
+ * The events of a year, the latest first.
+ *
+ * @return list<array<string, mixed>>
+ */
+function optelya_events_of_year(int $year): array
+{
+    return array_reverse(array_values(array_filter(optelya_events(), static fn(array $event): bool => OptelyaEvent::year($event['days']) === $year)));
+}
+
+/** A year without event, or a page of every event without any, answers 404. */
+function optelya_refuse_unknown_year(): void
+{
+    if (optelya_is_all_events() && optelya_all_events_year() === 0) {
+        optelya_force_404();
+    }
+}
+add_action('template_redirect', 'optelya_refuse_unknown_year', 2);
+
+/**
+ * The event of the current page, as the catalogue has it; empty while not
+ * published (a preview).
+ *
+ * @return array<string, mixed>
+ */
+function optelya_current_event(): array
+{
+    $id = (int) get_queried_object_id();
+
+    return optelya_catalog()['events'][$id] ?? ['id' => $id, 'title' => get_the_title($id), 'url' => (string) get_permalink($id)] + optelya_event_fields($id);
+}
+
+/**
+ * The fields of an event, as the catalogue keeps them.
+ *
+ * @return array{type: string, lead: string, vendor: int, tags: list<string>, days: list<array{date: string, start: string, end: string, label: string}>, place: string, place_details: string, registration: string, registration_url: string, organizer: string, deadline: string}
+ */
+function optelya_event_fields(int $id): array
+{
+    $text = static fn(string $name): string => optelya_text(optelya_field($name, $id));
+    $tags = get_the_terms($id, OptelyaTaxonomy::EventTag->value);
+
+    return [
+        'type' => $text('type'),
+        'lead' => $text('lead'),
+        'vendor' => (int) optelya_field('vendor', $id),
+        'tags' => is_array($tags) ? array_values(array_map(static fn(WP_Term $term): string => $term->name, $tags)) : [],
+        'days' => OptelyaEvent::days(optelya_field('days', $id)),
+        'place' => $text('place'),
+        'place_details' => $text('place_details'),
+        'registration' => $text('registration'),
+        'registration_url' => $text('registration_url'),
+        'organizer' => $text('organizer'),
+        'deadline' => $text('deadline'),
+    ];
+}
+
+/** An event page without any valid day has nothing to show: 404. */
+function optelya_refuse_undated_event(): void
+{
+    if (is_singular(OptelyaPostType::Event->value) && optelya_current_event()['days'] === []) {
+        optelya_force_404();
+    }
+}
+add_action('template_redirect', 'optelya_refuse_undated_event', 2);
+
+/**
+ * An event's state (open, closed, over) is read at the time of the visit: the
+ * page cache would keep « S'inscrire » for hours after the deadline. Events
+ * pages are not cached; the catalogue behind them still is.
+ */
+function optelya_do_not_cache_events(): void
+{
+    if ((is_post_type_archive(OptelyaPostType::Event->value) || is_singular(OptelyaPostType::Event->value)) && ! defined('DONOTCACHEPAGE')) {
+        define('DONOTCACHEPAGE', true);
+    }
+}
+add_action('template_redirect', 'optelya_do_not_cache_events');
+
+/**
+ * Each day ends after it starts: a day typed otherwise is refused on saving,
+ * not dropped silently (the event would answer 404).
+ */
+function optelya_validate_event_days(mixed $valid, mixed $value): mixed
+{
+    if ($valid !== true || ! is_array($value)) {
+        return $valid;
+    }
+
+    foreach ($value as $row) {
+        $start = (string) ($row['field_optelya_event_day_start'] ?? '');
+        $end = (string) ($row['field_optelya_event_day_end'] ?? '');
+
+        if ($start !== '' && $end !== '' && $end <= $start) {
+            return __('Chaque journée doit finir après son début (heure de Paris, le même jour).', 'optelya');
+        }
+    }
+
+    return $valid;
+}
+add_filter('acf/validate_value/key=field_optelya_event_days', 'optelya_validate_event_days', 10, 2);
+
+/**
+ * @param array<string, mixed> $event
+ */
+function optelya_event_state(array $event): OptelyaEventState
+{
+    return OptelyaEvent::state($event['days'], $event['registration'], $event['deadline'], optelya_now());
+}
+
+/**
+ * Name of the vendor an event is about, '' without one.
+ *
+ * @param array<string, mixed> $event
+ */
+function optelya_event_vendor(array $event): string
+{
+    return (string) (optelya_catalog()['vendors'][$event['vendor']]['title'] ?? '');
+}
+
+/**
+ * Who takes the registrations of an event registered elsewhere: the name
+ * typed, else its vendor.
+ *
+ * @param array<string, mixed> $event
+ */
+function optelya_event_organizer(array $event): string
+{
+    $organizer = $event['organizer'] !== '' ? $event['organizer'] : optelya_event_vendor($event);
+
+    return $organizer !== '' ? $organizer : __('l’organisateur', 'optelya');
+}
+
+/**
+ * « S'inscrire sur le site de FunctionBay », the external registration link.
+ *
+ * @param array<string, mixed> $event
+ * @return array{label: string, url: string, target: string}
+ */
+function optelya_event_external_link(array $event): array
+{
+    return [
+        /* translators: %s: organiser of the event */
+        'label' => sprintf(__('S’inscrire sur le site de %s', 'optelya'), optelya_event_organizer($event)),
+        'url' => $event['registration_url'],
+        'target' => '_blank',
+    ];
+}
+
+/**
+ * An event as components/card.php takes it. Away from the agenda its date
+ * comes first; an event over is not linked (27/11/2026, decision 25).
+ *
+ * @param array<string, mixed> $event
+ * @return array<string, mixed>
+ */
+function optelya_event_card(array $event, bool $dated): array
+{
+    $state = optelya_event_state($event);
+    $deadline = OptelyaEvent::deadlineText($event['deadline']);
+    $card = [
+        'vendors' => [optelya_event_vendor($event)],
+        'tags' => $event['tags'],
+        'when' => OptelyaEvent::when($event['days'], $event['place'], $dated),
+        'eyebrow' => $event['type'],
+        'title' => $event['title'],
+        'text' => $event['lead'],
+    ];
+
+    return $state === OptelyaEventState::Ended ? $card : $card + [
+        'status' => match ($state) {
+            /* translators: %s: organiser of the event */
+            OptelyaEventState::External => sprintf(__('Inscription sur le site de %s', 'optelya'), optelya_event_organizer($event)),
+            OptelyaEventState::Closed => __('Inscriptions closes', 'optelya'),
+            default => '',
+        },
+        /* translators: %s: last day to register, « mardi 8 décembre » */
+        'source' => $state === OptelyaEventState::Open && $deadline !== '' ? sprintf(__('Inscriptions jusqu’au %s', 'optelya'), $deadline) : '',
+        'link' => [
+            'label' => $state === OptelyaEventState::Open ? __('S’inscrire', 'optelya') : __('Voir l’événement', 'optelya'),
+            'url' => $event['url'],
+            'target' => '',
+        ],
+    ];
+}
+
+/**
+ * The agenda's timeline: each event under its date.
+ *
+ * @param list<array<string, mixed>> $events
+ * @return list<array<string, mixed>>
+ */
+function optelya_timeline_items(array $events): array
+{
+    return array_map(static fn(array $event): array => [
+        'datetime' => OptelyaEvent::startsAt($event['days'])->format('Y-m-d\TH:i'),
+        'badge' => OptelyaEvent::badge($event['days']),
+        'card' => optelya_event_card($event, false),
+    ], $events);
+}
+
+/**
+ * Key facts of an event's page (components/key-facts.php).
+ *
+ * @param array<string, mixed> $event
+ * @return list<array{term: string, detail: string}>
+ */
+function optelya_event_facts(array $event): array
+{
+    $days = $event['days'];
+    $hours = OptelyaEvent::hours($days);
+    $deadline = OptelyaEvent::deadlineText($event['deadline']);
+
+    return [
+        ['term' => count($days) > 1 ? __('Dates', 'optelya') : __('Date', 'optelya'), 'detail' => OptelyaEvent::dateText($days)],
+        [
+            'term' => __('Horaires', 'optelya'),
+            /* translators: %s: « 11 h – 11 h 45 » */
+            'detail' => $hours !== '' ? sprintf(__('%s (heure de Paris)', 'optelya'), $hours) : __('Selon le jour : voir le programme ci-dessous', 'optelya'),
+        ],
+        ['term' => __('Lieu', 'optelya'), 'detail' => implode(' · ', array_filter([$event['place'], $event['place_details']]))],
+        [
+            'term' => __('Inscriptions', 'optelya'),
+            'detail' => match (optelya_event_state($event)) {
+                /* translators: %s: organiser of the event */
+                OptelyaEventState::External => sprintf(__('Sur le site de %s', 'optelya'), optelya_event_organizer($event)),
+                /* translators: %s: last day to register */
+                OptelyaEventState::Open => $deadline !== '' ? sprintf(__('Jusqu’au %s', 'optelya'), $deadline) : __('Jusqu’au début de l’événement', 'optelya'),
+                OptelyaEventState::Closed => __('Closes', 'optelya'),
+                OptelyaEventState::Ended => __('Événement terminé', 'optelya'),
+            },
+        ],
+    ];
+}
+
+/**
+ * One row per day, for an event on several days (components/schedule.php).
+ *
+ * @param array<string, mixed> $event
+ * @return list<array{day: string, start: string, end: string, start_time: string, end_time: string, label: string}>
+ */
+function optelya_event_schedule(array $event): array
+{
+    return count($event['days']) < 2 ? [] : array_map(static fn(array $day): array => [
+        'day' => mb_ucfirst(OptelyaEvent::longDate(new DateTimeImmutable($day['date'], new DateTimeZone(OptelyaEvent::TIMEZONE)))),
+        'start' => OptelyaEvent::hour($day['start']),
+        'end' => OptelyaEvent::hour($day['end']),
+        'start_time' => $day['date'] . 'T' . $day['start'],
+        'end_time' => $day['date'] . 'T' . $day['end'],
+        'label' => $day['label'],
+    ], $event['days']);
+}
+
+/**
+ * The events shown under an event: the next ones, itself left out.
+ *
+ * @return list<array<string, mixed>>
+ */
+function optelya_other_events(int $eventId): array
+{
+    return array_slice(array_values(array_filter(optelya_upcoming_events(), static fn(array $event): bool => $event['id'] !== $eventId)), 0, OPTELYA_ROW_OF_CARDS);
+}

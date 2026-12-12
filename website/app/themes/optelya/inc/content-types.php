@@ -38,13 +38,15 @@ function optelya_register_content_types(): void
     foreach (OptelyaTaxonomy::cases() as $taxonomy) {
         register_taxonomy($taxonomy->value, array_map(static fn(OptelyaPostType $type): string => $type->value, $taxonomy->postTypes()), [
             'labels' => [
-                'name' => __('Enjeux', 'optelya'),
-                'singular_name' => __('Enjeu', 'optelya'),
+                'name' => $taxonomy->plural(),
+                'singular_name' => $taxonomy->singular(),
             ],
             'public' => false,
             'show_ui' => true,
             'show_admin_column' => true,
             'hierarchical' => true,
+            // Chosen in an ACF field among the terms of the list: the core box would let anyone add one.
+            'meta_box_cb' => $taxonomy === OptelyaTaxonomy::EventTag ? false : null,
             'rewrite' => false,
         ]);
     }

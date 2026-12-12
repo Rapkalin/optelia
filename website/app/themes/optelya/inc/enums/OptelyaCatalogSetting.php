@@ -58,6 +58,24 @@ enum OptelyaCatalogSetting: string
     case IndustryStudies = 'industry_studies';
     case IndustryContactTitle = 'industry_contact_title';
 
+    // Agenda (G11) and every event (G13).
+    case EventsHead = 'events_head';
+    case EventsUpcoming = 'events_upcoming';
+    case EventsEmpty = 'events_empty';
+    case EventsPast = 'events_past';
+    case EventsAllLink = 'events_all_link';
+    case EventsContactTitle = 'events_contact_title';
+    case AllEventsHead = 'all_events_head';
+
+    // Event page (G12).
+    case EventSchedule = 'event_schedule';
+    case EventRegistration = 'event_registration';
+    case EventExternal = 'event_external';
+    case EventClosed = 'event_closed';
+    case EventEnded = 'event_ended';
+    case EventOthers = 'event_others';
+    case EventContactTitle = 'event_contact_title';
+
     /**
      * Head of a content type's list, if it has one.
      */
@@ -66,6 +84,7 @@ enum OptelyaCatalogSetting: string
         return match ($type) {
             OptelyaPostType::Solution => self::SolutionsHead,
             OptelyaPostType::Industry => self::IndustriesHead,
+            OptelyaPostType::Event => self::EventsHead,
             default => null,
         };
     }

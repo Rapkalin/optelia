@@ -43,6 +43,13 @@ dataset('block types', [
     'solution' => [OptelyaPostType::Solution],
     'vendor' => [OptelyaPostType::Vendor],
     'industry' => [OptelyaPostType::Industry],
+    'event' => [OptelyaPostType::Event],
+]);
+
+dataset('catalogue types', [
+    'solution' => [OptelyaPostType::Solution],
+    'vendor' => [OptelyaPostType::Vendor],
+    'industry' => [OptelyaPostType::Industry],
 ]);
 
 it('gives each type a flexible content field named sections', function (OptelyaPostType $type) {
@@ -80,7 +87,14 @@ it('allows each block once, since some carry an anchor', function (OptelyaPostTy
     foreach (optelya_test_blocks_field($type)['layouts'] as $layout) {
         expect($layout['max'])->toBe('1');
     }
-})->with('block types');
+})->with('catalogue types');
+
+it('lets an event repeat its blocks, none carrying an anchor', function () {
+    foreach (optelya_test_blocks_field(OptelyaPostType::Event)['layouts'] as $layout) {
+        expect($layout['max'])->toBe('')
+            ->and((string) file_get_contents(OPTELYA_THEME_DIR . "layouts/event/{$layout['name']}.php"))->not->toContain(' id=');
+    }
+});
 
 it('keeps the page in one form, without tabs', function (OptelyaPostType $type) {
     expect(array_column(optelya_test_group($type->fieldPrefix())['fields'], 'type'))->not->toContain('tab');

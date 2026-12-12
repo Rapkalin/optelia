@@ -20,6 +20,7 @@ enum OptelyaPostType: string
     case Vendor = 'optelya_vendor';
     case Industry = 'optelya_industry';
     case Study = 'optelya_study';
+    case Event = 'optelya_event';
 
     /**
      * Address of the content: /solutions/optimus/.
@@ -31,6 +32,7 @@ enum OptelyaPostType: string
             self::Vendor => 'editeurs',
             self::Industry => 'industries',
             self::Study => 'etudes-de-cas',
+            self::Event => 'evenements',
         };
     }
 
@@ -66,6 +68,7 @@ enum OptelyaPostType: string
             self::Vendor => 'vendors',
             self::Industry => 'industries',
             self::Study => 'studies',
+            self::Event => 'events',
         };
     }
 
@@ -76,6 +79,7 @@ enum OptelyaPostType: string
             self::Vendor => __('Éditeur', 'optelya'),
             self::Industry => __('Industrie', 'optelya'),
             self::Study => __('Étude de cas', 'optelya'),
+            self::Event => __('Événement', 'optelya'),
         };
     }
 
@@ -86,6 +90,7 @@ enum OptelyaPostType: string
             self::Vendor => __('Éditeurs', 'optelya'),
             self::Industry => __('Industries', 'optelya'),
             self::Study => __('Études de cas', 'optelya'),
+            self::Event => __('Événements', 'optelya'),
         };
     }
 
@@ -96,6 +101,7 @@ enum OptelyaPostType: string
             self::Vendor => 'dashicons-building',
             self::Industry => 'dashicons-admin-site-alt3',
             self::Study => 'dashicons-chart-line',
+            self::Event => 'dashicons-calendar-alt',
         };
     }
 }

@@ -91,6 +91,16 @@ function optelya_text(mixed $value): string
     return is_scalar($value) ? trim((string) $value) : '';
 }
 
+/**
+ * A long text typed in the admin, one paragraph per block of lines.
+ *
+ * @return list<string>
+ */
+function optelya_paragraphs(mixed $value): array
+{
+    return array_values(array_filter(array_map('trim', (array) preg_split('/\R\s*\R/u', optelya_text($value))), static fn(string $paragraph): bool => $paragraph !== ''));
+}
+
 function optelya_sub_text(string $selector): string
 {
     return optelya_text(optelya_sub_field($selector));

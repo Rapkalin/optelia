@@ -51,7 +51,11 @@ function optelya_list_head(): ?OptelyaCatalogSetting
 {
     $list = optelya_current_list();
 
-    return $list !== null ? OptelyaCatalogSetting::listHead($list) : null;
+    return match (true) {
+        $list === null => null,
+        optelya_is_all_events() => OptelyaCatalogSetting::AllEventsHead,
+        default => OptelyaCatalogSetting::listHead($list),
+    };
 }
 
 /**
@@ -62,6 +66,8 @@ function optelya_current_url(): string
 {
     return match (true) {
         is_front_page() => home_url('/'),
+        // Each year its page: ?annee=… is part of its address.
+        optelya_is_all_events() => optelya_all_events_url(optelya_all_events_year()),
         optelya_is_indexed_archive() => (string) get_post_type_archive_link((string) optelya_current_list()?->value),
         default => (string) wp_get_canonical_url(),
     };
@@ -104,6 +110,11 @@ function optelya_catalog_document_title(array $parts): array
 {
     $head = optelya_list_head();
     $title = $head !== null ? rtrim(optelya_page_head($head)['title'], ' .') : '';
+
+    if ($title !== '' && optelya_is_all_events() && optelya_all_events_year() !== optelya_default_events_year()) {
+        /* translators: 1: title of the page of every event, 2: year */
+        $title = sprintf(__('%1$s : %2$d', 'optelya'), $title, optelya_all_events_year());
+    }
 
     if ($title !== '') {
         return ['title' => $title] + $parts;
@@ -182,7 +193,7 @@ function optelya_meta_description(): string
 
     return $written !== '' ? $written : optelya_text(match (true) {
         is_singular(OptelyaPostType::Solution->value) => optelya_field('promise', $postId),
-        is_singular(OptelyaPostType::Industry->value) => optelya_field('lead', $postId),
+        is_singular([OptelyaPostType::Industry->value, OptelyaPostType::Event->value]) => optelya_field('lead', $postId),
         is_singular(OptelyaPostType::Vendor->value) => optelya_field('tagline', $postId),
         $listHead !== null => optelya_page_head($listHead)['lead'],
         default => '',
@@ -190,8 +201,8 @@ function optelya_meta_description(): string
 }
 
 /**
- * The image of the page's box, else the visual of a solution, industry or
- * vendor on its page, else the site's sharing image, cropped to the size of
+ * The image of the page's box, else the visual of a solution, industry,
+ * vendor or event on its page, else the site's sharing image, cropped to the size of
  * the previews.
  *
  * @return array{url: string, width: int, height: int, alt: string}|null
@@ -199,7 +210,7 @@ function optelya_meta_description(): string
 function optelya_share_image(): ?array
 {
     $id = optelya_attachment_id(optelya_share_field('share_image'));
-    $id = $id > 0 || ! is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value]) ? $id : optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id()));
+    $id = $id > 0 || ! is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value, OptelyaPostType::Event->value]) ? $id : optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id()));
     $id = $id > 0 ? $id : optelya_attachment_id(optelya_option(OptelyaSetting::ShareImage));
     $source = $id > 0 ? wp_get_attachment_image_src($id, OPTELYA_SHARE_IMAGE_SIZE) : false;
 

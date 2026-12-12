@@ -11,6 +11,7 @@ import { initComingSoon } from './coming-soon';
 import { initHeroVideo } from './hero-video';
 import { initIssueFilter } from './issue-filter';
 import { initNavToggle } from './nav-toggle';
+import { initScrollers } from './scroller';
 import { initSubmenus } from './submenu';
 import { initVideoCards } from './video-card';
 
@@ -20,3 +21,4 @@ initComingSoon();
 initVideoCards();
 initHeroVideo();
 initIssueFilter();
+initScrollers();

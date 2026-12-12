@@ -18,7 +18,8 @@ if (! defined('ABSPATH')) {
 }
 
 // A hyphenated word stays whole (« Parlons-en » never ends a line on « Parlons- »): word joiner after the hyphen.
-$title = (string) preg_replace('/(?<=\p{L})-(?=\p{L})/u', "-\u{2060}", (string) ($args['title'] ?? ''));
+// French punctuation never starts a line (« cas ? »): no-break space before it.
+$title = (string) preg_replace(['/(?<=\p{L})-(?=\p{L})/u', '/ (?=[?!:;])/u'], ["-\u{2060}", "\u{00A0}"], (string) ($args['title'] ?? ''));
 $lead = (string) ($args['lead'] ?? '');
 $steps = (array) ($args['steps'] ?? []);
 $notice = (string) ($args['notice'] ?? '');

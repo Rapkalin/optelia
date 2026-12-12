@@ -1,0 +1,212 @@
+@use '../basics/variables' as *;
+@use '../basics/mixins' as *;
+
+// Events: the agenda (G11), every event (G13) and an event's page (G12).
+
+// An event card: the site's card with « when / where » and its registration line.
+.event-card {
+  &__when,
+  &__places {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-sm;
+    color: $color-ink;
+  }
+}
+
+// An event's own labels are filled; its vendor keeps the outline.
+.vendor-chip--tag {
+  border-color: $color-band;
+  background: $color-band;
+}
+
+.event-grid {
+  display: grid;
+  gap: $grid-gap;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, $event-card-min-width), 1fr));
+}
+
+.past-more,
+.empty-state__action {
+  margin: $grid-gap 0 0;
+}
+
+.event-tags {
+  margin-bottom: 16px;
+
+  // On the blue band: a white label.
+  .vendor-chip--tag {
+    border-color: $color-white;
+    background: $color-white;
+  }
+}
+
+.key-facts {
+  display: grid;
+  gap: 20px 32px;
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  dt {
+    @include eyebrow($letter-spacing-wide);
+    color: $color-text-muted;
+  }
+
+  dd {
+    margin: 0;
+    font-family: $font-display;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-2xl;
+    line-height: 1.25;
+  }
+}
+
+.schedule {
+  display: table;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: 16px 24px;
+    border-bottom: 1px solid $color-card-divider;
+    line-height: $line-height-text;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  thead th {
+    @include eyebrow($letter-spacing-wide);
+    font-weight: 400;
+    color: $color-text-muted;
+  }
+
+  tbody th {
+    font-family: $font-display;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-lg;
+    white-space: nowrap;
+  }
+
+  &__hours {
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+  }
+
+  // On a small screen each day is a block (day, hours, programme): no table running off the page.
+  @include below($breakpoint-compact) {
+    &,
+    tbody {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      gap: 4px;
+      padding: 16px 20px;
+      border-bottom: 1px solid $color-card-divider;
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    th,
+    td {
+      padding: 0;
+      border: 0;
+    }
+  }
+}
+
+.prose {
+  max-width: 46em;
+
+  p {
+    margin: 0 0 1em;
+    font-size: $font-size-lg;
+    line-height: 1.6;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.media-text {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+
+  &__text {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: $radius-card;
+  }
+
+  @media (min-width: $breakpoint-columns) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+
+    &--image-left .media-text__media {
+      order: -1;
+    }
+  }
+}
+
+.media-pair {
+  display: grid;
+  gap: $grid-gap;
+
+  @media (min-width: $breakpoint-columns) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.year-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  &__label {
+    margin-right: 8px;
+    font-weight: $font-weight-bold;
+  }
+
+  &__options {
+    @include list-reset;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__count {
+    margin: 16px 0 $grid-gap;
+    font-weight: $font-weight-semibold;
+  }
+}
