@@ -84,6 +84,23 @@ enum OptelyaCatalogSetting: string
     case RegistrationMailSubject = 'registration_mail_subject';
     case RegistrationMailBody = 'registration_mail_body';
 
+    // E-mails to the registered (OptelyaRegistrationMail).
+    case ConfirmedMailSubject = 'confirmed_mail_subject';
+    case ConfirmedMailBody = 'confirmed_mail_body';
+    case ReminderMailSubject = 'reminder_mail_subject';
+    case ReminderMailBody = 'reminder_mail_body';
+    case CancelledMailSubject = 'cancelled_mail_subject';
+    case CancelledMailBody = 'cancelled_mail_body';
+    case RegistrationMailFooter = 'registration_mail_footer';
+
+    // Page of the personal link: cancel, no more e-mail.
+    case CancelHead = 'cancel_head';
+    case CancelEvent = 'cancel_event';
+    case CancelAll = 'cancel_all';
+    case CancelDone = 'cancel_done';
+    case CancelMuted = 'cancel_muted';
+    case CancelInvalid = 'cancel_invalid';
+
     /**
      * Head of a content type's list, if it has one.
      */

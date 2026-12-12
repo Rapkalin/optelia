@@ -502,12 +502,29 @@
             "prefix_name": 1
         },
         {
+            "key": "field_optelya_event_settings_tab_mails",
+            "label": "E-mails",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_optelya_event_settings_registration_mail_subject",
             "label": "Objet de l’e-mail « demande reçue »",
             "name": "registration_mail_subject",
             "aria-label": "",
             "type": "text",
-            "instructions": "Envoyé à la personne dès sa demande. {participant}, {événement} et {date} sont remplacés. Vide : le titre de l’événement.",
+            "instructions": "Envoyé à la personne dès sa demande. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : le titre de l’événement.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -527,7 +544,7 @@
             "name": "registration_mail_body",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Texte brut. {participant}, {événement} et {date} sont remplacés. Vide : aucun e-mail n’est envoyé à la personne.",
+            "instructions": "Texte brut. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : cet e-mail n’est pas envoyé.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -540,6 +557,291 @@
             "rows": 10,
             "placeholder": "",
             "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_settings_confirmed_mail_subject",
+            "label": "Objet de l’e-mail « place confirmée »",
+            "name": "confirmed_mail_subject",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Envoyé à la personne quand sa place est confirmée dans Événements → Inscriptions. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : le titre de l’événement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_confirmed_mail_body",
+            "label": "Texte de l’e-mail « place confirmée »",
+            "name": "confirmed_mail_body",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Texte brut. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : cet e-mail n’est pas envoyé.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 10,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_settings_reminder_mail_subject",
+            "label": "Objet de l’e-mail de rappel",
+            "name": "reminder_mail_subject",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Envoyé deux jours avant l’événement, aux places confirmées. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : le titre de l’événement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_reminder_mail_body",
+            "label": "Texte de l’e-mail de rappel",
+            "name": "reminder_mail_body",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Texte brut. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : cet e-mail n’est pas envoyé.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 10,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_settings_cancelled_mail_subject",
+            "label": "Objet de l’e-mail « inscription annulée »",
+            "name": "cancelled_mail_subject",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Envoyé à la personne qui annule sa place depuis son lien personnel. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : le titre de l’événement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_cancelled_mail_body",
+            "label": "Texte de l’e-mail « inscription annulée »",
+            "name": "cancelled_mail_body",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Texte brut. {participant}, {événement}, {date}, {accès} (lien de connexion ou adresse précise, saisi sur l’événement) et {annulation} (lien personnel pour annuler ou ne plus recevoir d’e-mail) sont remplacés. Vide : cet e-mail n’est pas envoyé.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 10,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_settings_registration_mail_footer",
+            "label": "Pied de chaque e-mail",
+            "name": "registration_mail_footer",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Ajouté sous chacun des quatre e-mails : coordonnées, lien vers la politique de confidentialité. Mêmes repères que les textes.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_settings_tab_cancel",
+            "label": "Annulation",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_event_settings_cancel_head",
+            "label": "En-tête",
+            "name": "cancel_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Page ouverte par le lien personnel de chaque e-mail : annuler sa place, ne plus recevoir d’e-mail. Les boutons ne sont pas affichés.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_settings_cancel_event",
+            "label": "Case « annuler mon inscription »",
+            "name": "cancel_event",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Cochée d’avance.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_cancel_all",
+            "label": "Case « ne plus recevoir d’e-mail »",
+            "name": "cancel_all",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Retire aussi l’accord pour être recontacté.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_cancel_done",
+            "label": "C’est fait : inscription annulée",
+            "name": "cancel_done",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Remplace le formulaire une fois la place annulée.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_settings_cancel_muted",
+            "label": "C’est fait : plus d’e-mail",
+            "name": "cancel_muted",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Quand seule la case « ne plus recevoir d’e-mail » est cochée.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_settings_cancel_invalid",
+            "label": "Lien sans effet",
+            "name": "cancel_invalid",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Lien incomplet, ou inscription déjà effacée (trois mois après l’événement).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
         }
     ],
     "location": [
@@ -572,5 +874,5 @@
     "active": true,
     "description": "Contenus communs à l’agenda, à la page de tous les événements et à toutes les fiches événement.",
     "show_in_rest": 0,
-    "modified": 1797091432
+    "modified": 1797102213
 }

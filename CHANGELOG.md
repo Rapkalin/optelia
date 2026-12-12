@@ -10,6 +10,28 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.5.0
+
+### Ajouté
+
+- **E-mail « place confirmée »** à la personne, dès qu'Optelya confirme sa place
+  dans *Événements → Inscriptions*.
+- **Rappel deux jours avant l'événement**, aux places confirmées, une fois.
+- **Lien personnel dans chaque e-mail** : la personne annule sa place (rendue
+  aux autres, e-mail « inscription annulée », Optelya prévenu) ou ne reçoit
+  plus aucun e-mail sur les événements, sans compte ni mot de passe.
+- **Lien de connexion ou adresse précise** par événement : jamais affiché sur
+  la page, envoyé aux inscrits confirmés.
+- **Textes contribuables** des quatre e-mails, de leur pied et de la page
+  d'annulation, dans *Événements → Réglages*.
+
+### Modifié
+
+- La fiche annonce la troisième étape, « un rappel vous est envoyé deux jours
+  avant » ; la mention sur les données cite le rappel ; l'e-mail « demande
+  reçue » porte le lien d'annulation. Remplacés seulement s'ils n'avaient pas
+  été modifiés depuis la 3.4.0.
+
 ## 3.4.0
 
 ### Ajouté

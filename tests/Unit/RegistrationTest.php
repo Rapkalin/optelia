@@ -2,8 +2,8 @@
 
 /**
  * Registrations to an event (inc/enums/OptelyaRegistration.php): places
- * left, the state « Complet », how long a registration is kept, the texts of
- * the « demande reçue » e-mail.
+ * left, the state « Complet », how long a registration is kept, when the
+ * reminder leaves, the key of the personal link, the texts of the e-mails.
  */
 
 $enums = OPTELYA_THEME_DIR . 'inc/enums/';
@@ -15,6 +15,9 @@ require_once $enums . 'OptelyaEventState.php';
 require_once $enums . 'OptelyaEvent.php';
 require_once $enums . 'OptelyaRegistration.php';
 require_once $enums . 'OptelyaRegistrationStatus.php';
+require_once $enums . 'OptelyaPostType.php';
+require_once $enums . 'OptelyaCatalogSetting.php';
+require_once $enums . 'OptelyaRegistrationMail.php';
 
 function registration_test_days(string $date, string $start, string $end): array
 {
@@ -54,9 +57,42 @@ it('keeps a registration three months after the end of the event, not a minute m
         ->and(OptelyaRegistration::isExpired([], registration_test_at('2030-01-01 00:00')))->toBeFalse();
 });
 
-it('fills the e-mail written in the admin', function (): void {
-    expect(OptelyaRegistration::fill('Bonjour {participant}, « {événement} » le {date}. {inconnu}', 'Ada Lovelace', 'Optimus', 'jeudi 14 janvier 2027'))
-        ->toBe('Bonjour Ada Lovelace, « Optimus » le jeudi 14 janvier 2027. {inconnu}');
+it('fills the e-mail written in the admin, an unknown mark left as typed', function (): void {
+    $values = ['participant' => 'Ada Lovelace', 'événement' => 'Optimus', 'date' => 'jeudi 14 janvier 2027', 'accès' => 'Teams', 'annulation' => 'https://example.com/x'];
+
+    expect(OptelyaRegistration::fill('Bonjour {participant}, « {événement} » le {date}, {accès} : {annulation}. {inconnu}', $values))
+        ->toBe('Bonjour Ada Lovelace, « Optimus » le jeudi 14 janvier 2027, Teams : https://example.com/x. {inconnu}')
+        ->and(array_keys($values))->toBe(array_keys(OptelyaRegistrationMail::PLACEHOLDERS));
+});
+
+it('reminds two days before the start, until the end of that day, never on the eve', function (): void {
+    $days = [...registration_test_days('2027-01-14', '14:00', '17:00'), ...registration_test_days('2027-01-15', '09:00', '12:00')];
+
+    expect(OptelyaRegistration::isReminderDue($days, registration_test_at('2027-01-12 13:59')))->toBeFalse()
+        ->and(OptelyaRegistration::isReminderDue($days, registration_test_at('2027-01-12 14:00')))->toBeTrue()
+        ->and(OptelyaRegistration::isReminderDue($days, registration_test_at('2027-01-12 23:59')))->toBeTrue()
+        ->and(OptelyaRegistration::isReminderDue($days, registration_test_at('2027-01-13 00:00')))->toBeFalse()
+        ->and(OptelyaRegistration::isReminderDue([], registration_test_at('2027-01-12 14:00')))->toBeFalse();
+});
+
+it('gives each registration its own key, whatever the case of the address', function (): void {
+    $key = OptelyaRegistration::key(12, 'ada@example.com', 'secret');
+
+    expect($key)->toHaveLength(32)
+        ->and(OptelyaRegistration::key(12, 'Ada@Example.com', 'secret'))->toBe($key)
+        ->and(OptelyaRegistration::key(13, 'ada@example.com', 'secret'))->not->toBe($key)
+        ->and(OptelyaRegistration::key(12, 'eve@example.com', 'secret'))->not->toBe($key)
+        ->and(OptelyaRegistration::key(12, 'ada@example.com', 'other'))->not->toBe($key);
+});
+
+it('writes each e-mail in its own two settings', function (): void {
+    $settings = [];
+
+    foreach (OptelyaRegistrationMail::cases() as $mail) {
+        $settings = [...$settings, $mail->subject(), $mail->body()];
+    }
+
+    expect(array_unique(array_map(static fn(OptelyaCatalogSetting $setting): string => $setting->value, $settings)))->toHaveCount(count(OptelyaRegistrationMail::cases()) * 2);
 });
 
 it('asks a registration for name, e-mail, company and an optional job title', function (): void {
@@ -88,4 +124,9 @@ it('reads an unknown status as « to confirm »', function (): void {
     expect(OptelyaRegistrationStatus::of('confirmed'))->toBe(OptelyaRegistrationStatus::Confirmed)
         ->and(OptelyaRegistrationStatus::of('anything'))->toBe(OptelyaRegistrationStatus::Pending)
         ->and(OptelyaRegistrationStatus::of(null))->toBe(OptelyaRegistrationStatus::Pending);
+});
+
+it('leaves the cancellation to the person: not an action of the list', function (): void {
+    expect(OptelyaRegistrationStatus::settable())->toBe([OptelyaRegistrationStatus::Pending, OptelyaRegistrationStatus::Confirmed])
+        ->and(OptelyaRegistrationStatus::of('cancelled'))->toBe(OptelyaRegistrationStatus::Cancelled);
 });

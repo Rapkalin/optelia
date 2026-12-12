@@ -421,6 +421,34 @@
             "search_placeholder": ""
         },
         {
+            "key": "field_optelya_event_access",
+            "label": "Lien de connexion ou adresse précise",
+            "name": "access",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Facultatif. Jamais affiché sur la page : envoyé aux inscrits dans l’e-mail « place confirmée » et dans le rappel ({accès}). Vide : le lieu de la page.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
             "key": "field_optelya_event_sections",
             "label": "Blocs de la page",
             "name": "sections",
@@ -775,5 +803,5 @@
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
     "show_in_rest": 0,
-    "modified": 1797091432
+    "modified": 1797102213
 }

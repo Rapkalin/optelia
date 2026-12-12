@@ -121,10 +121,16 @@ protections et mêmes compteurs que le contact, traité par
 - **Une adresse = une place** par événement. Une seconde demande de la même
   adresse reçoit la même réponse, sans nouvelle inscription ni e-mail : rien ne
   dit si une adresse est déjà inscrite.
-- **Deux e-mails** : l'inscription, au destinataire de l'événement
-  (`Reply-To` = la personne, avec le lien vers les inscrits) ; « demande reçue »,
-  à la personne, texte saisi dans *Événements → Réglages* (repères
-  `{participant}`, `{événement}`, `{date}` ; vide, pas d'e-mail).
+- **E-mails au destinataire de l'événement** : chaque inscription (`Reply-To` =
+  la personne, avec le lien vers les inscrits), chaque annulation.
+- **E-mails à la personne** (3.5.0, maquette « E-mails des événements ») :
+  « demande reçue » à l'envoi, « place confirmée » quand Optelya confirme la
+  place dans la liste, **rappel deux jours avant** aux places confirmées, et
+  « inscription annulée ». Textes et pied communs dans *Événements → Réglages*,
+  onglet « E-mails » ; un texte vide n'envoie rien. Repères : `{participant}`,
+  `{événement}`, `{date}`, `{accès}` (champ « Lien de connexion ou adresse
+  précise » de l'événement, jamais affiché sur la page ; vide, le lieu) et
+  `{annulation}` (lien personnel). `Reply-To` = le destinataire de l'événement.
 - **Après l'envoi** : `?contact=registered#contact-status`, le message
   « demande reçue » à la place du formulaire.
 
@@ -142,9 +148,38 @@ destinataire des demandes de contact.
 Réservé aux administrateurs et éditeurs (`optelya_manage_contact`, comme le
 menu Contact ; décision du 27/11/2026). Filtre par événement, colonnes nom,
 e-mail, société, fonction, recontact, événement, place, date. Actions : **«
-Confirmer la place »** (la confirmation part ensuite à la main), « Remettre à
-confirmer », corbeille. Pas d'écran de modification, pas de création à la main.
+Confirmer la place »** (envoie l'e-mail « place confirmée », une fois),
+« Remettre à confirmer », corbeille. Une inscription annulée par la personne
+est dans la corbeille, place « Annulée par la personne » ; restaurée, elle
+redevient « À confirmer ». Pas d'écran de modification, pas de création à la main.
 La liste des événements affiche le nombre d'inscrits (et de places).
+
+### Rappel deux jours avant
+
+Tâche horaire (`optelya_remind_registrations`, WP-Cron) : de 48 h avant le
+début jusqu'à la fin de ce jour-là, un rappel à chaque place confirmée, une
+seule fois (méta `_optelya_reminded`) ; jamais la veille, où « après-demain »
+serait faux. Une place confirmée ce jour-là ou après ne reçoit pas de rappel :
+son e-mail « place confirmée », envoyé une seule fois, en tient lieu.
+
+### Lien personnel : annuler, ne plus recevoir d'e-mail
+
+Chaque e-mail à la personne porte un lien vers la page de l'événement avec
+`?inscription=<ID>&cle=<clé>` : la clé est un HMAC de l'inscription et de
+l'adresse, signé avec le sel du site (`OptelyaRegistration::key()`) ; sans
+compte ni mot de passe, personne ne devine celle d'un autre. La page
+(`registration-cancel.php`, maquette « desinscription ») n'est ni indexée ni
+mise en cache. Ouvrir le lien ne fait rien (les antivirus de messagerie
+suivent les liens) : il faut cocher et valider.
+
+- **Annuler mon inscription** : place rendue (inscription à la corbeille),
+  e-mail « inscription annulée » à la personne, e-mail au destinataire.
+- **Ne plus recevoir d'e-mail** : sur toutes les inscriptions de l'adresse,
+  plus aucun e-mail (ni confirmation, ni rappel) et l'accord pour être
+  recontacté est retiré. Une nouvelle inscription, plus tard, est un nouveau
+  choix.
+
+Textes de la page dans *Événements → Réglages*, onglet « Annulation ».
 
 ### Durée de conservation : trois mois après l'événement
 
@@ -152,9 +187,19 @@ Décision du 12/12/2026, alignée sur la pratique de la CNIL pour ses propres
 événements (référentiel « gestion commerciale » : 3 ans pour la prospection,
 inutile ici). Une tâche quotidienne (`optelya_purge_registrations`, WP-Cron)
 **efface définitivement** les inscriptions des événements finis depuis trois
-mois, corbeille comprise, et celles des événements supprimés. Si WP-Cron est
-coupé (`DISABLE_WP_CRON`), le cron système du serveur doit appeler
-`wp cron event run --due-now`.
+mois, corbeille comprise, et celles des événements supprimés. ### WP-Cron et cron du serveur
+
+L'effacement (quotidien) et le rappel (horaire) passent par WP-Cron, que les
+visites déclenchent. Si WP-Cron est coupé (`DISABLE_WP_CRON='true'` dans le
+`.env`), une tâche cron du serveur doit le lancer, par exemple toutes les
+15 minutes :
+
+```
+*/15 * * * * cd <dossier du site>/current && wp cron event run --due-now >/dev/null 2>&1
+```
+
+Vérifier : `wp cron event list` doit montrer `optelya_purge_registrations` et
+`optelya_remind_registrations` avec une prochaine date proche.
 
 *Outils → Exporter / Effacer les données personnelles* retrouvent les
 inscriptions d'une adresse (droits d'accès et d'effacement).

@@ -3,7 +3,8 @@
 /**
  * Registrations to an event, through the form of its page: kept per event,
  * seen and confirmed in Événements → Inscriptions by the editor and the
- * administrator, erased three months after the event. The rules without
+ * administrator, reminded two days before, cancelled by the person from the
+ * link of each e-mail, erased three months after the event. The rules without
  * WordPress live in inc/enums/OptelyaRegistration.php — see
  * readme/contact.md.
  *
@@ -17,9 +18,18 @@ if (! defined('ABSPATH')) {
 /** Field of acf-json/group_optelya_contact_settings.json: the addresses an event can send its registrations to. */
 const OPTELYA_EVENT_RECIPIENTS_FIELD = 'event_recipients';
 const OPTELYA_REGISTRATION_PURGE_HOOK = 'optelya_purge_registrations';
+const OPTELYA_REGISTRATION_REMINDER_HOOK = 'optelya_remind_registrations';
 /** Filter of the registrations list: one event. Not « optelya_event », the events' own query var. */
 const OPTELYA_REGISTRATION_EVENT_QUERY = 'registrations_of';
 const OPTELYA_REGISTRATION_STATUSES = ['publish', 'trash'];
+/** The personal link: the event's page, with these two parameters. */
+const OPTELYA_CANCEL_ID_QUERY = 'inscription';
+const OPTELYA_CANCEL_KEY_QUERY = 'cle';
+/** Back from the cancel form. */
+const OPTELYA_CANCEL_DONE_QUERY = 'fait';
+const OPTELYA_CANCEL_ACTION = 'optelya_cancel';
+const OPTELYA_CANCEL_EVENT_FIELD = 'cancel_event';
+const OPTELYA_CANCEL_ALL_FIELD = 'cancel_all';
 
 /**
  * Not public: no URL, no search, no REST, no sitemap. Only the Contact
@@ -71,6 +81,19 @@ function optelya_registration_untrash_status(string $status, int $postId, string
     return get_post_type($postId) === OptelyaRegistration::POST_TYPE ? $previous : $status;
 }
 add_filter('wp_untrash_post_status', 'optelya_registration_untrash_status', 10, 3);
+
+/**
+ * Cancelled by the person, then restored by Optelya: to confirm again.
+ */
+function optelya_registration_untrashed(int $postId): void
+{
+    $key = OptelyaRegistration::meta(OptelyaRegistration::STATUS);
+
+    if (get_post_type($postId) === OptelyaRegistration::POST_TYPE && OptelyaRegistrationStatus::of(get_post_meta($postId, $key, true)) === OptelyaRegistrationStatus::Cancelled) {
+        update_post_meta($postId, $key, OptelyaRegistrationStatus::Pending->value);
+    }
+}
+add_action('untrashed_post', 'optelya_registration_untrashed');
 
 /**
  * The notice « N inscriptions mises à jour » is not carried to the next action.
@@ -242,7 +265,7 @@ function optelya_register(array $event, array $values): OptelyaContactOutcome
     }
 
     optelya_registration_notify($event, $values);
-    optelya_registration_acknowledge($event, $values);
+    optelya_registration_mail(OptelyaRegistrationMail::Received, $id);
 
     return OptelyaContactOutcome::Registered;
 }
@@ -291,29 +314,72 @@ function optelya_registration_notify(array $event, array $values): bool
     return wp_mail(optelya_event_recipient((int) $event['id']), $subject, implode("\n", $lines), ['Reply-To: ' . $values[OptelyaContactField::Email->value]]);
 }
 
-/**
- * « Demande reçue », to the person, written in Événements → Réglages. No
- * text: no e-mail.
- *
- * @param array<string, mixed>  $event
- * @param array<string, string> $values
- */
-function optelya_registration_acknowledge(array $event, array $values): bool
+function optelya_registration_email(int $registrationId): string
 {
-    $body = optelya_catalog_text(OptelyaCatalogSetting::RegistrationMailBody);
+    return (string) get_post_meta($registrationId, OptelyaRegistration::meta(OptelyaContactField::Email->value), true);
+}
 
-    if ($body === '') {
+function optelya_registration_name(int $registrationId): string
+{
+    return wp_specialchars_decode((string) get_post_field('post_title', $registrationId), ENT_QUOTES);
+}
+
+/**
+ * Where to join the event, for the confirmed: written on the event, never
+ * shown on its page; else its place.
+ *
+ * @param array<string, mixed> $event
+ */
+function optelya_event_access(array $event): string
+{
+    $access = optelya_text(optelya_field('access', (int) $event['id']));
+
+    return $access !== '' ? $access : implode(' · ', array_filter([$event['place'], $event['place_details']]));
+}
+
+/**
+ * The personal link of a registration, on its event's page: cancel, no more
+ * e-mail. Its key stands for a password (OptelyaRegistration::key()).
+ */
+function optelya_registration_cancel_url(int $registrationId): string
+{
+    return add_query_arg([
+        OPTELYA_CANCEL_ID_QUERY => $registrationId,
+        OPTELYA_CANCEL_KEY_QUERY => OptelyaRegistration::key($registrationId, optelya_registration_email($registrationId), optelya_contact_secret()),
+    ], (string) get_permalink((int) wp_get_post_parent_id($registrationId)));
+}
+
+/**
+ * One of the e-mails to the person, written in Événements → Réglages, its
+ * footer added. Nothing to whoever asked for no more e-mail, nor without a
+ * text.
+ */
+function optelya_registration_mail(OptelyaRegistrationMail $mail, int $registrationId): bool
+{
+    $body = optelya_catalog_text($mail->body());
+    $email = optelya_registration_email($registrationId);
+    $muted = get_post_meta($registrationId, OptelyaRegistration::meta(OptelyaRegistration::MUTED), true) === '1';
+
+    if ($body === '' || is_email($email) === false || $muted) {
         return false;
     }
 
+    $event = optelya_event((int) wp_get_post_parent_id($registrationId));
     $title = wp_specialchars_decode((string) $event['title'], ENT_QUOTES);
-    $fill = static fn(string $text): string => OptelyaRegistration::fill($text, $values[OptelyaContactField::Name->value], $title, optelya_registration_date($event));
-    $subject = optelya_catalog_text(OptelyaCatalogSetting::RegistrationMailSubject);
+    $values = [
+        'participant' => optelya_registration_name($registrationId),
+        'événement' => $title,
+        'date' => optelya_registration_date($event),
+        'accès' => optelya_event_access($event),
+        'annulation' => optelya_registration_cancel_url($registrationId),
+    ];
+    $subject = optelya_catalog_text($mail->subject());
+    $text = implode("\n\n", array_filter([$body, optelya_catalog_text(OptelyaCatalogSetting::RegistrationMailFooter)]));
 
     return wp_mail(
-        $values[OptelyaContactField::Email->value],
-        $fill($subject !== '' ? $subject : $title),
-        $fill($body),
+        $email,
+        OptelyaRegistration::fill($subject !== '' ? $subject : $title, $values),
+        OptelyaRegistration::fill($text, $values),
         ['Reply-To: ' . optelya_event_recipient((int) $event['id'])],
     );
 }
@@ -436,7 +502,7 @@ add_filter('post_row_actions', 'optelya_registration_row_actions', 10, 2);
  */
 function optelya_registration_bulk_actions(array $actions): array
 {
-    foreach (OptelyaRegistrationStatus::cases() as $status) {
+    foreach (OptelyaRegistrationStatus::settable() as $status) {
         $actions = [$status->action() => $status->actionLabel()] + $actions;
     }
 
@@ -447,13 +513,14 @@ function optelya_registration_bulk_actions(array $actions): array
 add_filter('bulk_actions-edit-' . OptelyaRegistration::POST_TYPE, 'optelya_registration_bulk_actions');
 
 /**
- * edit.php has checked the nonce; each registration is checked again.
+ * edit.php has checked the nonce; each registration is checked again. A
+ * place newly confirmed sends its e-mail.
  *
  * @param list<int|string> $postIds
  */
 function optelya_registration_handle_bulk(string $sendback, string $action, array $postIds): string
 {
-    $status = array_values(array_filter(OptelyaRegistrationStatus::cases(), static fn(OptelyaRegistrationStatus $status): bool => $status->action() === $action))[0] ?? null;
+    $status = array_values(array_filter(OptelyaRegistrationStatus::settable(), static fn(OptelyaRegistrationStatus $status): bool => $status->action() === $action))[0] ?? null;
 
     if ($status === null) {
         return $sendback;
@@ -461,10 +528,20 @@ function optelya_registration_handle_bulk(string $sendback, string $action, arra
 
     $changed = 0;
 
+    $key = OptelyaRegistration::meta(OptelyaRegistration::STATUS);
+
     foreach (array_map('intval', $postIds) as $postId) {
-        if (get_post_type($postId) === OptelyaRegistration::POST_TYPE && current_user_can('edit_post', $postId)) {
-            update_post_meta($postId, OptelyaRegistration::meta(OptelyaRegistration::STATUS), $status->value);
-            $changed++;
+        // Not in the trash: a cancelled place is not confirmed by mistake.
+        if (get_post_type($postId) !== OptelyaRegistration::POST_TYPE || get_post_status($postId) !== 'publish' || ! current_user_can('edit_post', $postId)) {
+            continue;
+        }
+
+        $previous = OptelyaRegistrationStatus::of(get_post_meta($postId, $key, true));
+        update_post_meta($postId, $key, $status->value);
+        $changed++;
+
+        if ($status === OptelyaRegistrationStatus::Confirmed && $previous !== $status) {
+            optelya_registration_confirmed($postId);
         }
     }
 
@@ -593,13 +670,79 @@ add_action(OPTELYA_REGISTRATION_PURGE_HOOK, static function (): void {
     optelya_purge_registrations();
 });
 
-function optelya_schedule_registration_purge(): void
+/**
+ * « Place confirmée », once whatever the clicks. Confirmed on the day of the
+ * reminder: that e-mail stands for it.
+ */
+function optelya_registration_confirmed(int $registrationId): void
 {
-    if (! wp_next_scheduled(OPTELYA_REGISTRATION_PURGE_HOOK)) {
-        wp_schedule_event(time(), 'daily', OPTELYA_REGISTRATION_PURGE_HOOK);
+    $mailed = OptelyaRegistration::meta(OptelyaRegistration::CONFIRMED_MAILED);
+
+    if (get_post_meta($registrationId, $mailed, true) === '1') {
+        return;
+    }
+
+    update_post_meta($registrationId, $mailed, '1');
+    optelya_registration_mail(OptelyaRegistrationMail::Confirmed, $registrationId);
+
+    if (OptelyaRegistration::isReminderDue(optelya_event((int) wp_get_post_parent_id($registrationId))['days'], optelya_now())) {
+        update_post_meta($registrationId, OptelyaRegistration::meta(OptelyaRegistration::REMINDED), '1');
     }
 }
-add_action('init', 'optelya_schedule_registration_purge');
+
+/**
+ * The reminders of the events two days ahead, to the confirmed places, once.
+ * Returns how many left.
+ */
+function optelya_remind_registrations(): int
+{
+    $now = optelya_now();
+    $sent = 0;
+
+    foreach (optelya_upcoming_events() as $event) {
+        if ($event['registration'] !== OptelyaEvent::REGISTRATION_SITE || ! OptelyaRegistration::isReminderDue($event['days'], $now)) {
+            continue;
+        }
+
+        $ids = get_posts([
+            'post_type' => OptelyaRegistration::POST_TYPE,
+            'post_status' => 'publish',
+            'post_parent' => $event['id'],
+            'numberposts' => -1,
+            'fields' => 'ids',
+            'meta_query' => [
+                ['key' => OptelyaRegistration::meta(OptelyaRegistration::STATUS), 'value' => OptelyaRegistrationStatus::Confirmed->value],
+                ['key' => OptelyaRegistration::meta(OptelyaRegistration::REMINDED), 'compare' => 'NOT EXISTS'],
+            ],
+        ]);
+
+        foreach (array_map('intval', $ids) as $id) {
+            // Marked first: a run started meanwhile (WP-Cron locks, mostly)
+            // skips it. A failed e-mail is not sent again.
+            update_post_meta($id, OptelyaRegistration::meta(OptelyaRegistration::REMINDED), '1');
+            $sent += optelya_registration_mail(OptelyaRegistrationMail::Reminder, $id) ? 1 : 0;
+        }
+    }
+
+    return $sent;
+}
+add_action(OPTELYA_REGISTRATION_REMINDER_HOOK, static function (): void {
+    optelya_remind_registrations();
+});
+
+/**
+ * WP-Cron, run by the visits — or by the server's cron when DISABLE_WP_CRON
+ * (readme/contact.md).
+ */
+function optelya_schedule_registration_tasks(): void
+{
+    foreach ([OPTELYA_REGISTRATION_PURGE_HOOK => 'daily', OPTELYA_REGISTRATION_REMINDER_HOOK => 'hourly'] as $hook => $recurrence) {
+        if (! wp_next_scheduled($hook)) {
+            wp_schedule_event(time(), $recurrence, $hook);
+        }
+    }
+}
+add_action('init', 'optelya_schedule_registration_tasks');
 
 /**
  * Tools → Export / Erase personal data find the registrations by e-mail.

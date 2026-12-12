@@ -157,8 +157,16 @@ add_action('template_redirect', 'optelya_refuse_unknown_year', 2);
  */
 function optelya_current_event(): array
 {
-    $id = (int) get_queried_object_id();
+    return optelya_event((int) get_queried_object_id());
+}
 
+/**
+ * An event as the catalogue has it; read from the post while not published.
+ *
+ * @return array<string, mixed>
+ */
+function optelya_event(int $id): array
+{
     return optelya_catalog()['events'][$id] ?? ['id' => $id, 'title' => get_the_title($id), 'url' => (string) get_permalink($id)] + optelya_event_fields($id);
 }
 

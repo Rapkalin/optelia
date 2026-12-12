@@ -123,3 +123,14 @@
     @include visually-hidden;
   }
 }
+
+// Page of the personal link (registration-cancel.php).
+.cancel-form {
+  max-width: 560px;
+  margin-bottom: 16px;
+
+  &__event {
+    margin: 0;
+    line-height: 1.5;
+  }
+}

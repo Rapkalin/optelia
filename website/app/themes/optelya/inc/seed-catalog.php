@@ -18,6 +18,7 @@ const OPTELYA_CATALOG_PAGES_SEEDED_OPTION = 'optelya_catalog_pages_seeded';
 const OPTELYA_PAGE_HEADINGS_SEEDED_OPTION = 'optelya_page_headings_seeded';
 const OPTELYA_EVENT_SETTINGS_SEEDED_OPTION = 'optelya_event_settings_seeded';
 const OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION = 'optelya_registration_settings_seeded';
+const OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION = 'optelya_registration_mails_seeded';
 const OPTELYA_VENDOR_READERS_SEEDED_OPTION = 'optelya_vendor_readers_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
@@ -247,6 +248,51 @@ function optelya_seed_registration_settings(): string
     update_option(OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Textes de l’inscription aux événements posés : %d réglage(s).', $filled);
+}
+
+/**
+ * 3.5.0: the e-mails, the page of the personal link, the step of the
+ * reminder. A text still as 3.4.0 wrote it gets its new version; one edited
+ * since is left. Then the settings still empty are filled.
+ */
+function optelya_seed_registration_mails(): string
+{
+    if (get_option(OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION)) {
+        return 'E-mails et annulation des inscriptions déjà posés sur cet environnement.';
+    }
+
+    if (! function_exists('update_field')) {
+        return 'ACF absent : e-mails des inscriptions non posés, ils seront rejoués.';
+    }
+
+    $data = optelya_seed_registration_settings_data();
+    $updated = 0;
+
+    acf_update_setting('autoload', true);
+
+    foreach (optelya_seed_registration_texts_3_4() as $name => $old) {
+        // Saved from the admin, a textarea's lines end with \r\n.
+        if (optelya_seed_unix_lines(optelya_field($name, 'option')) === $old) {
+            update_field($name, $data[$name], 'option');
+            $updated++;
+        }
+    }
+
+    acf_update_setting('autoload', false);
+
+    $filled = optelya_seed_fill_options($data);
+    update_option(OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('E-mails et annulation des inscriptions : %d réglage(s) posé(s), %d texte(s) de la 3.4.0 mis à jour.', $filled, $updated);
+}
+
+function optelya_seed_unix_lines(mixed $value): mixed
+{
+    return match (true) {
+        is_array($value) => array_map('optelya_seed_unix_lines', $value),
+        is_string($value) => str_replace("\r\n", "\n", $value),
+        default => $value,
+    };
 }
 
 /**

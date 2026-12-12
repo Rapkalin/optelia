@@ -188,14 +188,41 @@ function optelya_seed_event_settings_data(): array
 }
 
 /**
- * Texts of the registration on the site (3.4.0), mockup G12. The data rules
- * were decided on 12/12/2026: kept three months after the event, the person
- * says whether Optelya may contact them again. To be read again by Optelya.
+ * Texts of the registration on the site, until 3.5.0: still the same on a
+ * site, they become optelya_seed_registration_settings_data()'s.
+ *
+ * @return array<string, mixed>
+ */
+function optelya_seed_registration_texts_3_4(): array
+{
+    return [
+        OptelyaCatalogSetting::RegistrationSteps->value => [
+            ['text' => 'Vous demandez votre place : un e-mail confirme la réception.'],
+            ['text' => 'Optelya vous confirme votre place par e-mail.'],
+        ],
+        OptelyaCatalogSetting::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
+        OptelyaCatalogSetting::RegistrationMailBody->value => "Bonjour {participant},
+
+Nous avons bien reçu votre demande d’inscription à « {événement} », le {date}.
+
+L’équipe Optelya vous confirmera votre place par e-mail.
+
+L’équipe Optelya",
+    ];
+}
+
+/**
+ * Texts of the registration on the site (event page, e-mails, page of the
+ * personal link), mockup G12. The data rules were decided on 12/12/2026:
+ * kept three months after the event, the person says whether Optelya may
+ * contact them again. To be read again by Optelya.
  *
  * @return array<string, mixed>
  */
 function optelya_seed_registration_settings_data(): array
 {
+    $cancelLine = 'Annuler mon inscription ou ne plus recevoir nos invitations : {annulation}';
+
     return [
         OptelyaCatalogSetting::EventFull->value => [
             'title' => 'Cet événement est complet.',
@@ -204,9 +231,10 @@ function optelya_seed_registration_settings_data(): array
         OptelyaCatalogSetting::RegistrationSteps->value => [
             ['text' => 'Vous demandez votre place : un e-mail confirme la réception.'],
             ['text' => 'Optelya vous confirme votre place par e-mail.'],
+            ['text' => 'Un rappel vous est envoyé deux jours avant.'],
         ],
         OptelyaCatalogSetting::RegistrationConsent->value => 'J’accepte qu’Optelya me recontacte, par exemple pour ses prochains événements',
-        OptelyaCatalogSetting::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
+        OptelyaCatalogSetting::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation et un rappel. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment, depuis le lien de chaque e-mail. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
         OptelyaCatalogSetting::EventReceived->value => [
             'title' => 'Votre demande d’inscription est bien reçue.',
             'intro' => 'Un e-mail vient de vous la confirmer. Optelya vous confirmera votre place par e-mail.',
@@ -218,6 +246,58 @@ Nous avons bien reçu votre demande d’inscription à « {événement} », le {
 
 L’équipe Optelya vous confirmera votre place par e-mail.
 
+L’équipe Optelya
+
+{$cancelLine}",
+        OptelyaCatalogSetting::ConfirmedMailSubject->value => 'Votre place est confirmée – {événement}',
+        OptelyaCatalogSetting::ConfirmedMailBody->value => "Bonjour {participant},
+
+Votre place pour « {événement} » est confirmée : {date}.
+
+Lien de connexion / adresse : {accès}
+
+L’équipe Optelya
+
+{$cancelLine}",
+        OptelyaCatalogSetting::ReminderMailSubject->value => 'Rappel – {événement}, après-demain',
+        OptelyaCatalogSetting::ReminderMailBody->value => "Bonjour {participant},
+
+Rendez-vous le {date}.
+
+Lien de connexion / adresse : {accès}
+
+Un empêchement ? Libérez votre place avec le lien ci-dessous.
+
+L’équipe Optelya
+
+{$cancelLine}",
+        OptelyaCatalogSetting::CancelledMailSubject->value => 'Inscription annulée – {événement}',
+        OptelyaCatalogSetting::CancelledMailBody->value => "Bonjour {participant},
+
+Votre inscription à « {événement} » est annulée.
+
+Une erreur ? Réinscrivez-vous depuis la page de l’événement, tant qu’il reste des places.
+
 L’équipe Optelya",
+        OptelyaCatalogSetting::RegistrationMailFooter->value => 'Optelya · [adresse postale] · Vos données : voir notre politique de confidentialité.',
+        OptelyaCatalogSetting::CancelHead->value => [
+            'eyebrow' => 'Inscription',
+            'title' => 'Annuler votre inscription ?',
+            'lead' => 'Une erreur, un empêchement : libérez votre place en un clic.',
+        ],
+        OptelyaCatalogSetting::CancelEvent->value => 'Annuler mon inscription à cet événement',
+        OptelyaCatalogSetting::CancelAll->value => 'Ne plus recevoir aucun e-mail d’Optelya sur les événements',
+        OptelyaCatalogSetting::CancelDone->value => [
+            'title' => 'C’est fait : votre inscription est annulée.',
+            'intro' => 'Un e-mail vous le confirme. Votre place est rendue aux autres participants.',
+        ],
+        OptelyaCatalogSetting::CancelMuted->value => [
+            'title' => 'C’est noté : vous ne recevrez plus d’e-mail d’Optelya sur les événements.',
+            'intro' => 'Votre inscription reste valable, sans confirmation ni rappel par e-mail.',
+        ],
+        OptelyaCatalogSetting::CancelInvalid->value => [
+            'title' => 'Ce lien ne mène plus à une inscription.',
+            'intro' => 'Elle a peut-être déjà été annulée, ou effacée trois mois après l’événement. Pour toute question, écrivez-nous.',
+        ],
     ];
 }

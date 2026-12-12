@@ -30,6 +30,21 @@ final class OptelyaRegistration
 
     public const string STATUS = 'status';
 
+    /** Set when the person asked for no e-mail about the events any more. */
+    public const string MUTED = 'muted';
+
+    /** Set once the reminder is due: never sent twice. */
+    public const string REMINDED = 'reminded';
+
+    /** Set once the « place confirmée » e-mail is sent: never sent twice. */
+    public const string CONFIRMED_MAILED = 'confirmed_mailed';
+
+    /**
+     * The reminder leaves two days before, to the confirmed only — on that
+     * day, never on the eve: its « après-demain » would be wrong.
+     */
+    public const int REMINDER_DAYS = 2;
+
     /**
      * What the person typed, stored with the registration; the name is its title.
      *
@@ -63,11 +78,47 @@ final class OptelyaRegistration
     }
 
     /**
-     * « {participant} », « {événement} » and « {date} » of an e-mail written in
-     * Événements → Réglages, replaced.
+     * From two days before the start to the end of that day (WP-Cron may
+     * run late: no visit, no run).
+     *
+     * @param list<array{date: string, start: string, end: string, label: string}> $days
      */
-    public static function fill(string $text, string $person, string $event, string $date): string
+    public static function isReminderDue(array $days, DateTimeImmutable $now): bool
     {
-        return strtr($text, ['{participant}' => $person, '{événement}' => $event, '{date}' => $date]);
+        if ($days === []) {
+            return false;
+        }
+
+        $start = OptelyaEvent::startsAt($days);
+
+        $from = $start->modify('-' . self::REMINDER_DAYS . ' days');
+
+        return $now >= $from && $now->format('Y-m-d') === $from->format('Y-m-d');
+    }
+
+    /**
+     * Key of the personal link of a registration (cancel, no more e-mail): no
+     * account, no password, and nobody guesses another one's.
+     */
+    public static function key(int $id, string $email, string $secret): string
+    {
+        return substr(hash_hmac('sha256', $id . '|' . strtolower($email), $secret), 0, 32);
+    }
+
+    /**
+     * The « {…} » of an e-mail written in Événements → Réglages, replaced;
+     * an unknown one is left as typed.
+     *
+     * @param array<string, string> $values Keyed by OptelyaRegistrationMail::PLACEHOLDERS.
+     */
+    public static function fill(string $text, array $values): string
+    {
+        $pairs = [];
+
+        foreach ($values as $name => $value) {
+            $pairs['{' . $name . '}'] = $value;
+        }
+
+        return strtr($text, $pairs);
     }
 }
