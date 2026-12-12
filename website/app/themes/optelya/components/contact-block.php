@@ -2,13 +2,16 @@
 
 /**
  * Contact block (target of every "talk to an expert" link): intro, steps and
- * the form, handled by inc/contact.php. It works without JavaScript; after a
- * failure the page comes back with what was typed.
+ * the form, handled by inc/contact.php — or, on an event page, the
+ * registration form (inc/registrations.php). It works without JavaScript;
+ * after a failure the page comes back with what was typed.
  *
+ * @param OptelyaForm  $args['form']    Default: the contact form.
  * @param string       $args['title']
  * @param string       $args['lead']
  * @param list<string> $args['steps']
  * @param string       $args['notice']
+ * @param string       $args['consent'] Label of the box « may Optelya contact you again? »; none when empty.
  *
  * @package optelya
  */
@@ -23,6 +26,10 @@ $title = (string) preg_replace(['/(?<=\p{L})-(?=\p{L})/u', '/ (?=[?!:;])/u'], ["
 $lead = (string) ($args['lead'] ?? '');
 $steps = (array) ($args['steps'] ?? []);
 $notice = (string) ($args['notice'] ?? '');
+$form = $args['form'] ?? OptelyaForm::Contact;
+$form = $form instanceof OptelyaForm ? $form : OptelyaForm::Contact;
+$consent = (string) ($args['consent'] ?? '');
+$consentId = 'contact-consent';
 $state = optelya_contact_state();
 $outcome = $state['outcome'];
 ?>
@@ -45,7 +52,7 @@ $outcome = $state['outcome'];
             <?php endif; ?>
         </div>
 
-        <form class="card contact-form" method="post" action="#<?php echo esc_attr(OptelyaContactForm::STATUS_ANCHOR); ?>" aria-label="<?php esc_attr_e('Demande de contact', 'optelya'); ?>">
+        <form class="card contact-form" method="post" action="#<?php echo esc_attr(OptelyaContactForm::STATUS_ANCHOR); ?>" aria-label="<?php echo esc_attr($form->label()); ?>">
             <?php if ($outcome !== null) : ?>
                 <p class="contact-form__status contact-form__status--<?php echo $outcome->isSuccess() ? 'success' : 'error'; ?>" role="<?php echo $outcome->isSuccess() ? 'status' : 'alert'; ?>" id="<?php echo esc_attr(OptelyaContactForm::STATUS_ANCHOR); ?>" tabindex="-1">
                     <?php echo esc_html($outcome->message()); ?>
@@ -54,7 +61,7 @@ $outcome = $state['outcome'];
 
             <p class="contact-form__legend"><?php esc_html_e('Tous les champs sont obligatoires, sauf mention « (facultatif) ».', 'optelya'); ?></p>
 
-            <?php foreach (OptelyaContactField::cases() as $field) : ?>
+            <?php foreach ($form->fields() as $field) : ?>
                 <?php
                 $inputId = 'contact-' . $field->value;
                 $errorId = $inputId . '-error';
@@ -84,14 +91,24 @@ $outcome = $state['outcome'];
                 </div>
             <?php endforeach; ?>
 
+            <?php if ($consent !== '') : ?>
+                <div class="contact-form__check">
+                    <input id="<?php echo esc_attr($consentId); ?>" name="<?php echo esc_attr(OptelyaContactForm::CONSENT); ?>" type="checkbox" value="1" <?php checked(($state['values']['consent'] ?? '') === '1'); ?>>
+                    <label for="<?php echo esc_attr($consentId); ?>">
+                        <?php echo esc_html($consent); ?>
+                        <span class="contact-form__optional"><?php esc_html_e('(facultatif)', 'optelya'); ?></span>
+                    </label>
+                </div>
+            <?php endif; ?>
+
             <div class="contact-form__trap" aria-hidden="true">
                 <label for="contact-<?php echo esc_attr(OptelyaContactForm::HONEYPOT); ?>"><?php esc_html_e('Ne pas remplir ce champ', 'optelya'); ?></label>
                 <input id="contact-<?php echo esc_attr(OptelyaContactForm::HONEYPOT); ?>" name="<?php echo esc_attr(OptelyaContactForm::HONEYPOT); ?>" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <input type="hidden" name="<?php echo esc_attr(OptelyaContactForm::ACTION_FIELD); ?>" value="<?php echo esc_attr(OptelyaContactForm::ACTION); ?>">
+            <input type="hidden" name="<?php echo esc_attr(OptelyaContactForm::ACTION_FIELD); ?>" value="<?php echo esc_attr($form->value); ?>">
             <input type="hidden" name="<?php echo esc_attr(OptelyaContactForm::TOKEN); ?>" value="<?php echo esc_attr(optelya_contact_token()); ?>">
 
-            <button class="button button--large contact-form__submit" type="submit"><?php esc_html_e('Envoyer ma demande', 'optelya'); ?></button>
+            <button class="button button--large contact-form__submit" type="submit"><?php echo esc_html($form->submit()); ?></button>
             <?php if ($notice !== '') : ?>
                 <p class="contact-form__notice"><?php echo esc_html($notice); ?></p>
             <?php endif; ?>

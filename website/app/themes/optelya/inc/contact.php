@@ -101,11 +101,10 @@ function optelya_contact_send(array $values): bool
 {
     $lines = [];
 
-    foreach (OptelyaContactField::cases() as $field) {
+    foreach (OptelyaForm::Contact->fields() as $field) {
         $lines[] = $field->label() . ' : ' . ($values[$field->value] !== '' ? $values[$field->value] : '—');
     }
 
-    // The page the form was sent from: on an event page, the event the person registers for.
     $pageId = is_singular() ? (int) get_queried_object_id() : 0;
     $pageTitle = $pageId > 0 ? wp_specialchars_decode(get_the_title($pageId), ENT_QUOTES) : '';
     $lines[] = __('Page', 'optelya') . ' : ' . ($pageId > 0 ? $pageTitle . ' — ' . get_permalink($pageId) : home_url('/'));
@@ -117,16 +116,6 @@ function optelya_contact_send(array $values): bool
         $values[OptelyaContactField::Company->value],
     );
 
-    if (is_singular(OptelyaPostType::Event->value)) {
-        $subject = sprintf(
-            /* translators: 1: site name, 2: event, 3: company */
-            __('[%1$s] Inscription — %2$s — %3$s', 'optelya'),
-            wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES),
-            $pageTitle,
-            $values[OptelyaContactField::Company->value],
-        );
-    }
-
     // The address is validated, and clean() strips line breaks: no header
     // can be injected through Reply-To.
     $headers = ['Reply-To: ' . $values[OptelyaContactField::Email->value]];
@@ -135,9 +124,13 @@ function optelya_contact_send(array $values): bool
 }
 
 /**
+ * The guards both forms share, then $deliver: what the form does with a valid
+ * submission.
+ *
  * @param array{values: array<string, string>, invalid: list<OptelyaContactField>} $checked
+ * @param callable(array<string, string>): OptelyaContactOutcome $deliver
  */
-function optelya_contact_outcome(array $input, array $checked): OptelyaContactOutcome
+function optelya_contact_outcome(array $input, array $checked, callable $deliver): OptelyaContactOutcome
 {
     if (($input[OptelyaContactForm::HONEYPOT] ?? '') !== '') {
         return OptelyaContactOutcome::Honeypot;
@@ -158,22 +151,22 @@ function optelya_contact_outcome(array $input, array $checked): OptelyaContactOu
         return OptelyaContactOutcome::Invalid;
     }
 
-    return optelya_contact_send($checked['values']) ? OptelyaContactOutcome::Sent : OptelyaContactOutcome::MailFailed;
+    return $deliver($checked['values']);
+}
+
+function optelya_form_is_posted(OptelyaForm $form): bool
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST[OptelyaContactForm::ACTION_FIELD] ?? '') === $form->value;
 }
 
 /**
- * Posted to the page that shows the form. A success redirects (refreshing
- * does not send twice); a failure renders the page again with what was typed.
+ * A success redirects (refreshing does not send twice); a failure renders the
+ * page again with what was typed.
+ *
+ * @param array{values: array<string, string>, invalid: list<OptelyaContactField>} $checked
  */
-function optelya_contact_handle(): void
+function optelya_form_finish(OptelyaForm $form, OptelyaContactOutcome $outcome, array $checked): void
 {
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_POST[OptelyaContactForm::ACTION_FIELD] ?? '') !== OptelyaContactForm::ACTION) {
-        return;
-    }
-
-    $input = wp_unslash($_POST);
-    $checked = OptelyaContactForm::validate($input);
-    $outcome = optelya_contact_outcome($input, $checked);
     optelya_contact_record($outcome);
 
     if (! $outcome->isSuccess()) {
@@ -183,9 +176,25 @@ function optelya_contact_handle(): void
     }
 
     $page = get_permalink();
-    $target = add_query_arg(OPTELYA_CONTACT_QUERY, OptelyaContactOutcome::Sent->value, $page !== false ? $page : home_url('/'));
+    $target = add_query_arg(OPTELYA_CONTACT_QUERY, $form->success()->value, $page !== false ? $page : home_url('/'));
     wp_safe_redirect($target . '#' . OptelyaContactForm::STATUS_ANCHOR, 303);
     exit;
+}
+
+/**
+ * Posted to the page that shows the form.
+ */
+function optelya_contact_handle(): void
+{
+    if (! optelya_form_is_posted(OptelyaForm::Contact)) {
+        return;
+    }
+
+    $input = wp_unslash($_POST);
+    $checked = OptelyaContactForm::validate($input);
+    $deliver = static fn(array $values): OptelyaContactOutcome => optelya_contact_send($values) ? OptelyaContactOutcome::Sent : OptelyaContactOutcome::MailFailed;
+
+    optelya_form_finish(OptelyaForm::Contact, optelya_contact_outcome($input, $checked, $deliver), $checked);
 }
 add_action('template_redirect', 'optelya_contact_handle');
 

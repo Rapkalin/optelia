@@ -11,6 +11,7 @@
 require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaRole.php';
 require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaPostType.php';
 require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaAdminScreen.php';
+require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaRegistration.php';
 
 it('allows both roles the screens they work in', function (string $pagenow, array $query) {
     foreach (OptelyaRole::cases() as $role) {
@@ -44,6 +45,7 @@ it('opens menus, customizer, taxonomies and the Contact menu to the editor only'
     ['term.php', ['taxonomy' => 'any', 'post_type' => 'attachment']],
     ['admin.php', ['page' => OptelyaAdminScreen::CONTACT_PAGE]],
     ['admin.php', ['page' => OptelyaAdminScreen::CONTACT_SETTINGS_PAGE]],
+    'registrations to the events' => ['edit.php', ['post_type' => OptelyaRegistration::POST_TYPE]],
 ]);
 
 it('opens no other plugin page through admin.php, even to the editor', function () {

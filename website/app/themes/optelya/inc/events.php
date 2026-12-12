@@ -165,7 +165,7 @@ function optelya_current_event(): array
 /**
  * The fields of an event, as the catalogue keeps them.
  *
- * @return array{type: string, lead: string, vendor: int, tags: list<string>, days: list<array{date: string, start: string, end: string, label: string}>, place: string, place_details: string, registration: string, registration_url: string, organizer: string, deadline: string}
+ * @return array{type: string, lead: string, vendor: int, tags: list<string>, days: list<array{date: string, start: string, end: string, label: string}>, place: string, place_details: string, registration: string, registration_url: string, organizer: string, deadline: string, places: int}
  */
 function optelya_event_fields(int $id): array
 {
@@ -184,6 +184,7 @@ function optelya_event_fields(int $id): array
         'registration_url' => $text('registration_url'),
         'organizer' => $text('organizer'),
         'deadline' => $text('deadline'),
+        'places' => (int) optelya_field('places', $id),
     ];
 }
 
@@ -237,7 +238,51 @@ add_filter('acf/validate_value/key=field_optelya_event_days', 'optelya_validate_
  */
 function optelya_event_state(array $event): OptelyaEventState
 {
-    return OptelyaEvent::state($event['days'], $event['registration'], $event['deadline'], optelya_now());
+    return OptelyaEvent::state($event['days'], $event['registration'], $event['deadline'], optelya_now(), optelya_event_remaining($event) === 0);
+}
+
+/**
+ * Places left, null without a limit. Read at the time of the visit, never
+ * from the catalogue's cache.
+ *
+ * @param array<string, mixed> $event
+ */
+function optelya_event_remaining(array $event): ?int
+{
+    return OptelyaRegistration::remaining($event['places'], optelya_registrations_taken()[$event['id']] ?? 0);
+}
+
+/**
+ * « 18 places restantes », '' without a limit.
+ *
+ * @param array<string, mixed> $event
+ */
+function optelya_event_places_text(array $event): string
+{
+    $remaining = optelya_event_remaining($event);
+
+    return match ($remaining) {
+        null => '',
+        0 => __('Complet', 'optelya'),
+        /* translators: %d: places left */
+        default => sprintf(_n('%d place restante', '%d places restantes', $remaining, 'optelya'), $remaining),
+    };
+}
+
+/**
+ * Above the registration form: « 18 places restantes, inscriptions jusqu'au
+ * mardi 8 décembre. », '' with neither.
+ *
+ * @param array<string, mixed> $event
+ */
+function optelya_event_availability(array $event): string
+{
+    $deadline = OptelyaEvent::deadlineText($event['deadline']);
+    /* translators: %s: last day to register, « mardi 8 décembre » */
+    $until = $deadline !== '' ? sprintf(__('inscriptions jusqu’au %s', 'optelya'), $deadline) : '';
+    $text = implode(', ', array_filter([optelya_event_places_text($event), $until]));
+
+    return $text !== '' ? mb_ucfirst($text) . '.' : '';
 }
 
 /**
@@ -304,7 +349,7 @@ function optelya_event_card(array $event, bool $dated): array
             /* translators: %s: organiser of the event */
             OptelyaEventState::External => sprintf(__('Inscription sur le site de %s', 'optelya'), optelya_event_organizer($event)),
             OptelyaEventState::Closed => __('Inscriptions closes', 'optelya'),
-            default => '',
+            default => optelya_event_places_text($event),
         },
         /* translators: %s: last day to register, « mardi 8 décembre » */
         'source' => $state === OptelyaEventState::Open && $deadline !== '' ? sprintf(__('Inscriptions jusqu’au %s', 'optelya'), $deadline) : '',
@@ -342,8 +387,10 @@ function optelya_event_facts(array $event): array
     $days = $event['days'];
     $hours = OptelyaEvent::hours($days);
     $deadline = OptelyaEvent::deadlineText($event['deadline']);
+    $state = optelya_event_state($event);
+    $places = in_array($state, [OptelyaEventState::Open, OptelyaEventState::Full], true) ? optelya_event_places_text($event) : '';
 
-    return [
+    $facts = [
         ['term' => count($days) > 1 ? __('Dates', 'optelya') : __('Date', 'optelya'), 'detail' => OptelyaEvent::dateText($days)],
         [
             'term' => __('Horaires', 'optelya'),
@@ -351,9 +398,18 @@ function optelya_event_facts(array $event): array
             'detail' => $hours !== '' ? sprintf(__('%s (heure de Paris)', 'optelya'), $hours) : __('Selon le jour : voir le programme ci-dessous', 'optelya'),
         ],
         ['term' => __('Lieu', 'optelya'), 'detail' => implode(' · ', array_filter([$event['place'], $event['place_details']]))],
+    ];
+
+    if ($places !== '') {
+        $facts[] = ['term' => __('Places', 'optelya'), 'detail' => $places];
+    }
+
+    // Full: « Places : Complet » says it all (mockup complet.html).
+    return $state === OptelyaEventState::Full ? $facts : [
+        ...$facts,
         [
             'term' => __('Inscriptions', 'optelya'),
-            'detail' => match (optelya_event_state($event)) {
+            'detail' => match ($state) {
                 /* translators: %s: organiser of the event */
                 OptelyaEventState::External => sprintf(__('Sur le site de %s', 'optelya'), optelya_event_organizer($event)),
                 /* translators: %s: last day to register */

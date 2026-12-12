@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e6610e8a96fd66fcfbf25c2c2bbb6606",
+    "content-hash": "6edf298a9b808c89243bf780c921ec92",
     "packages": [
         {
             "name": "composer/installers",

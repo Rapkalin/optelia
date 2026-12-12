@@ -20,6 +20,71 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_optelya_contact_event_recipients",
+            "label": "Destinataires des inscriptions aux événements",
+            "name": "event_recipients",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Chaque événement choisit dans cette liste qui reçoit ses inscriptions (champ « Destinataire des inscriptions » de l’événement) : un contributeur choisit, sans pouvoir saisir d’adresse. Événement sans choix : le destinataire des demandes de contact, ci-dessus.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un destinataire",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_optelya_contact_event_recipient_name",
+                    "label": "Nom",
+                    "name": "name",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Ex. Commercial, Formation.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_optelya_contact_event_recipients"
+                },
+                {
+                    "key": "field_optelya_contact_event_recipient_email",
+                    "label": "Adresse e-mail",
+                    "name": "email",
+                    "aria-label": "",
+                    "type": "email",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_optelya_contact_event_recipients"
+                }
+            ]
         }
     ],
     "location": [
@@ -39,5 +104,6 @@
     "hide_on_screen": "",
     "active": true,
     "description": "Réglages du formulaire de contact.",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1797091432
 }

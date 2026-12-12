@@ -71,9 +71,18 @@ enum OptelyaCatalogSetting: string
     case EventRegistration = 'event_registration';
     case EventExternal = 'event_external';
     case EventClosed = 'event_closed';
+    case EventFull = 'event_full';
     case EventEnded = 'event_ended';
     case EventOthers = 'event_others';
     case EventContactTitle = 'event_contact_title';
+
+    // Registration on the site (event page and e-mail).
+    case RegistrationSteps = 'registration_steps';
+    case RegistrationConsent = 'registration_consent';
+    case RegistrationNotice = 'registration_notice';
+    case EventReceived = 'event_received';
+    case RegistrationMailSubject = 'registration_mail_subject';
+    case RegistrationMailBody = 'registration_mail_body';
 
     /**
      * Head of a content type's list, if it has one.

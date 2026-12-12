@@ -19,7 +19,11 @@ final class OptelyaContactForm
      */
     public const string ACTION_FIELD = 'optelya_action';
 
-    public const string ACTION = 'optelya_contact';
+    /**
+     * Box of a registration: may Optelya contact the person again? Unticked
+     * by default (decision 24).
+     */
+    public const string CONSENT = 'contact_consent';
 
     /**
      * Invisible field: a human leaves it empty, a robot fills every input.
@@ -78,12 +82,12 @@ final class OptelyaContactForm
     /**
      * @return array{values: array<string, string>, invalid: list<OptelyaContactField>}
      */
-    public static function validate(array $input): array
+    public static function validate(array $input, OptelyaForm $form = OptelyaForm::Contact): array
     {
         $values = [];
         $invalid = [];
 
-        foreach (OptelyaContactField::cases() as $field) {
+        foreach ($form->fields() as $field) {
             $value = $field->clean($input[$field->inputName()] ?? '');
             $values[$field->value] = $value;
 

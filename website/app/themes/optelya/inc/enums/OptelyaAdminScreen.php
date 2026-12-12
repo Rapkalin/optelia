@@ -81,6 +81,11 @@ final class OptelyaAdminScreen
                 return true;
             }
 
+            // Registrations to the events: personal data, as the Contact menu.
+            if ($pagenow === 'edit.php' && ($query['post_type'] ?? '') === OptelyaRegistration::POST_TYPE) {
+                return true;
+            }
+
             // admin.php serves every plugin's top-level page: ours only.
             if ($pagenow === 'admin.php') {
                 return in_array($query['page'] ?? '', [self::CONTACT_PAGE, self::CONTACT_SETTINGS_PAGE], true);

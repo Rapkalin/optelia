@@ -358,6 +358,69 @@
             "first_day": 1
         },
         {
+            "key": "field_optelya_event_places",
+            "label": "Nombre de places",
+            "name": "places",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Facultatif. Vide : sans limite. Une place est prise dès la demande ; une inscription mise à la corbeille la rend. À 0 place, l’événement affiche « Complet » et le formulaire disparaît.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": 1,
+            "max": "",
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_recipient",
+            "label": "Destinataire des inscriptions",
+            "name": "recipient",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Qui reçoit chaque inscription par e-mail. La liste se gère dans Contact → Configuration (éditeur et administrateur). Vide : le destinataire des demandes de contact.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {},
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "allow_custom": 0,
+            "search_placeholder": ""
+        },
+        {
             "key": "field_optelya_event_sections",
             "label": "Blocs de la page",
             "name": "sections",
@@ -711,5 +774,6 @@
     ],
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1797091432
 }

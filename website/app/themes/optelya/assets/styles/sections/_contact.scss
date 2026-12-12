@@ -103,6 +103,22 @@
     color: $color-accent-dark;
   }
 
+  &__check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: $font-size-sm;
+    line-height: 1.4;
+
+    input {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      margin: 1px 0 0;
+      accent-color: $color-ink;
+    }
+  }
+
   &__trap {
     @include visually-hidden;
   }

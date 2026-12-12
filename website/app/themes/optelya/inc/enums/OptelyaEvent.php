@@ -103,12 +103,12 @@ final class OptelyaEvent
     /**
      * @param list<array{date: string, start: string, end: string, label: string}> $days
      */
-    public static function state(array $days, string $registration, string $deadline, DateTimeImmutable $now): OptelyaEventState
+    public static function state(array $days, string $registration, string $deadline, DateTimeImmutable $now, bool $full = false): OptelyaEventState
     {
         return match (true) {
             self::isPast($days, $now) => OptelyaEventState::Ended,
             $registration === self::REGISTRATION_EXTERNAL => OptelyaEventState::External,
-            self::isOpen($days, $deadline, $now) => OptelyaEventState::Open,
+            self::isOpen($days, $deadline, $now) => $full ? OptelyaEventState::Full : OptelyaEventState::Open,
             default => OptelyaEventState::Closed,
         };
     }

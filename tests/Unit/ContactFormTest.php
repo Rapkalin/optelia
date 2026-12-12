@@ -9,6 +9,7 @@ $enums = OPTELYA_THEME_DIR . 'inc/enums/';
 require_once $enums . 'OptelyaContactField.php';
 require_once $enums . 'OptelyaContactOutcome.php';
 require_once $enums . 'OptelyaContactForm.php';
+require_once $enums . 'OptelyaForm.php';
 
 const CONTACT_TEST_SECRET = 'test-secret';
 
@@ -119,7 +120,7 @@ it('does not tell a fast visitor that the page expired', function () {
 it('lets the honeypot pass for a success, nothing else', function () {
     $successes = array_filter(OptelyaContactOutcome::cases(), static fn(OptelyaContactOutcome $o): bool => $o->isSuccess());
 
-    expect(array_values($successes))->toBe([OptelyaContactOutcome::Sent, OptelyaContactOutcome::Honeypot]);
+    expect(array_values($successes))->toBe([OptelyaContactOutcome::Sent, OptelyaContactOutcome::Registered, OptelyaContactOutcome::Honeypot]);
 });
 
 it('counts outcomes per month, newest first', function () {

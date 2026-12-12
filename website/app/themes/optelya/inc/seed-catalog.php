@@ -17,6 +17,7 @@ const OPTELYA_CARD_TEXTS_SEEDED_OPTION = 'optelya_card_texts_seeded';
 const OPTELYA_CATALOG_PAGES_SEEDED_OPTION = 'optelya_catalog_pages_seeded';
 const OPTELYA_PAGE_HEADINGS_SEEDED_OPTION = 'optelya_page_headings_seeded';
 const OPTELYA_EVENT_SETTINGS_SEEDED_OPTION = 'optelya_event_settings_seeded';
+const OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION = 'optelya_registration_settings_seeded';
 const OPTELYA_VENDOR_READERS_SEEDED_OPTION = 'optelya_vendor_readers_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
@@ -226,6 +227,26 @@ function optelya_seed_event_settings(): string
     update_option(OPTELYA_EVENT_SETTINGS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Réglages des événements posés : %d réglage(s).', $filled);
+}
+
+/**
+ * Texts of the registration on the site (3.4.0), on a site seeded before it
+ * too; once per environment, never over what was typed.
+ */
+function optelya_seed_registration_settings(): string
+{
+    if (get_option(OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION)) {
+        return 'Textes de l’inscription aux événements déjà posés sur cet environnement.';
+    }
+
+    if (! function_exists('update_field')) {
+        return 'ACF absent : textes de l’inscription non posés, ils seront rejoués.';
+    }
+
+    $filled = optelya_seed_fill_options(optelya_seed_registration_settings_data());
+    update_option(OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('Textes de l’inscription aux événements posés : %d réglage(s).', $filled);
 }
 
 /**

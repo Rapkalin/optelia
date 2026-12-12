@@ -186,3 +186,38 @@ function optelya_seed_event_settings_data(): array
         OptelyaCatalogSetting::EventContactTitle->value => 'Une autre date vous conviendrait ? Parlons-en.',
     ];
 }
+
+/**
+ * Texts of the registration on the site (3.4.0), mockup G12. The data rules
+ * were decided on 12/12/2026: kept three months after the event, the person
+ * says whether Optelya may contact them again. To be read again by Optelya.
+ *
+ * @return array<string, mixed>
+ */
+function optelya_seed_registration_settings_data(): array
+{
+    return [
+        OptelyaCatalogSetting::EventFull->value => [
+            'title' => 'Cet événement est complet.',
+            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
+        ],
+        OptelyaCatalogSetting::RegistrationSteps->value => [
+            ['text' => 'Vous demandez votre place : un e-mail confirme la réception.'],
+            ['text' => 'Optelya vous confirme votre place par e-mail.'],
+        ],
+        OptelyaCatalogSetting::RegistrationConsent->value => 'J’accepte qu’Optelya me recontacte, par exemple pour ses prochains événements',
+        OptelyaCatalogSetting::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
+        OptelyaCatalogSetting::EventReceived->value => [
+            'title' => 'Votre demande d’inscription est bien reçue.',
+            'intro' => 'Un e-mail vient de vous la confirmer. Optelya vous confirmera votre place par e-mail.',
+        ],
+        OptelyaCatalogSetting::RegistrationMailSubject->value => 'Demande reçue – {événement}',
+        OptelyaCatalogSetting::RegistrationMailBody->value => "Bonjour {participant},
+
+Nous avons bien reçu votre demande d’inscription à « {événement} », le {date}.
+
+L’équipe Optelya vous confirmera votre place par e-mail.
+
+L’équipe Optelya",
+    ];
+}

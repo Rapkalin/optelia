@@ -14,6 +14,8 @@ if (! defined('ABSPATH')) {
 enum OptelyaContactOutcome: string
 {
     case Sent = 'sent';
+    case Registered = 'registered';
+    case Closed = 'closed';
     case MailFailed = 'mail_failed';
     case Invalid = 'invalid';
     case Expired = 'expired';
@@ -25,6 +27,8 @@ enum OptelyaContactOutcome: string
     {
         return match ($this) {
             self::Sent => __('Envoyées', 'optelya'),
+            self::Registered => __('Inscriptions', 'optelya'),
+            self::Closed => __('Inscriptions closes ou complet', 'optelya'),
             self::MailFailed => __('E-mail en échec', 'optelya'),
             self::Invalid => __('Champs invalides', 'optelya'),
             self::Expired => __('Page expirée', 'optelya'),
@@ -42,6 +46,8 @@ enum OptelyaContactOutcome: string
     {
         return match ($this) {
             self::Sent, self::Honeypot => __('Merci, votre demande a bien été envoyée. Un expert vous répondra rapidement.', 'optelya'),
+            self::Registered => __('Votre demande d’inscription est bien reçue.', 'optelya'),
+            self::Closed => __('Les inscriptions à cet événement sont closes : il n’y a plus de place, ou la date limite est passée.', 'optelya'),
             self::MailFailed => __('Votre demande n’a pas pu être envoyée. Merci de réessayer dans quelques minutes.', 'optelya'),
             self::Invalid => __('Merci de corriger les champs signalés.', 'optelya'),
             self::Expired => __('La page a expiré : merci de renvoyer votre demande.', 'optelya'),
@@ -52,6 +58,6 @@ enum OptelyaContactOutcome: string
 
     public function isSuccess(): bool
     {
-        return in_array($this, [self::Sent, self::Honeypot], true);
+        return in_array($this, [self::Sent, self::Registered, self::Honeypot], true);
     }
 }

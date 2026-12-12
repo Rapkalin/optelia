@@ -16,6 +16,7 @@ enum OptelyaContactField: string
     case Name = 'name';
     case Email = 'email';
     case Company = 'company';
+    case Role = 'role';
     case Phone = 'phone';
     case Project = 'project';
 
@@ -25,6 +26,7 @@ enum OptelyaContactField: string
             self::Name => __('Nom et prénom', 'optelya'),
             self::Email => __('E-mail professionnel', 'optelya'),
             self::Company => __('Société', 'optelya'),
+            self::Role => __('Fonction', 'optelya'),
             self::Phone => __('Téléphone', 'optelya'),
             self::Project => __('Votre projet en une phrase', 'optelya'),
         };
@@ -54,6 +56,7 @@ enum OptelyaContactField: string
             self::Name => 'name',
             self::Email => 'email',
             self::Company => 'organization',
+            self::Role => 'organization-title',
             self::Phone => 'tel',
             self::Project => 'off',
         };

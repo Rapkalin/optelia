@@ -231,7 +231,7 @@
             "name": "event_registration",
             "aria-label": "",
             "type": "clone",
-            "instructions": "Au-dessus du formulaire. Étapes et mention : celles de la section contact de l’accueil.",
+            "instructions": "Au-dessus du formulaire, après les places restantes et la date limite. Étapes, case et mention : onglet « Inscription sur le site ».",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -276,6 +276,28 @@
             "aria-label": "",
             "type": "clone",
             "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_settings_event_full",
+            "label": "Événement complet",
+            "name": "event_full",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Quand il n’y a plus de place. Suivi du bouton vers un expert.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -354,6 +376,170 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_tab_registration",
+            "label": "Inscription sur le site",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_event_settings_registration_steps",
+            "label": "Étapes",
+            "name": "registration_steps",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "À côté du formulaire, numérotées automatiquement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_optelya_event_settings_registration_step_text",
+            "button_label": "Ajouter une étape",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_optelya_event_settings_registration_step_text",
+                    "label": "Étape",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_optelya_event_settings_registration_steps"
+                }
+            ]
+        },
+        {
+            "key": "field_optelya_event_settings_registration_consent",
+            "label": "Case « être recontacté »",
+            "name": "registration_consent",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Facultative, jamais cochée d’avance. La réponse figure dans l’e-mail d’inscription et dans la liste des inscrits. Vide : pas de case.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_registration_notice",
+            "label": "Mention sous le formulaire",
+            "name": "registration_notice",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Obligatoire au sens du RGPD : à quoi servent les données, qui les reçoit, combien de temps elles sont gardées (trois mois après l’événement, effacement automatique), comment exercer ses droits.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 6,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_settings_event_received",
+            "label": "Demande reçue",
+            "name": "event_received",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "À la place du formulaire, après l’envoi.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_settings_registration_mail_subject",
+            "label": "Objet de l’e-mail « demande reçue »",
+            "name": "registration_mail_subject",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Envoyé à la personne dès sa demande. {participant}, {événement} et {date} sont remplacés. Vide : le titre de l’événement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_settings_registration_mail_body",
+            "label": "Texte de l’e-mail « demande reçue »",
+            "name": "registration_mail_body",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Texte brut. {participant}, {événement} et {date} sont remplacés. Vide : aucun e-mail n’est envoyé à la personne.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 10,
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -385,5 +571,6 @@
     ],
     "active": true,
     "description": "Contenus communs à l’agenda, à la page de tous les événements et à toutes les fiches événement.",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1797091432
 }

@@ -17,6 +17,8 @@ enum OptelyaEventState
     case Open;
     /** Registration on the organiser's site. */
     case External;
+    /** Registration on the site, open, but no place left. */
+    case Full;
     /** Deadline passed, or the event started. */
     case Closed;
     /** The last day is over. */

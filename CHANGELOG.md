@@ -10,6 +10,36 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.4.0
+
+### Ajouté
+
+- **Inscription aux événements sur le site** : nom, e-mail, société, fonction
+  facultative, et une case facultative pour accepter d'être recontacté par
+  Optelya. La personne reçoit un e-mail « demande reçue », Optelya un e-mail
+  avec l'inscription ; une page sans rechargement en double, et le message
+  « demande reçue » à la place du formulaire.
+- **Nombre de places** par événement (facultatif) : « 18 places restantes » sur
+  la carte et la fiche, puis « Complet » et le formulaire disparaît. Une place
+  est prise dès la demande ; une inscription à la corbeille la rend.
+- **Les inscrits dans l'admin**, *Événements → Inscriptions* (administrateur et
+  éditeur seulement) : filtre par événement, « Confirmer la place », corbeille ;
+  le nombre d'inscrits dans la liste des événements.
+- **Destinataire par événement**, choisi dans une liste tenue dans *Contact →
+  Configuration* ; sans choix, le destinataire des demandes de contact.
+- **Textes de l'inscription contribuables** dans *Événements → Réglages* :
+  étapes, case, mention sur les données, message et e-mail « demande reçue »,
+  événement complet.
+- **Données des inscrits effacées trois mois après l'événement**, chaque jour,
+  automatiquement ; export et effacement par adresse dans les outils RGPD de
+  WordPress.
+
+### Modifié
+
+- Sur une fiche événement aux inscriptions closes, le formulaire est une
+  demande de contact ordinaire (l'objet de l'e-mail ne dit plus
+  « Inscription »).
+
 ## 3.3.0
 
 ### Modifié

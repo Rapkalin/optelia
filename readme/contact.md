@@ -100,3 +100,61 @@ boîte de réception. Un e-mail en échec est aussi inscrit dans *Outils → Jou
 jeton (trop tôt, trop tard, falsifié), compteurs et leur purge. Vérifié en
 cassant le code : sans retrait des retours à la ligne, sans contrôle de
 signature, sans délai minimal, la suite passe au rouge.
+
+## Inscriptions aux événements
+
+Depuis la 3.4.0, le formulaire d'une fiche événement (inscription « sur le
+site Optelya ») est un **formulaire d'inscription** : même bloc, mêmes
+protections et mêmes compteurs que le contact, traité par
+`inc/registrations.php` ; règles pures dans `inc/enums/OptelyaRegistration.php`
+(testées par `tests/Unit/RegistrationTest.php`).
+
+- **Champs** : nom, e-mail, société, fonction (facultative), et une **case
+  facultative, jamais cochée d'avance** : « J'accepte qu'Optelya me
+  recontacte… » (décision du 12/12/2026). La réponse figure dans l'e-mail et
+  dans la liste des inscrits.
+- **Places** : facultatives, par événement. Une place est prise **dès la
+  demande** (décision 22) ; une inscription mise à la corbeille la rend. À zéro,
+  la fiche et sa carte affichent « Complet », le formulaire disparaît (pas de
+  liste d'attente, décision 23). L'état est revérifié à l'envoi : date limite,
+  début et places.
+- **Une adresse = une place** par événement. Une seconde demande de la même
+  adresse reçoit la même réponse, sans nouvelle inscription ni e-mail : rien ne
+  dit si une adresse est déjà inscrite.
+- **Deux e-mails** : l'inscription, au destinataire de l'événement
+  (`Reply-To` = la personne, avec le lien vers les inscrits) ; « demande reçue »,
+  à la personne, texte saisi dans *Événements → Réglages* (repères
+  `{participant}`, `{événement}`, `{date}` ; vide, pas d'e-mail).
+- **Après l'envoi** : `?contact=registered#contact-status`, le message
+  « demande reçue » à la place du formulaire.
+
+### Destinataire des inscriptions
+
+Liste « Destinataires des inscriptions aux événements » (nom + adresse) dans
+**_Contact → Configuration_**, réservée aux administrateurs et éditeurs ; chaque
+événement **choisit dans cette liste** (champ « Destinataire des
+inscriptions »). Un contributeur choisit sans pouvoir saisir d'adresse : à
+l'envoi, une adresse absente de la liste est ignorée. Sans choix : le
+destinataire des demandes de contact.
+
+### Les inscrits : *Événements → Inscriptions*
+
+Réservé aux administrateurs et éditeurs (`optelya_manage_contact`, comme le
+menu Contact ; décision du 27/11/2026). Filtre par événement, colonnes nom,
+e-mail, société, fonction, recontact, événement, place, date. Actions : **«
+Confirmer la place »** (la confirmation part ensuite à la main), « Remettre à
+confirmer », corbeille. Pas d'écran de modification, pas de création à la main.
+La liste des événements affiche le nombre d'inscrits (et de places).
+
+### Durée de conservation : trois mois après l'événement
+
+Décision du 12/12/2026, alignée sur la pratique de la CNIL pour ses propres
+événements (référentiel « gestion commerciale » : 3 ans pour la prospection,
+inutile ici). Une tâche quotidienne (`optelya_purge_registrations`, WP-Cron)
+**efface définitivement** les inscriptions des événements finis depuis trois
+mois, corbeille comprise, et celles des événements supprimés. Si WP-Cron est
+coupé (`DISABLE_WP_CRON`), le cron système du serveur doit appeler
+`wp cron event run --due-now`.
+
+*Outils → Exporter / Effacer les données personnelles* retrouvent les
+inscriptions d'une adresse (droits d'accès et d'effacement).
