@@ -62,6 +62,7 @@ final class OptelyaAdminScreen
         OptelyaPostType::Vendor->value,
         OptelyaPostType::Industry->value,
         OptelyaPostType::Study->value,
+        OptelyaPostType::Event->value,
     ];
 
     public static function isAllowed(OptelyaRole $role, string $pagenow, array $query = []): bool

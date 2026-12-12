@@ -13,10 +13,18 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+$title = (string) ($args['title'] ?? '');
 $intro = (string) ($args['intro'] ?? '');
+
+// An optional title left empty (a block of an event page) leaves no empty heading.
+if ($title === '' && $intro === '') {
+    return;
+}
 ?>
 <div class="section-heading">
-    <h2 class="section-title"><?php echo esc_html((string) ($args['title'] ?? '')); ?></h2>
+    <?php if ($title !== '') : ?>
+        <h2 class="section-title"><?php echo esc_html($title); ?></h2>
+    <?php endif; ?>
     <?php if ($intro !== '') : ?>
         <p class="section-heading__intro"><?php echo esc_html($intro); ?></p>
     <?php endif; ?>

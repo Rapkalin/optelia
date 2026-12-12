@@ -17,7 +17,8 @@ if (! defined('ABSPATH')) {
 const OPTELYA_BLOCKS_FIELD = 'sections';
 
 /**
- * Types whose page is made of blocks.
+ * Types of the catalogue whose page is made of blocks, each block once: a new
+ * page starts with all of them. An event's blocks repeat and start empty.
  *
  * @return list<OptelyaPostType>
  */

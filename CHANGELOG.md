@@ -10,6 +10,37 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.2.0
+
+### Ajouté
+
+- **Les événements** : webinaires, journées techniques et formations, saisis
+  dans le nouveau menu *Événements*. Une ligne par journée (date, horaires,
+  programme du jour) suffit : dates, horaires et état de l'événement se
+  calculent seuls, en heure de Paris.
+- **L'agenda** (`/evenements/`) : les événements à venir sur une frise qui
+  défile, du plus proche au plus lointain, puis les quatre derniers passés. Sans
+  événement à venir, un message propose de parler à un expert.
+- **La fiche d'un événement** : informations clés, programme jour par jour
+  quand il dure plusieurs jours, blocs au choix (texte, image et texte, vidéos,
+  carrousel d'images, chacun autant de fois que voulu), puis l'inscription : le
+  formulaire du site, ou un bouton vers le site de l'organisateur. Une fois la
+  date limite ou le début passés, la fiche propose de parler à un expert.
+- **Tous les événements** (`/evenements/tous/`), année par année.
+- **Étiquettes d'événement** (« Gratuit », « En anglais »…), une liste tenue
+  dans *Événements → Étiquettes*.
+- Les textes communs (titres, messages) se saisissent dans *Événements →
+  Réglages*, pré-remplis avec ceux des maquettes.
+- **Chaque demande reçue par e-mail dit de quelle page elle vient** ; envoyée
+  depuis un événement, son objet commence par « Inscription » et nomme
+  l'événement.
+- Une journée qui finirait avant de commencer est refusée à l'enregistrement.
+
+### Corrigé
+
+- Dans le titre d'un bloc contact, un « ? » ou un « : » ne commence plus
+  jamais une ligne.
+
 ## 3.1.0
 
 ### Ajouté

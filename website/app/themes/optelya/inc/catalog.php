@@ -14,6 +14,7 @@ const OPTELYA_SOLUTION_SETTINGS_PAGE = 'optelya-solution-settings';
 /** Cards shown before a « see all » link: one row (three columns at full width). */
 const OPTELYA_ROW_OF_CARDS = 3;
 const OPTELYA_INDUSTRY_SETTINGS_PAGE = 'optelya-industry-settings';
+const OPTELYA_EVENT_SETTINGS_PAGE = 'optelya-event-settings';
 
 /**
  * Texts shared by a list and its pages, under the content type's menu.
@@ -27,6 +28,7 @@ function optelya_register_catalogue_settings(): void
     $pages = [
         OPTELYA_SOLUTION_SETTINGS_PAGE => [OptelyaPostType::Solution, __('Réglages des solutions', 'optelya')],
         OPTELYA_INDUSTRY_SETTINGS_PAGE => [OptelyaPostType::Industry, __('Réglages des industries', 'optelya')],
+        OPTELYA_EVENT_SETTINGS_PAGE => [OptelyaPostType::Event, __('Réglages des événements', 'optelya')],
     ];
 
     foreach ($pages as $slug => [$type, $title]) {
@@ -58,6 +60,8 @@ function optelya_has_contact_block(): bool
 
     return match (true) {
         is_front_page() => optelya_has_block((int) get_option('page_on_front'), $contact),
+        // Its form takes the registrations, or a request once they are closed; not when another site takes them.
+        is_singular(OptelyaPostType::Event->value) => optelya_event_state(optelya_current_event()) !== OptelyaEventState::External,
         // A list of types, never an empty one: WordPress reads [] as « any ».
         $builtPages !== [] && is_singular($builtPages) => optelya_has_block((int) get_queried_object_id(), $contact),
         default => optelya_current_list() !== null,
@@ -187,6 +191,10 @@ function optelya_catalog_breadcrumb(): array
 {
     $list = optelya_current_list();
 
+    if (optelya_is_all_events()) {
+        return [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Event), ['label' => __('Tous les événements', 'optelya'), 'url' => '']];
+    }
+
     if ($list !== null) {
         return [optelya_breadcrumb_home(), ['label' => $list->plural(), 'url' => '']];
     }
@@ -198,6 +206,7 @@ function optelya_catalog_breadcrumb(): array
         is_singular(OptelyaPostType::Solution->value) => optelya_solution_breadcrumb($postId),
         is_singular(OptelyaPostType::Vendor->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Solution), $current],
         is_singular(OptelyaPostType::Industry->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Industry), $current],
+        is_singular(OptelyaPostType::Event->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Event), $current],
         default => [],
     };
 }
@@ -306,7 +315,8 @@ function optelya_ids(mixed $value): array
  *     vendors: array<int, array{id: int, title: string, url: string, tagline: string, since: string}>,
  *     solutions: array<int, array{id: int, title: string, url: string, vendor: int, issue: string, card_text: string, proofs: list<int>}>,
  *     industries: array<int, array{id: int, title: string, url: string, card_text: string, card_examples: string, card_proof: int}>,
- *     studies: array<int, array{id: int, title: string, url: string, summary: string, figure: string, result: string, client: string, source: string, solutions: list<int>, industry: int}>
+ *     studies: array<int, array{id: int, title: string, url: string, summary: string, figure: string, result: string, client: string, source: string, solutions: list<int>, industry: int}>,
+ *     events: array<int, array{id: int, title: string, url: string, type: string, lead: string, vendor: int, tags: list<string>, days: list<array{date: string, start: string, end: string, label: string}>, place: string, place_details: string, registration: string, registration_url: string, organizer: string, deadline: string}>
  * }
  */
 function optelya_catalog(): array
@@ -336,6 +346,7 @@ function optelya_build_catalog(): array
     // Posts, fields and issues in a few queries, not one per card.
     _prime_post_caches(array_merge(...array_values($ids)), false, true);
     update_object_term_cache($ids['solutions'], OptelyaPostType::Solution->value);
+    update_object_term_cache($ids['events'], OptelyaPostType::Event->value);
 
     $text = static fn(int $id, string $name): string => optelya_text(optelya_field($name, $id));
     // Every entry: its ID, title and address, then the fields of its type; keyed by ID.
@@ -378,6 +389,8 @@ function optelya_build_catalog(): array
             'solutions' => optelya_ids(optelya_field('solutions', $id)),
             'industry' => (int) optelya_field('industry', $id),
         ]),
+        // An event without a valid day has no place on the agenda.
+        'events' => array_filter($entries('events', 'optelya_event_fields'), static fn(array $event): bool => $event['days'] !== []),
     ];
 }
 

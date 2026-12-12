@@ -66,6 +66,10 @@ $header-offset: 88px;
 $logo-height: 55px;
 $grid-gap: 24px;
 $card-min-width: 300px;
+$event-card-min-width: 270px;
+// A card of the agenda's timeline, an image of a carousel.
+$timeline-item-width: 360px;
+$carousel-item-width: 440px;
 // Spacing that tightens on small screens: the values live in custom
 // properties (basics/_general.scss), so one media query covers every use.
 $section-space: var(--section-space);
@@ -78,6 +82,8 @@ $card-padding-compact: 20px;
 // Breakpoints: below $breakpoint-nav the header menu folds into a toggle.
 $breakpoint-nav: 960px;
 $breakpoint-compact: 600px;
+// Two columns side by side (image and text, two videos) from this width.
+$breakpoint-columns: 768px;
 $breakpoint-narrow: 380px;
 $touch-target: 44px;
 // Smallest target allowed (WCAG 2.5.8): text links in a dense line.

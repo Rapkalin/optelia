@@ -58,6 +58,14 @@ Brotli, CDN : gain négligeable à ce poids.
 le `.env`) : accueil de 459 à 40 ms, fiche solution de 153 à 55 ms, mesuré en
 local — voir [`cache.md`](cache.md).
 
+## Pages des événements hors cache de pages (3.2.0)
+
+L'agenda, *Tous les événements* et les fiches événement ne passent pas par le
+cache de pages (`DONOTCACHEPAGE`, `inc/events.php`) : leur état (inscription
+ouverte, close, événement passé) dépend de l'heure de la visite, et une page
+gardée 12 h aurait montré « S'inscrire » après la date limite. Le catalogue
+qu'elles lisent reste en cache objet ; Lighthouse y reste à 100 en performance.
+
 ## ⚠️ À reporter sur chaque serveur
 
 Le serveur applique **`shared/.htaccess`**, pas le fichier du dépôt (voir

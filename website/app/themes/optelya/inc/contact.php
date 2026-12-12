@@ -105,12 +105,27 @@ function optelya_contact_send(array $values): bool
         $lines[] = $field->label() . ' : ' . ($values[$field->value] !== '' ? $values[$field->value] : '—');
     }
 
+    // The page the form was sent from: on an event page, the event the person registers for.
+    $pageId = is_singular() ? (int) get_queried_object_id() : 0;
+    $pageTitle = $pageId > 0 ? wp_specialchars_decode(get_the_title($pageId), ENT_QUOTES) : '';
+    $lines[] = __('Page', 'optelya') . ' : ' . ($pageId > 0 ? $pageTitle . ' — ' . get_permalink($pageId) : home_url('/'));
+
     $subject = sprintf(
         /* translators: 1: site name, 2: company */
         __('[%1$s] Demande de contact — %2$s', 'optelya'),
         wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES),
         $values[OptelyaContactField::Company->value],
     );
+
+    if (is_singular(OptelyaPostType::Event->value)) {
+        $subject = sprintf(
+            /* translators: 1: site name, 2: event, 3: company */
+            __('[%1$s] Inscription — %2$s — %3$s', 'optelya'),
+            wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES),
+            $pageTitle,
+            $values[OptelyaContactField::Company->value],
+        );
+    }
 
     // The address is validated, and clean() strips line breaks: no header
     // can be injected through Reply-To.

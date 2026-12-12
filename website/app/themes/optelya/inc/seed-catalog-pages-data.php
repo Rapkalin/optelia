@@ -141,3 +141,48 @@ function optelya_seed_catalog_pages_data(): array
         ],
     ];
 }
+
+/**
+ * Texts of Événements → Réglages, from the mockups G11–G13 (27/11/2026).
+ *
+ * @return array<string, mixed>
+ */
+function optelya_seed_event_settings_data(): array
+{
+    $contactTitle = 'Une démonstration sur votre cas ? Parlons-en.';
+
+    return [
+        OptelyaCatalogSetting::EventsHead->value => [
+            'eyebrow' => 'Événements',
+            'title' => 'Webinaires, journées techniques et formations.',
+            'lead' => 'Voir les logiciels en situation, avec les experts Optelya et les éditeurs.',
+        ],
+        OptelyaCatalogSetting::EventsUpcoming->value => ['title' => 'À venir', 'intro' => ''],
+        OptelyaCatalogSetting::EventsEmpty->value => [
+            'title' => 'Aucun événement n’est prévu pour l’instant.',
+            'intro' => 'Les prochaines dates seront annoncées ici. Sans attendre, un expert peut vous montrer un logiciel sur votre propre cas.',
+        ],
+        OptelyaCatalogSetting::EventsPast->value => ['title' => 'Événements passés', 'intro' => ''],
+        OptelyaCatalogSetting::EventsAllLink->value => 'Voir tous les événements',
+        OptelyaCatalogSetting::EventsContactTitle->value => $contactTitle,
+        OptelyaCatalogSetting::AllEventsHead->value => [
+            'eyebrow' => 'Événements',
+            'title' => 'Tous les événements.',
+            'lead' => 'Webinaires, journées techniques et formations, année par année.',
+            'primary_link' => ['title' => 'Voir les prochains événements', 'url' => '{home}' . OptelyaPostType::Event->slug() . '/', 'target' => ''],
+        ],
+        OptelyaCatalogSetting::EventSchedule->value => ['title' => 'Programme jour par jour', 'intro' => 'Heures de Paris. Accueil 15 minutes avant le début.'],
+        OptelyaCatalogSetting::EventRegistration->value => ['title' => 'Réservez votre place', 'intro' => 'Laissez vos coordonnées : Optelya vous confirme votre place par e-mail.'],
+        OptelyaCatalogSetting::EventExternal->value => ['title' => 'Inscription', 'intro' => 'Cet événement est organisé par {nom} : l’inscription se fait sur son site.'],
+        OptelyaCatalogSetting::EventClosed->value => [
+            'title' => 'Les inscriptions sont closes.',
+            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
+        ],
+        OptelyaCatalogSetting::EventEnded->value => [
+            'title' => 'Cet événement est terminé.',
+            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
+        ],
+        OptelyaCatalogSetting::EventOthers->value => ['title' => 'Les autres événements', 'intro' => ''],
+        OptelyaCatalogSetting::EventContactTitle->value => 'Une autre date vous conviendrait ? Parlons-en.',
+    ];
+}

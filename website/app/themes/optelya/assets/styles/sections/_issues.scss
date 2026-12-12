@@ -53,7 +53,9 @@
     cursor: pointer;
   }
 
-  &[aria-pressed='true'] {
+  // The year chosen on the page of every event (components/year-filter.php) too.
+  &[aria-pressed='true'],
+  &[aria-current='page'] {
     border-color: $color-ink;
     background: $color-ink;
     color: $color-white;

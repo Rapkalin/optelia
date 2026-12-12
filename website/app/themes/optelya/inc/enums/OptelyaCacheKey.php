@@ -38,12 +38,12 @@ enum OptelyaCacheKey: string implements RapkalinCacheEntry
     public function metaKeys(): array
     {
         // Every field optelya_build_catalog() reads (tests/Unit/CacheKeyTest.php).
-        return ['vendor', 'card_text', 'proofs', 'card_examples', 'card_proof', 'tagline', 'since', 'figure', 'result', 'client', 'source', 'summary', 'solutions', 'industry'];
+        return ['vendor', 'card_text', 'proofs', 'card_examples', 'card_proof', 'tagline', 'since', 'figure', 'result', 'client', 'source', 'summary', 'solutions', 'industry', 'type', 'lead', 'days', 'place', 'place_details', 'registration', 'registration_url', 'organizer', 'deadline'];
     }
 
     public function taxonomies(): array
     {
-        return [OptelyaTaxonomy::Issue->value];
+        return [OptelyaTaxonomy::Issue->value, OptelyaTaxonomy::EventTag->value];
     }
 }
 

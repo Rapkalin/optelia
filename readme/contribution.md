@@ -113,7 +113,7 @@ par le site là où il y a un sous-menu, et nulle part ailleurs (décision 1).
 
 ## Le catalogue
 
-Quatre types de contenu, liés entre eux par des **relations** (on choisit un
+Cinq types de contenu, liés entre eux par des **relations** (on choisit un
 élément dans une liste, on ne recopie jamais un nom) :
 
 | Type | Adresse | Porte |
@@ -122,6 +122,11 @@ Quatre types de contenu, liés entre eux par des **relations** (on choisit un
 | **Éditeur** | `/editeurs/<nom>/` | positionnement (sous son nom, texte de sa carte), ancienneté (« développe ses logiciels depuis 1996 »), visuel, introduction du tableau des outils, vidéo, titre du bloc contact |
 | **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; sans étude : titre, texte et cas proches ; vidéo ; titre du bloc contact |
 | **Étude de cas** | `/etudes-de-cas/` | fiche minimale : chiffre, libellé, source, solutions liées, PDF |
+| **Événement** | `/evenements/<nom>/` | type (webinaire, formation…), introduction, éditeur, **étiquettes**, **jours** (une ligne par journée : date, début, fin, programme du jour), lieu et précision, visuel, inscription (sur le site **ou** lien chez l'organisateur), date limite ; puis ses blocs |
+
+La taxonomie **Étiquettes** (*Événements → Étiquettes* : « Gratuit », « En
+anglais »…) est une liste tenue par l'administrateur et l'éditeur ; on les
+coche sur l'événement, sans pouvoir en créer depuis la fiche.
 
 La taxonomie **Enjeux** (optimiser, données, tolérances, mécanismes) classe
 solutions et études ; elle n'a pas de page publique. Son **nom** est le bouton
@@ -137,6 +142,7 @@ saisit **une fois**, dans le menu du type :
 | --- | --- |
 | **Solutions → Réglages** | *Fiches solution et éditeur* (« Ce qu'Optelya ajoute », sections des études et de la démonstration) · *Fiche solution* (lien vers les preuves, titres des sections bénéfices, autres solutions et détails techniques, libellé des industries, lien vers la fiche produit, titre du bloc contact par défaut) · *Liste des solutions* (en-tête, bandeau d'aide, libellé du filtre, section de toutes les solutions, section des éditeurs, titre du bloc contact) · *Fiche éditeur* (lien vers les outils, section des outils, titre du bloc contact par défaut) |
 | **Industries → Réglages** | *Liste des industries* (en-tête, section des secteurs, bandeau, titre du bloc contact) · *Fiche industrie* (liens de l'en-tête, titres des sections, titre du bloc contact par défaut) |
+| **Événements → Réglages** | *Agenda* (en-tête, sections « à venir » et « passés », message sans événement, bouton vers tous les événements, titre du bloc contact) · *Tous les événements* (en-tête) · *Fiche événement* (programme jour par jour, inscription sur le site, inscription chez l'organisateur, inscriptions closes, événement terminé, autres événements, titre du bloc contact) |
 
 Dans un texte commun, **« {nom} »** est remplacé par le nom de la fiche :
 « {nom} en situation » devient « Sigmetrix en situation » ; **« {éditeur} »**,
@@ -173,6 +179,7 @@ Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
 | Solution | Bénéfices · Démonstration · Preuves (applications et industries ; les études viennent du champ fixe) · Autres solutions de l'éditeur · Ce qu'Optelya ajoute · Détails techniques · Contact |
 | Éditeur | Outils · Études chiffrées · Démonstration · Ce qu'Optelya ajoute · Contact |
 | Industrie | Vos enjeux, nos réponses · Chiffres du secteur · Études et vidéo · Contact |
+| Événement | Aucun au départ, au choix : Texte · Image et texte · Vidéos (une ou deux) · Carrousel d'images — **chacun peut revenir plusieurs fois** |
 
 - **Chaque bloc ne figure qu'une fois** : certains portent l'ancre que vise un
   lien (le lien secondaire de l'en-tête, le bouton « Parler à un expert »).
@@ -189,7 +196,16 @@ Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
   formulaire de l'accueil ; le lien secondaire de l'en-tête disparaît si le
   bloc qu'il vise est retiré.
 
-**Les prochains types de contenu suivent la même règle** (événement, étude…) :
+**Un événement** se lit tout seul à partir de ses jours : l'agenda le montre
+jusqu'à la fin de son dernier jour (heure de Paris), puis parmi les passés
+(sans lien). Sa fin de page dépend de l'inscription : formulaire sur le site
+(une demande de contact qui porte l'adresse de l'événement, en attendant les
+inscriptions de la 3.3.0), bouton vers le site de l'organisateur, ou, une fois
+la date limite ou le début passés, « inscriptions closes » et le bloc contact.
+*Tous les événements* (`/evenements/tous/`) les classe par année
+(`?annee=2025`) ; une année sans événement répond « page introuvable ».
+
+**Les prochains types de contenu suivent la même règle** (étude…) :
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à
 blocs](#ajouter-un-type-à-blocs).
 
@@ -313,11 +329,14 @@ du layout, filtré par la liste des fichiers présents.
 ### Ajouter un type à blocs
 
 Son groupe : les champs fixes sans onglet, puis un champ de contenu flexible
-`sections` de clé `field_optelya_<type>_sections`. L'ajouter à
-`optelya_block_types()`, à la boîte de partage (`group_optelya_share.json`) et
-au jeu de données de `tests/Unit/BlocksTest.php`, qui échoue si un bloc n'a pas
-de gabarit, si un gabarit n'a pas de bloc, si un bloc peut figurer deux fois,
-si le groupe a des onglets ou si la boîte de partage manque.
+`sections` de clé `field_optelya_<type>_sections`, ses gabarits dans
+`layouts/<type>/`. L'ajouter à la boîte de partage (`group_optelya_share.json`)
+et au jeu de données `block types` de `tests/Unit/BlocksTest.php`, qui échoue
+si un bloc n'a pas de gabarit, si un gabarit n'a pas de bloc, si le groupe a
+des onglets ou si la boîte de partage manque. Un type du **catalogue** (chaque
+bloc une fois, fiche neuve remplie de tous ses blocs) va aussi dans
+`optelya_block_types()` et le jeu `catalogue types` ; l'événement, dont les
+blocs se répètent et partent vides, n'y est pas.
 
 ### Le passage en blocs (3.0.0)
 

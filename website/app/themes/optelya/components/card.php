@@ -6,6 +6,8 @@
  *
  * @param array{
  *     vendors?: list<string>,
+ *     tags?: list<string>,
+ *     when?: string,
  *     icon?: ?OptelyaIcon,
  *     eyebrow?: string,
  *     title?: string,
@@ -14,10 +16,12 @@
  *     text?: string,
  *     products?: string,
  *     proof?: array{figure: string, label: string},
+ *     status?: string,
  *     source?: string,
  *     link?: array{label: string, url: string, target: string},
  *     filters?: list<string>
  * } $args['card']   `filters`: values a filter of the page shows the card for.
+ *                   `when` (an event's day, hours and place) makes it an event card, `status` its registration line.
  *
  * @package optelya
  */
@@ -37,13 +41,17 @@ $icon = $card['icon'] ?? null;
 $proof = (array) ($card['proof'] ?? []);
 $proofFigure = (string) ($proof['figure'] ?? '');
 $filters = implode(' ', array_map('strval', (array) ($card['filters'] ?? [])));
-$hasFooter = $text('products') !== '' || $proofFigure !== '' || $text('source') !== '' || $linkLabel !== '';
+$hasFooter = $text('products') !== '' || $proofFigure !== '' || $text('status') !== '' || $text('source') !== '' || $linkLabel !== '';
+$class = 'card' . ($text('when') !== '' ? ' event-card' : '');
 ?>
-<<?php echo $tag; ?> class="card"<?php echo $url === '' ? '' : ' href="' . $url . '"' . (($link['target'] ?? '') === '_blank' ? ' target="_blank" rel="noopener"' : ''); ?><?php echo $filters === '' ? '' : ' data-filters="' . esc_attr($filters) . '"'; ?>>
+<<?php echo $tag; ?> class="<?php echo esc_attr($class); ?>"<?php echo $url === '' ? '' : ' href="' . $url . '"' . (($link['target'] ?? '') === '_blank' ? ' target="_blank" rel="noopener"' : ''); ?><?php echo $filters === '' ? '' : ' data-filters="' . esc_attr($filters) . '"'; ?>>
     <div class="card__body">
-    <?php get_template_part('components/vendor-chips', null, ['vendors' => $card['vendors'] ?? []]); ?>
+    <?php get_template_part('components/vendor-chips', null, ['vendors' => $card['vendors'] ?? [], 'tags' => $card['tags'] ?? []]); ?>
     <?php if ($icon instanceof OptelyaIcon) : ?>
         <?php get_template_part('components/icon', null, ['icon' => $icon, 'size' => 40]); ?>
+    <?php endif; ?>
+    <?php if ($text('when') !== '') : ?>
+        <p class="event-card__when"><?php echo esc_html($text('when')); ?></p>
     <?php endif; ?>
     <?php if ($text('eyebrow') !== '') : ?>
         <p class="card__eyebrow"><?php echo esc_html($text('eyebrow')); ?></p>
@@ -65,6 +73,9 @@ $hasFooter = $text('products') !== '' || $proofFigure !== '' || $text('source') 
             <?php endif; ?>
             <?php if ($proofFigure !== '') : ?>
                 <p class="card__proof"><strong><?php echo esc_html($proofFigure); ?></strong> <?php echo esc_html((string) ($proof['label'] ?? '')); ?></p>
+            <?php endif; ?>
+            <?php if ($text('status') !== '') : ?>
+                <p class="event-card__places"><?php echo esc_html($text('status')); ?></p>
             <?php endif; ?>
             <?php if ($text('source') !== '') : ?>
                 <p class="card__source"><?php echo esc_html($text('source')); ?></p>

@@ -16,6 +16,7 @@ const OPTELYA_CATALOG_SEEDED_OPTION = 'optelya_catalog_seeded';
 const OPTELYA_CARD_TEXTS_SEEDED_OPTION = 'optelya_card_texts_seeded';
 const OPTELYA_CATALOG_PAGES_SEEDED_OPTION = 'optelya_catalog_pages_seeded';
 const OPTELYA_PAGE_HEADINGS_SEEDED_OPTION = 'optelya_page_headings_seeded';
+const OPTELYA_EVENT_SETTINGS_SEEDED_OPTION = 'optelya_event_settings_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
 const OPTELYA_MOVED_SETTINGS = [
@@ -210,6 +211,26 @@ function optelya_seed_catalog_pages(): string
  * the two the vendor page already had move to the shared settings (what was
  * written there is kept), then the empty ones get the words the page showed.
  */
+/**
+ * Texts of Événements → Réglages (3.2.0), from the mockups G11–G13. Only into
+ * empty fields, once per environment.
+ */
+function optelya_seed_event_settings(): string
+{
+    if (get_option(OPTELYA_EVENT_SETTINGS_SEEDED_OPTION)) {
+        return 'Réglages des événements déjà posés sur cet environnement.';
+    }
+
+    if (! function_exists('update_field')) {
+        return 'ACF absent : réglages des événements non posés, ils seront rejoués.';
+    }
+
+    $filled = optelya_seed_fill_options(optelya_seed_resolve_home(optelya_seed_event_settings_data(), home_url('/')));
+    update_option(OPTELYA_EVENT_SETTINGS_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('Réglages des événements posés : %d réglage(s).', $filled);
+}
+
 function optelya_seed_page_headings(): string
 {
     if (get_option(OPTELYA_PAGE_HEADINGS_SEEDED_OPTION)) {

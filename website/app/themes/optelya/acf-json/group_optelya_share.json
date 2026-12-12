@@ -94,6 +94,13 @@
             {
                 "param": "post_type",
                 "operator": "==",
+                "value": "optelya_event"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
                 "value": "page"
             },
             {
