@@ -20,6 +20,7 @@ const OPTELYA_EVENT_SETTINGS_SEEDED_OPTION = 'optelya_event_settings_seeded';
 const OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION = 'optelya_registration_settings_seeded';
 const OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION = 'optelya_registration_mails_seeded';
 const OPTELYA_VENDOR_READERS_SEEDED_OPTION = 'optelya_vendor_readers_seeded';
+const OPTELYA_SYSTEM_PAGES_SEEDED_OPTION = 'optelya_system_pages_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
 const OPTELYA_MOVED_SETTINGS = [
@@ -248,6 +249,28 @@ function optelya_seed_registration_settings(): string
     update_option(OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Textes de l’inscription aux événements posés : %d réglage(s).', $filled);
+}
+
+/**
+ * Texts of the error and maintenance pages (3.6.0); once per environment,
+ * never over what was typed. update_field() does not run ACF's save: the
+ * copies of the 500 and maintenance pages are rewritten here.
+ */
+function optelya_seed_system_pages(): string
+{
+    if (get_option(OPTELYA_SYSTEM_PAGES_SEEDED_OPTION)) {
+        return 'Textes des pages d’erreur déjà posés sur cet environnement.';
+    }
+
+    if (! function_exists('update_field')) {
+        return 'ACF absent : textes des pages d’erreur non posés, ils seront rejoués.';
+    }
+
+    $filled = optelya_seed_fill_options(optelya_seed_resolve_home(optelya_seed_system_pages_data(), home_url('/')));
+    update_option(OPTELYA_SYSTEM_PAGES_SEEDED_OPTION, optelya_site_version(), false);
+    optelya_write_system_pages();
+
+    return sprintf('Textes des pages d’erreur posés : %d réglage(s).', $filled);
 }
 
 /**

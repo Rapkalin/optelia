@@ -11,8 +11,6 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-$logoId = optelya_logo_id();
-$headerBackground = OptelyaHeaderColor::normalize(optelya_option(OptelyaSetting::HeaderBackground));
 $cta = optelya_contact_link();
 ?>
 <!DOCTYPE html>
@@ -27,15 +25,9 @@ $cta = optelya_contact_link();
 
 <a class="skip-link" href="#<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>"><?php esc_html_e('Aller au contenu', 'optelya'); ?></a>
 
-<header class="site-header site-header--<?php echo OptelyaHeaderColor::isLight($headerBackground) ? 'light' : 'dark'; ?>" style="--header-background: <?php echo esc_attr($headerBackground); ?>" data-site-header>
+<header <?php echo optelya_header_attributes(); ?> data-site-header>
     <div class="site-header__inner">
-        <a class="brand site-header__brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-            <?php if ($logoId > 0) : ?>
-                <?php echo wp_get_attachment_image($logoId, 'medium', false, ['class' => 'site-header__logo', 'alt' => get_bloginfo('name'), 'loading' => 'eager', 'decoding' => 'async']); ?>
-            <?php else : ?>
-                <?php bloginfo('name'); ?>
-            <?php endif; ?>
-        </a>
+        <?php get_template_part('components/site-brand'); ?>
 
         <?php /* Shown only when scripts run (assets/styles/partials/_header.scss). */ ?>
         <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>

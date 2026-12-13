@@ -758,14 +758,25 @@ function optelya_local_link(mixed $value): array
  */
 function optelya_page_head(OptelyaCatalogSetting $setting): array
 {
-    $head = (array) optelya_catalog_option($setting);
+    return optelya_hero_head((array) optelya_catalog_option($setting), 'optelya_local_link');
+}
 
+/**
+ * A part « en-tête de liste » as components/hero.php takes it, its links
+ * read by $link.
+ *
+ * @param callable(mixed): array{label: string, url: string, target: string} $link
+ *
+ * @return array<string, mixed>
+ */
+function optelya_hero_head(array $head, callable $link): array
+{
     return [
         'eyebrow' => optelya_text($head['eyebrow'] ?? ''),
         'title' => optelya_text($head['title'] ?? ''),
         'lead' => optelya_text($head['lead'] ?? ''),
-        'primary' => optelya_local_link($head['primary_link'] ?? null),
-        'secondary' => optelya_local_link($head['secondary_link'] ?? null),
+        'primary' => $link($head['primary_link'] ?? null),
+        'secondary' => $link($head['secondary_link'] ?? null),
     ];
 }
 

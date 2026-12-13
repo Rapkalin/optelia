@@ -272,6 +272,37 @@ unset ACF_KEY
 > Non éprouvé avec une vraie clé : la fonction et l'absence de garde sont
 > vérifiées dans le code d'ACF, pas l'appel au serveur de licences.
 
+## Pages 500 et maintenance (3.6.0)
+
+Quand WordPress ne peut plus répondre, il ne peut pas non plus afficher une
+page du thème. Le thème en écrit donc une **copie fixe**, tant qu'il tourne :
+`shared/uploads/optelya/500.html` et `maintenance.html`, refaites à chaque
+enregistrement de *Réglages → Configuration* et à chaque nouvelle version
+(`inc/system-pages.php`). Elles survivent aux déploiements.
+
+| Panne | Qui sert la page | Code |
+| --- | --- | --- |
+| Erreur fatale PHP | drop-in `website/app/php-error.php` | 500 |
+| Base de données injoignable | drop-in `website/app/db-error.php` | 500 |
+| Maintenance (fichier `.maintenance` du cœur) | drop-in `website/app/maintenance.php` | 503, `Retry-After: 600` |
+| PHP ne répond plus du tout | Apache, `ErrorDocument` du `.htaccess` | 500 ou 503 |
+
+Sans copie (jamais écrite, uploads perdus), les drop-ins affichent une page de
+secours minimale. Les `ErrorDocument` sont à **reporter à la main** dans
+`shared/.htaccess` (voir plus haut).
+
+**Mettre le site en maintenance** pour une intervention : écrire l'heure de
+retour dans le texte de maintenance, enregistrer, puis en SSH (après
+`export uiwpcli_PHP_FLAVOR=php8.5`, voir plus haut) :
+
+```bash
+cd ~/prod-optelya && wp maintenance-mode activate    # visiteurs et admin voient la page
+wp maintenance-mode deactivate                       # à la fin de l'intervention
+```
+
+> En local, les erreurs PHP s'affichent (`WP_DEBUG_DISPLAY`) : la page 500
+> n'apparaît qu'en préprod et en production.
+
 ## Rollback
 
 `old_release/` contient `website/`, `config/`, `composer.json` et `wp-cli.yml`

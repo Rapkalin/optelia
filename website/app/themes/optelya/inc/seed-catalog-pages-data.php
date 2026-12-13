@@ -188,6 +188,35 @@ function optelya_seed_event_settings_data(): array
 }
 
 /**
+ * Texts of the error and maintenance pages (3.6.0), from the mockups of
+ * ux/maquettes/Système/ (G9, G10).
+ *
+ * @return array<string, mixed>
+ */
+function optelya_seed_system_pages_data(): array
+{
+    $home = ['title' => 'Retour à l’accueil', 'url' => '{home}', 'target' => ''];
+
+    return [
+        OptelyaSetting::NotFoundHead->value => [
+            'eyebrow' => 'Erreur 404',
+            'title' => 'Cette page n’existe pas, ou plus.',
+            'lead' => 'L’adresse a peut-être changé. Ces pages devraient vous aider.',
+            'primary_link' => $home,
+            'secondary_link' => ['title' => 'Parler à un expert', 'url' => '{home}#' . OptelyaSection::Contact->value, 'target' => ''],
+        ],
+        OptelyaSetting::ServerErrorHead->value => [
+            'eyebrow' => 'Erreur 500',
+            'title' => 'Le site rencontre un problème.',
+            'lead' => 'Réessayez dans quelques minutes. Si le problème persiste, écrivez-nous depuis la page contact.',
+            'primary_link' => $home,
+        ],
+        OptelyaSetting::MaintenanceTitle->value => 'Le site est en maintenance.',
+        OptelyaSetting::MaintenanceText->value => 'Nous revenons dans quelques minutes. Merci de votre patience.',
+    ];
+}
+
+/**
  * Texts of the registration on the site, until 3.5.0: still the same on a
  * site, they become optelya_seed_registration_settings_data()'s.
  *

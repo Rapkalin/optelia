@@ -26,4 +26,8 @@ enum OptelyaSetting: string
     case Address = 'address';
     case ComingSoonTitle = 'coming_soon_title';
     case ComingSoonText = 'coming_soon_text';
+    case NotFoundHead = 'not_found_head';
+    case ServerErrorHead = 'server_error_head';
+    case MaintenanceTitle = 'maintenance_title';
+    case MaintenanceText = 'maintenance_text';
 }

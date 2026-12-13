@@ -10,6 +10,28 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.6.0
+
+### Ajouté
+
+- **Page introuvable (404)** aux couleurs du site : titre, texte et deux
+  boutons saisis dans *Réglages → Configuration*, onglet « Pages d'erreur ».
+  Dessous, une carte par liste en ligne (solutions, industries, événements…) :
+  une liste vide ou pas encore construite n'est jamais proposée.
+- **Page d'erreur du site (500)** : même en-tête que la 404, textes dans le
+  même onglet. Elle s'affiche aussi quand la base de données ne répond plus.
+- **Page de maintenance** : sans menu ni lien, titre et texte dans le même
+  onglet. Avant une intervention prévue, y écrire l'heure de retour.
+- Ces deux pages restent visibles quand WordPress est en panne : le site en
+  garde une copie fixe, refaite à chaque enregistrement de la configuration et
+  à chaque nouvelle version.
+
+### À faire sur chaque serveur
+
+- Reporter dans `shared/.htaccess` les deux lignes `ErrorDocument` ajoutées au
+  `.htaccess` du dépôt (page 500 quand PHP lui-même ne répond plus) — voir
+  [`readme/deploiement.md`](readme/deploiement.md).
+
 ## 3.5.0
 
 ### Ajouté

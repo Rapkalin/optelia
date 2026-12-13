@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Page not found.
+ * Page not found (template G9). Texts in Settings → Configuration, tab
+ * « Pages d'erreur »; a card per list shown (optelya_not_found_cards()).
  *
  * @package optelya
  */
@@ -11,11 +12,24 @@ if (! defined('ABSPATH')) {
 }
 
 get_header();
+
+$name = __('Page introuvable', 'optelya');
+$head = optelya_system_head(OptelyaSetting::NotFoundHead);
+// The page still has a title without its settings (ACF missing, not seeded).
+$head['title'] = $head['title'] !== '' ? $head['title'] : $name;
+$cards = optelya_not_found_cards();
 ?>
 
-<main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>" class="page-content">
-    <h1 class="section-title"><?php esc_html_e('Page introuvable', 'optelya'); ?></h1>
-    <p><a class="text-link" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e("Retour à l'accueil", 'optelya'); ?></a></p>
+<main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
+    <?php get_template_part('components/hero', null, $head + ['breadcrumb' => [optelya_breadcrumb_home(), ['label' => $name, 'url' => '']]]); ?>
+
+    <?php if ($cards !== []) : ?>
+        <section class="section">
+            <div class="section__inner">
+                <?php get_template_part('components/card-grid', null, ['cards' => $cards, 'keep_width' => true]); ?>
+            </div>
+        </section>
+    <?php endif; ?>
 </main>
 
 <?php

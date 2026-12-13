@@ -8,6 +8,7 @@ dans le code les chaînes d'interface et le formulaire (voir
 | --- | --- |
 | Sections de l'accueil | *Pages → Accueil → Modifier* |
 | Logo et couleur de fond de l'en-tête, accroche, titre et description pour les moteurs de recherche, image de partage, profils de l'entreprise (LinkedIn…), bouton de l'en-tête, titre de la colonne contact, adresse, message « bientôt disponible » | *Réglages → Configuration* — sans logo, le nom du site s'affiche |
+| Pages d'erreur (404, 500) et page de maintenance : titres, textes, boutons | *Réglages → Configuration*, onglet « Pages d'erreur ». Les cartes de la 404 se font seules, une par liste en ligne ; leur texte est l'introduction de la liste. Avant une intervention prévue, écrire l'heure de retour dans le texte de maintenance |
 | Adresse qui reçoit les demandes du formulaire de contact, et leurs compteurs par mois | *Contact → Configuration* et *Contact → Tableau de bord* — administrateurs et éditeurs seulement |
 | Liens de l'en-tête et du pied de page, et lesquels sont « bientôt disponibles » | *Apparence → Menus* — voir [Une section pas encore construite](#une-section-pas-encore-construite) |
 | Logiciels, éditeurs, industries, études de cas, enjeux | *Solutions*, *Éditeurs*, *Industries*, *Études de cas* — voir [Le catalogue](#le-catalogue) |

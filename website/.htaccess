@@ -50,6 +50,12 @@
   Require all denied
 </Files>
 
+# Page 500 (gabarit G9) quand PHP ne répond plus du tout : copie écrite par le
+# thème (OptelyaSystemPage). Quand PHP tourne mais que WordPress échoue, ce sont
+# les drop-ins de app/ qui la servent, ainsi que la page de maintenance.
+ErrorDocument 500 /app/uploads/optelya/500.html
+ErrorDocument 503 /app/uploads/optelya/500.html
+
 # -----------------------------------------------------------------------------
 # En-têtes de sécurité. `always` couvre aussi les réponses d'erreur (404, 500).
 # -----------------------------------------------------------------------------

@@ -1,0 +1,32 @@
+@use '../basics/variables' as *;
+@use '../basics/mixins' as *;
+
+// Template G10: a page of its own, without header or link (system-page.php).
+.maintenance {
+  @include stack($gutter);
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48px $gutter;
+  background: $color-ink;
+  color: $color-white;
+
+  &__inner {
+    @include stack($gutter);
+    width: 100%;
+    max-width: $maintenance-width;
+    margin: 0 auto;
+  }
+
+  &__title {
+    @include display-heading;
+    font-size: $font-size-hero;
+    line-height: 1.1;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: $font-size-xl;
+    line-height: $line-height-text;
+    color: $color-on-ink-muted;
+  }
+}

@@ -140,6 +140,11 @@ wp plugin activate wp-super-cache --allow-root >/dev/null 2>&1 \
 wp eval 'foreach (optelya_seed() as $line) { echo "==> [seed] {$line}", PHP_EOL; }' --allow-root \
     || echo "!!! [init] Amorçage du contenu échoué (ignoré)."
 
+# WP-CLI tourne ici en root : ce qu'il vient d'écrire dans uploads/ (copies des
+# pages 500 et maintenance) doit rester réécrivable par Apache, qui les refait à
+# chaque enregistrement de la configuration.
+chown -R www-data:www-data "$APP_DIR/website/app/uploads" 2>/dev/null || true
+
 # -----------------------------------------------------------------------------
 # 7) Langue du site : fr_FR à chaque démarrage. Les fichiers de langue du cœur
 #    sont VERSIONNÉS (website/app/languages) et partent avec la release : le

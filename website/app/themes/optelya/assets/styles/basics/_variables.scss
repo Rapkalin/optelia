@@ -70,6 +70,8 @@ $event-card-min-width: 270px;
 // A card of the agenda's timeline, an image of a carousel.
 $timeline-item-width: 360px;
 $carousel-item-width: 440px;
+// The maintenance page's column: its title holds on one line on a computer.
+$maintenance-width: 760px;
 // Spacing that tightens on small screens: the values live in custom
 // properties (basics/_general.scss), so one media query covers every use.
 $section-space: var(--section-space);

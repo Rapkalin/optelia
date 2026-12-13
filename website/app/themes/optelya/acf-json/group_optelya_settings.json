@@ -3,6 +3,23 @@
     "title": "Configuration du site",
     "fields": [
         {
+            "key": "field_optelya_settings_tab_site",
+            "label": "Site",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_optelya_settings_logo",
             "label": "Logo de l’en-tête",
             "name": "logo",
@@ -247,6 +264,107 @@
             "maxlength": "",
             "rows": 3,
             "placeholder": "Cette section est en cours de construction. En attendant, nos experts répondent à vos questions.",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_settings_tab_errors",
+            "label": "Pages d’erreur",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_settings_not_found_head",
+            "label": "Page introuvable (404)",
+            "name": "not_found_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Sous l’en-tête, une carte par liste en ligne (solutions, industries…), ajoutée et retirée automatiquement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_settings_server_error_head",
+            "label": "Erreur du site (500)",
+            "name": "server_error_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Montrée quand le site ne peut plus répondre : une copie fixe de la page, refaite à chaque enregistrement. Ses liens mènent au site, qui risque d’être encore en panne : un seul bouton suffit.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_settings_maintenance_title",
+            "label": "Titre de la page de maintenance",
+            "name": "maintenance_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Montrée pendant une intervention sur le site, sans menu ni lien. Copie fixe, refaite à chaque enregistrement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_settings_maintenance_text",
+            "label": "Texte de la page de maintenance",
+            "name": "maintenance_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Avant une intervention prévue, y écrire l’heure de retour (« Nous revenons vers 14 h 30. »), puis enregistrer.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
             "new_lines": ""
         }
     ],

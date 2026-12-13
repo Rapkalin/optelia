@@ -85,3 +85,18 @@ function optelya_force_404(): void
     status_header(404);
     nocache_headers();
 }
+
+/**
+ * Class and background of the site header (Settings → Configuration): its
+ * text turns light or dark to stay readable (OptelyaHeaderColor).
+ */
+function optelya_header_attributes(): string
+{
+    $background = OptelyaHeaderColor::normalize(optelya_option(OptelyaSetting::HeaderBackground));
+
+    return sprintf(
+        'class="site-header site-header--%s" style="--header-background: %s"',
+        OptelyaHeaderColor::isLight($background) ? 'light' : 'dark',
+        esc_attr($background),
+    );
+}
