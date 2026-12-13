@@ -67,7 +67,7 @@ $classes = 'hero' . ($media === null ? ' hero--text-only' : '') . ($breadcrumb !
         <figure class="hero__media">
             <div class="hero__frame">
                 <?php if ($videoId > 0) : ?>
-                    <video class="hero__visual" muted loop playsinline preload="metadata" data-hero-video<?php echo $posterUrl !== '' ? ' poster="' . esc_url($posterUrl) . '"' : ''; ?>>
+                    <video class="hero__visual" muted loop playsinline preload="metadata" aria-hidden="true" data-hero-video<?php echo $posterUrl !== '' ? ' poster="' . esc_url($posterUrl) . '"' : ''; ?>>
                         <source src="<?php echo esc_url((string) wp_get_attachment_url($videoId)); ?>"<?php echo $mime !== '' ? ' type="' . esc_attr($mime) . '"' : ''; ?>>
                     </video>
                 <?php elseif ($posterId > 0) : ?>

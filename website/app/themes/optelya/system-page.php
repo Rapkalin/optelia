@@ -42,6 +42,7 @@ $stylesheet = 'dist/main.css';
         </div>
     </main>
 <?php else : ?>
+    <?php get_template_part('components/skip-link'); ?>
     <header <?php echo optelya_header_attributes(); ?>>
         <div class="site-header__inner">
             <?php get_template_part('components/site-brand'); ?>

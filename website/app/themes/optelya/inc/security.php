@@ -137,6 +137,18 @@ function optelya_restrict_rest_users(mixed $result, \WP_REST_Server $server, \WP
 add_filter('rest_pre_dispatch', 'optelya_restrict_rest_users', 10, 3);
 
 /**
+ * The embed of a page (/wp-json/oembed/…) named its author with the account's
+ * login slug: the third way around the two blocks above (audit of 14/12/2026).
+ */
+function optelya_hide_oembed_author(array $data): array
+{
+    unset($data['author_name'], $data['author_url']);
+
+    return $data;
+}
+add_filter('oembed_response_data', 'optelya_hide_oembed_author');
+
+/**
  * Return the same message whether the user or the password was wrong, so the
  * login form stops confirming which accounts exist.
  */

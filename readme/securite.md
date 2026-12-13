@@ -39,6 +39,7 @@ modification de ce bloc doit être reportée à la main sur chaque serveur — v
 | `X-Frame-Options` | `SAMEORIGIN` |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
 | `Strict-Transport-Security` | `max-age=31536000` (un an), depuis la 1.0.0. **Sans `includeSubDomains`** : un futur sous-domaine sans certificat deviendrait inaccessible. Ignoré sur http (site local) |
+| `X-Robots-Tag` | `noindex`, sur `/app/uploads/optelya/` seulement (copies des pages 500 et maintenance), depuis la 3.6.1 |
 
 > `X-Frame-Options: SAMEORIGIN` empêche d'afficher le site dans une iframe
 > d'une autre origine — y compris un outil de recette local. C'est voulu.
@@ -47,7 +48,18 @@ modification de ce bloc doit être reportée à la main sur chaque serveur — v
 
 Fichiers cachés (dont `.env`), `wp-config.php`, `composer.json`/`.lock`,
 `package*.json`, `.log`, `.ini`, `.sh`, `.sql`, `.bak`, `xmlrpc.php`, et les
-dossiers `vendor/` / `node_modules/` sous `app/`. Le listage des dossiers est
+dossiers `vendor/` / `node_modules/` sous `app/`.
+
+Depuis la 3.6.1 (audit du 14/12/2026), aussi :
+
+| Chemin | Pourquoi |
+| --- | --- |
+| `vendor/` à la racine web | `vendor/composer/installed.json` listait toutes les dépendances et leurs versions |
+| `readme` et `changelog` des plugins et mu-plugins | Ils donnent la version installée |
+| `app/themes/*/acf-json/` | Structure complète des champs |
+| `readme.html`, `license.txt`, `wp-admin/install.php` du cœur | Signature WordPress, sans usage public |
+| Drop-ins (`php-error.php`, `db-error.php`, `maintenance.php`), `advanced-cache.php`, `wp-cache-config.php` | Chargés par WordPress, jamais appelés en HTTP (ils répondaient 200 vide ou 500) |
+| Tout `.php`, `.phtml`, `.phar` sous `app/uploads/` | Défense de dernier rang : le thème y écrit les pages 500 et maintenance | Le listage des dossiers est
 coupé par `IndexIgnore *` : `Options -Indexes` exigerait `AllowOverride
 Options`, que beaucoup de mutualisés refusent avec une erreur 500.
 
@@ -81,6 +93,7 @@ frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
 | XML-RPC désactivé | Bruteforce et amplification pingback. |
 | `?author=N` et `/author/<login>/` en **404** | Bloque l'énumération des comptes. |
 | `/wp/v2/users` fermé aux anonymes (401) | Équivalent JSON de la fuite précédente. |
+| Auteur retiré des aperçus de page (`/wp-json/oembed/…`) | Ils donnaient `author_name` et l'adresse `/author/<login>/` : troisième fuite de l'identifiant (3.6.1). |
 | Message de connexion générique | Ne confirme plus quels comptes existent. |
 
 > **Énumération des comptes : la priorité compte.** Accroché à la priorité par

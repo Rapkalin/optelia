@@ -18,6 +18,8 @@ $head = optelya_system_head(OptelyaSetting::NotFoundHead);
 // The page still has a title without its settings (ACF missing, not seeded).
 $head['title'] = $head['title'] !== '' ? $head['title'] : $name;
 $cards = optelya_not_found_cards();
+// The lead announces the cards (« Ces pages devraient vous aider. »): none, no lead.
+$head['lead'] = $cards !== [] ? $head['lead'] : '';
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">

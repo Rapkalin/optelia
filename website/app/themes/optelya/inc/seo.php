@@ -380,9 +380,10 @@ function optelya_register_archives_sitemap(): void
             return (int) $page_num === 1 ? array_map(static fn(string $type): array => ['loc' => (string) get_post_type_archive_link($type)], optelya_live_lists()) : [];
         }
 
+        // Without a list shown, no page: the index then leaves out an empty sitemap.
         public function get_max_num_pages(mixed $object_subtype = ''): int
         {
-            return 1;
+            return optelya_live_lists() === [] ? 0 : 1;
         }
     });
 }

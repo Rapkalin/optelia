@@ -42,6 +42,18 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^app/.+/(vendor|node_modules)/ - [F,L]
+  # Celles de Composer, à la racine web : installed.json listait toutes les
+  # versions (audit du 14/12/2026). PHP les charge par le disque, jamais en HTTP.
+  RewriteRule ^vendor/ - [F,L]
+  # Fichiers qui ne disent que des numéros de version ou la structure des champs.
+  RewriteRule ^app/(plugins|mu-plugins)/[^/]+/(readme|changelog)\.(txt|md)$ - [F,L,NC]
+  RewriteRule ^app/themes/[^/]+/acf-json/ - [F,L]
+  RewriteRule ^wordpress-core/(readme\.html|license\.txt|wp-admin/install\.php)$ - [F,L]
+  # Drop-ins et réglage du cache : chargés par WordPress, jamais appelés en HTTP.
+  RewriteRule ^app/(php-error|db-error|maintenance|advanced-cache|wp-cache-config)\.php$ - [F,L]
+  # Aucun PHP exécuté depuis les médias : le thème y écrit les pages 500 et
+  # maintenance, WordPress filtre les envois, c'est la défense de dernier rang.
+  RewriteRule ^app/uploads/.*\.(php|phtml|phar)$ - [F,L,NC]
 </IfModule>
 
 # XML-RPC : point d'entrée classique du bruteforce et de l'amplification
@@ -65,6 +77,13 @@ ErrorDocument 503 /app/uploads/optelya/500.html
   Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), browsing-topics=()"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # Copies des pages 500 et maintenance : publiques (ErrorDocument), jamais
+  # indexées. Leur balise meta le dit aussi ; l'en-tête vaut pour tout robot.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/app/uploads/optelya/" OPTELYA_NOINDEX
+    Header always set X-Robots-Tag "noindex" env=OPTELYA_NOINDEX
+  </IfModule>
 
   # HTTPS imposé au navigateur pendant un an (vérifié en production le
   # 09/11/2026). Sans includeSubDomains : un futur sous-domaine sans certificat

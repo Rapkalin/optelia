@@ -10,6 +10,41 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.6.1
+
+### Corrigé
+
+- **Pages 500 et maintenance sans mise en forme en production** : écrites au
+  déploiement, elles appelaient leur feuille de style en `http://`, bloquée par
+  le navigateur. Elles sont réécrites en `https://` au prochain déploiement.
+- **Page introuvable** : sans aucune liste en ligne, elle n'annonce plus des
+  pages qu'elle n'affiche pas.
+- **Page 500** : lien « Aller au contenu » pour le clavier, comme sur les autres
+  pages.
+- Une copie des pages 500 et maintenance qui n'a pas pu s'écrire est retentée,
+  et deux visites simultanées ne mélangent plus leurs copies.
+- **Sitemap** : plus de sous-sitemap vide quand aucune liste n'est en ligne.
+- **Polices** : la police à chasse fixe n'est plus téléchargée deux fois.
+- **Vidéo de l'accueil** : décorative, elle est ignorée par les lecteurs
+  d'écran.
+
+### Sécurité
+
+- L'identifiant de connexion de l'auteur n'apparaît plus dans les aperçus de
+  page (`/wp-json/oembed/…`).
+- Ne sont plus servis : la liste des dépendances et de leurs versions
+  (`vendor/`), les `readme` des plugins, la structure des champs (`acf-json/`),
+  `readme.html`, `license.txt` et `install.php` du cœur, les drop-ins appelés
+  directement, et tout PHP placé dans les médias.
+- Les copies des pages 500 et maintenance portent l'en-tête `X-Robots-Tag:
+  noindex`.
+
+### À faire sur chaque serveur
+
+- Reporter dans `shared/.htaccess` les nouvelles règles du `.htaccess` du dépôt
+  (bloc des dépendances et en-tête `X-Robots-Tag`) — voir
+  [`readme/securite.md`](readme/securite.md).
+
 ## 3.6.0
 
 ### Ajouté

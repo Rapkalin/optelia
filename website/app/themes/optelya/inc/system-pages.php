@@ -55,8 +55,9 @@ function optelya_not_found_cards(): array
 }
 
 /**
- * Writes the copy of each page, aside then moved: a visitor never gets half
- * a page. Without ACF the texts would be empty: nothing written, retried.
+ * Writes the copy of each page. Without ACF the texts would be empty: nothing
+ * written. The version is kept only once both copies are written: a failure
+ * is retried by the next request.
  */
 function optelya_write_system_pages(): void
 {
@@ -64,23 +65,42 @@ function optelya_write_system_pages(): void
         return;
     }
 
-    foreach (OptelyaSystemPage::cases() as $page) {
-        $path = $page->path(WP_CONTENT_DIR);
+    // WP-CLI (the deployment) is not HTTPS: WordPress would write the theme and
+    // media addresses in http://, blocked as mixed content on the https site.
+    // Read before the filter: home_url() goes through set_url_scheme too.
+    $scheme = (string) wp_parse_url(home_url(), PHP_URL_SCHEME);
+    $homeScheme = static fn(string $url): string => (string) preg_replace('#^https?://#', $scheme . '://', $url);
+    add_filter('set_url_scheme', $homeScheme);
+    $written = array_filter(array_map('optelya_write_system_page', OptelyaSystemPage::cases()));
+    remove_filter('set_url_scheme', $homeScheme);
 
-        if (! wp_mkdir_p(dirname($path))) {
-            return;
-        }
+    if (count($written) === count(OptelyaSystemPage::cases())) {
+        update_option(OPTELYA_SYSTEM_PAGES_VERSION_OPTION, optelya_site_version(), true);
+    }
+}
 
-        ob_start();
-        get_template_part('system-page', null, ['page' => $page]);
-        $draft = $path . '.tmp';
+/**
+ * Written aside under a name of its own, then moved: a visitor never gets
+ * half a page, and two requests writing at once never mix their copies.
+ */
+function optelya_write_system_page(OptelyaSystemPage $page): bool
+{
+    $path = $page->path(WP_CONTENT_DIR);
 
-        if (file_put_contents($draft, (string) ob_get_clean()) !== false) {
-            rename($draft, $path);
-        }
+    if (! wp_mkdir_p(dirname($path))) {
+        return false;
     }
 
-    update_option(OPTELYA_SYSTEM_PAGES_VERSION_OPTION, optelya_site_version(), true);
+    ob_start();
+    get_template_part('system-page', null, ['page' => $page]);
+    $html = (string) ob_get_clean();
+    $draft = $path . '.' . wp_generate_password(8, false) . '.tmp';
+
+    if (file_put_contents($draft, $html) === false) {
+        return false;
+    }
+
+    return rename($draft, $path);
 }
 
 function optelya_refresh_system_pages(): void

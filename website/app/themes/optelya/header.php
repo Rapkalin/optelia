@@ -23,7 +23,7 @@ $cta = optelya_contact_link();
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link" href="#<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>"><?php esc_html_e('Aller au contenu', 'optelya'); ?></a>
+<?php get_template_part('components/skip-link'); ?>
 
 <header <?php echo optelya_header_attributes(); ?> data-site-header>
     <div class="site-header__inner">
