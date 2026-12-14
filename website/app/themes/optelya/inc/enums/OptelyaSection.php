@@ -21,6 +21,7 @@ enum OptelyaSection: string
     case Sectors = 'secteurs';
     case Results = 'resultats';
     case Benefits = 'lecteurs';
+    case References = 'references';
     case Contact = 'expert';
     case Solutions = 'solutions';
     case Vendors = 'editeurs';

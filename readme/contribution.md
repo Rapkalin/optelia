@@ -38,6 +38,7 @@ deux surfaces de saisie, c'est la garantie d'en remplir une mauvaise.
 | **Enjeux et secteurs** | Titre, intro, cartes (icône, titre, texte, logiciels, lien), phrase d'aide, pastilles de secteur |
 | **Résultats chiffrés** | Titre, intro, lien « toutes les études », cartes chiffrées |
 | **Apports par lecteur** | Titre, panneaux (lecteur, fond sombre, apports) |
+| **Références (logos)** | Titre, intro, logos (image et nom de l'entreprise, lu par les lecteurs d'écran ; pas cliquables), défilement automatique activé ou non |
 | **Contact** | Titre, intro, étapes, mention sous le formulaire |
 
 **Chaque section ne peut figurer qu'une fois** (`max: 1`) : elle porte l'ancre
@@ -56,6 +57,17 @@ champ facultatif laissé vide n'affiche rien, pas même un bloc vide.
 service tiers, donc aucun cookie. Elle démarre seule, sauf si le visiteur a
 demandé moins d'animations : il voit alors l'image d'attente et peut lancer la
 lecture. Sans vidéo ni image, l'emplacement réservé de la maquette s'affiche.
+
+**Les références (4.2.0).** Les logos défilent dans une rangée, en PNG, JPG
+ou WebP (WordPress refuse le SVG, qui peut contenir du script). Le visiteur la
+fait toujours défiler lui-même : flèches, glisser à la souris, doigt, clavier
+(flèches gauche et droite une fois la rangée sélectionnée). **Défilement
+automatique** coché : la rangée avance seule, en boucle (les logos sont suivis
+d'une copie masquée aux lecteurs d'écran), et s'arrête au survol, au focus
+clavier, quelques secondes après une manipulation, et avec le bouton pause
+(RGAA 13.8). Jamais pour le visiteur qui a demandé moins d'animations, ni
+quand tous les logos tiennent à l'écran. Code : `components/scroller.php`,
+`assets/scripts/scroller.js`.
 
 **Les icônes des cartes** sont une liste fixée par le thème
 (`OptelyaIcon::issueChoices()`) : le contributeur choisit un nom, jamais un

@@ -10,6 +10,17 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 4.2.0
+
+### Ajouté
+
+- **Accueil, section « Références (logos) »** : les logos des clients ou
+  éditeurs, saisis dans la section (image et nom), non cliquables. Défilement
+  automatique en boucle, activable dans l'admin, arrêté au survol, au clavier
+  et par un bouton pause ; le visiteur fait toujours défiler les logos lui-même
+  (flèches, glisser à la souris, doigt, clavier). Aucun mouvement pour qui a
+  demandé moins d'animations.
+
 ## 4.1.0
 
 ### Modifié

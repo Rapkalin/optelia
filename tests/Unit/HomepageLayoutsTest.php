@@ -85,3 +85,14 @@ it('locates the field group on the front page', function () {
 it('hides the editor content so there is a single contribution surface', function () {
     expect(optelya_homepage_group()['hide_on_screen'])->toContain('the_content');
 });
+
+it('lets the references section scroll by itself only when asked, and never take an SVG', function () {
+    $references = array_values(array_filter((array) optelya_sections_field()['layouts'], static fn(array $layout): bool => $layout['name'] === 'references'))[0];
+    $fields = array_column($references['sub_fields'], null, 'name');
+    $logo = array_column($fields['logos']['sub_fields'], null, 'name');
+
+    expect($fields['autoplay']['type'])->toBe('true_false')
+        ->and($logo['name']['required'])->toBe(1)
+        ->and($logo['image']['mime_types'])->not->toContain('svg')
+        ->and((string) file_get_contents(OPTELYA_THEME_DIR . 'components/scroller.php'))->toContain("! empty(\$args['autoplay'])");
+});

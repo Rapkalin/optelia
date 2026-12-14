@@ -801,6 +801,147 @@
                     "max": "1"
                 },
                 {
+                    "key": "layout_optelya_references",
+                    "name": "references",
+                    "label": "Références (logos)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_references_title",
+                            "label": "Titre de la section",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Titre h2.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_optelya_references_intro",
+                            "label": "Introduction",
+                            "name": "intro",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Une phrase sous le titre.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_optelya_references_logos",
+                            "label": "Logos",
+                            "name": "logos",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Dans l’ordre d’affichage. Les logos ne sont pas cliquables.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_optelya_references_logo_name",
+                            "button_label": "Ajouter un logo",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_optelya_references_logo_image",
+                                    "label": "Logo",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "PNG à fond transparent de préférence, rogné au plus près du logo.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "id",
+                                    "library": "all",
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "png,jpg,jpeg,webp",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_optelya_references_logos"
+                                },
+                                {
+                                    "key": "field_optelya_references_logo_name",
+                                    "label": "Nom de l’entreprise",
+                                    "name": "name",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Lu à la place du logo par les lecteurs d’écran.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": 80,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_optelya_references_logos"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_optelya_references_autoplay",
+                            "label": "Défilement automatique",
+                            "name": "autoplay",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Les logos défilent seuls, en boucle ; le visiteur peut les arrêter (bouton pause), les faire défiler lui-même et le défilement s’arrête au survol. Jamais pour qui a demandé moins d’animations. Désactivé : les flèches seules.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
                     "key": "layout_optelya_contact",
                     "name": "contact",
                     "label": "Contact",
@@ -945,5 +1086,6 @@
     ],
     "active": true,
     "description": "Sections de la page d’accueil. Le contenu de l’éditeur est masqué : tout se saisit ici.",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1797320000
 }

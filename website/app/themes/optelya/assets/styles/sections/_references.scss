@@ -1,0 +1,6 @@
+@use '../basics/variables' as *;
+
+// Homepage references (layouts/references.php): the logos after the figures.
+.section--references {
+  padding-top: $section-space-compact;
+}

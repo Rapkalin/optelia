@@ -271,6 +271,13 @@ function optelya_seed_sections(): array
             ],
         ],
         [
+            'acf_fc_layout' => 'references',
+            'title' => 'Ils nous font confiance',
+            'intro' => '',
+            'logos' => [],
+            'autoplay' => 1,
+        ],
+        [
             'acf_fc_layout' => 'contact',
             'title' => 'Un projet de simulation ? Parlons-en.',
             'lead' => "Un expert vous aide à choisir la bonne approche, quel que soit l'éditeur.",
