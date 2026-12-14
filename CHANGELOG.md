@@ -10,6 +10,21 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.6.2
+
+### Modifié
+
+- **« Ce qu'Optelya ajoute »** (fiches éditeur et solution) : le lecteur d'un
+  panneau et le titre d'un apport ne sont plus obligatoires. Seul ce qui est
+  rempli s'affiche, sur les fiches comme sur l'accueil : plus de titre ni de
+  ligne vides quand un champ est laissé blanc.
+
+### Sécurité
+
+- `composer/installers` 2.4.0 (au moins) : la 2.3.0 laissait un paquet écrire
+  hors de son dossier à l'installation (alerte GHSA-cq4x-wmwc-7frq, publiée le
+  14/12/2026).
+
 ## 3.6.1
 
 ### Corrigé

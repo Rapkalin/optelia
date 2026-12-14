@@ -93,3 +93,20 @@ it('orders the issues as chosen in the admin, then by name', function (): void {
 
     expect(array_column(OptelyaCatalog::sortIssues([$issue('C', 2), $issue('B', 1), $issue('A', 2)]), 'name'))->toBe(['B', 'A', 'C']);
 });
+
+it('shows only the filled parts of the reader panels, every field being optional', function (): void {
+    $panels = [
+        ['reader' => 'Pour l’ingénieur', 'is_dark' => false, 'items' => [
+            ['title' => 'Un choix guidé', 'text' => ''],
+            ['title' => '', 'text' => ''],
+            ['title' => '', 'text' => 'Sans titre'],
+        ]],
+        ['reader' => '', 'is_dark' => true, 'items' => [['title' => '', 'text' => '']]],
+        ['reader' => '', 'is_dark' => false, 'items' => [['title' => 'Sans lecteur', 'text' => '']]],
+    ];
+
+    expect(OptelyaCatalog::filledPanels($panels))->toBe([
+        ['reader' => 'Pour l’ingénieur', 'is_dark' => false, 'items' => [['title' => 'Un choix guidé', 'text' => ''], ['title' => '', 'text' => 'Sans titre']]],
+        ['reader' => '', 'is_dark' => false, 'items' => [['title' => 'Sans lecteur', 'text' => '']]],
+    ]);
+});

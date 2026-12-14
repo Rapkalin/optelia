@@ -880,11 +880,11 @@ function optelya_contact_args(string $title, string $fallback, string $name = ''
  */
 function optelya_reader_panels(mixed $value): array
 {
-    return array_map(static fn(array $panel): array => [
+    return OptelyaCatalog::filledPanels(array_map(static fn(array $panel): array => [
         'reader' => optelya_text($panel['reader'] ?? ''),
         'is_dark' => ! empty($panel['is_dark']),
         'items' => optelya_title_text_rows($panel['items'] ?? null),
-    ], optelya_rows($value));
+    ], optelya_rows($value)));
 }
 
 /**

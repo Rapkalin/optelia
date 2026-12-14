@@ -150,6 +150,29 @@ final class OptelyaCatalog
     }
 
     /**
+     * Every field of a panel is optional: an empty contribution (a row added
+     * then left blank) shows nothing — no empty heading, no empty line.
+     *
+     * @param list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}> $panels
+     *
+     * @return list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}>
+     */
+    public static function filledPanels(array $panels): array
+    {
+        $panels = array_map(static fn(array $panel): array => array_merge($panel, [
+            'items' => array_values(array_filter(
+                $panel['items'],
+                static fn(array $item): bool => $item['title'] !== '' || $item['text'] !== '',
+            )),
+        ]), $panels);
+
+        return array_values(array_filter(
+            $panels,
+            static fn(array $panel): bool => $panel['reader'] !== '' || $panel['items'] !== [],
+        ));
+    }
+
+    /**
      * The reader panels of a vendor or solution page, with the vendor's
      * seniority second in the first dark panel (the technical director's), as
      * in the mockup.
