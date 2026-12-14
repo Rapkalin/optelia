@@ -22,7 +22,7 @@ $outcomes = OptelyaContactOutcome::cases();
     <p>
         <?php printf(
             /* translators: %s: recipient e-mail address */
-            esc_html__('Les demandes sont envoyées à %s (modifiable dans Contact → Configuration). Le site ne garde que ces compteurs, aucune demande.', 'optelya'),
+            esc_html__('Les demandes sont envoyées à %s (modifiable dans Contact → Configuration). Le site garde ces compteurs, et pendant 3 mois qui a écrit et depuis quelle page : Contact → Données personnelles.', 'optelya'),
             '<strong>' . esc_html((string) ($args['recipient'] ?? '')) . '</strong>',
         ); ?>
     </p>

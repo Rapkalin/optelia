@@ -17,7 +17,7 @@ Yoast, absent d'Optelya. Les deux rôles sont décrits dans un seul enum,
 | *Solutions → Réglages des solutions* | `optelya_manage_settings` | `optelya_manage_settings` |
 | Menus, personnalisateur | — | `edit_theme_options` |
 | *Réglages → Configuration* | `optelya_manage_settings` | `optelya_manage_settings` |
-| *Contact* (tableau de bord, destinataire des demandes) | — | `optelya_manage_contact` |
+| *Contact* (tableau de bord, données personnelles, destinataire des demandes) | — | `optelya_manage_contact` |
 | Email, Connexions, Activité, Journal, comptes, extensions, réglages du cœur | — | — |
 
 Le contributeur reçoit les capacités de l'auteur (qui ne nomment que les

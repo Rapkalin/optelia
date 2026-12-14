@@ -45,6 +45,7 @@ it('opens menus, customizer, taxonomies and the Contact menu to the editor only'
     ['term.php', ['taxonomy' => 'any', 'post_type' => 'attachment']],
     ['admin.php', ['page' => OptelyaAdminScreen::CONTACT_PAGE]],
     ['admin.php', ['page' => OptelyaAdminScreen::CONTACT_SETTINGS_PAGE]],
+    ['admin.php', ['page' => OptelyaAdminScreen::PERSONAL_DATA_PAGE]],
     'registrations to the events' => ['edit.php', ['post_type' => OptelyaRegistration::POST_TYPE]],
 ]);
 

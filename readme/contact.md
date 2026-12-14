@@ -89,10 +89,38 @@ reçoit un 403). Il était dans *Outils → Contact*, réservé aux
 administrateurs, jusqu'à la 0.25.1.
 
 Un tableau par mois : envoyées, e-mail en échec, champs invalides, page
-expirée, remplie trop vite, champ piège, trop d'envois. **Aucune demande
-n'est conservée**, seulement ces compteurs (option `optelya_contact_stats`,
-non chargée automatiquement, 24 mois). Le contenu des demandes vit dans la
-boîte de réception. Un e-mail en échec est aussi inscrit dans *Outils → Journal*.
+expirée, remplie trop vite, champ piège, trop d'envois (option
+`optelya_contact_stats`, non chargée automatiquement, 24 mois). Le contenu des
+demandes vit dans la boîte de réception. Un e-mail en échec est aussi inscrit
+dans *Outils → Journal*.
+
+## Données personnelles (4.3.0)
+
+*Contact → Données personnelles* (`admin.php?page=optelya-personal-data`,
+éditeur et administrateur ; 403 pour le contributeur), décision du 14/12/2026 :
+**une ligne par demande de contact et par inscription**, la plus récente en
+tête — formulaire, nom et prénom, e-mail, page du formulaire, son adresse,
+reçu le, effacé le. Recherche par nom, e-mail ou page, 50 lignes par page.
+
+- **Ce que le site garde d'une demande de contact** : nom, e-mail, titre et
+  adresse de la page du formulaire, date — **pas le message**, ni la société,
+  le téléphone ou le projet, qui restent dans l'e-mail reçu. Type de contenu
+  privé `optelya_contact_req`, sans écran à lui. Enregistrée seulement si
+  l'e-mail est parti.
+- **Effacée trois mois après l'envoi** par une tâche quotidienne
+  (`optelya_purge_contact_requests`, WP-Cron, comme les inscriptions). Une
+  inscription reste trois mois après la fin de son événement (plus bas).
+- **« Effacer »** supprime aussitôt une ligne, à la demande de la personne
+  (jeton propre à la ligne ; seuls une demande de contact ou une inscription
+  peuvent l'être). Une inscription effacée rend sa place.
+- *Outils → Exporter / Effacer les données personnelles* trouvent aussi les
+  demandes de contact par e-mail.
+- Règles pures (durées, recherche) : `inc/enums/OptelyaPersonalData.php`,
+  testées par `tests/Unit/PersonalDataTest.php` ; le reste dans
+  `inc/personal-data.php`.
+
+**À reporter dans la politique de confidentialité** : la conservation, trois
+mois, du nom, de l'e-mail et de la page de chaque demande de contact.
 
 ## Tests
 

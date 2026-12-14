@@ -153,8 +153,10 @@ par heure et par visiteur, validation serveur, en-têtes d'e-mail non
 injectables. Destinataire du contact dans *Contact → Configuration* (éditeur et
 administrateur) ; destinataire des inscriptions saisi sur chaque événement,
 modifiable par qui modifie l'événement (risque accepté le 14/12/2026 ; chaque
-changement est signalé par e-mail au destinataire du contact). Aucune demande conservée, seulement des compteurs — voir
-[`contact.md`](contact.md).
+changement est signalé par e-mail au destinataire du contact). Une demande de contact
+n'est gardée que trois mois et sans son message (nom, e-mail, page) ; les
+inscriptions trois mois après l'événement ; les deux dans *Contact → Données
+personnelles* — voir [`contact.md`](contact.md).
 
 ## 9. CI
 

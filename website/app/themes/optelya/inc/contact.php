@@ -3,8 +3,9 @@
 /**
  * Contact form: handling, e-mail, anti-robot guards and the Contact menu.
  *
- * Nothing personal is stored: the request leaves by e-mail, the site keeps
- * monthly counters only. See readme/contact.md.
+ * The request leaves by e-mail; the site keeps monthly counters, and who wrote
+ * from which page for three months (inc/personal-data.php). See
+ * readme/contact.md.
  *
  * @package optelya
  */
@@ -105,9 +106,8 @@ function optelya_contact_send(array $values): bool
         $lines[] = $field->label() . ' : ' . ($values[$field->value] !== '' ? $values[$field->value] : '—');
     }
 
-    $pageId = is_singular() ? (int) get_queried_object_id() : 0;
-    $pageTitle = $pageId > 0 ? wp_specialchars_decode(get_the_title($pageId), ENT_QUOTES) : '';
-    $lines[] = __('Page', 'optelya') . ' : ' . ($pageId > 0 ? $pageTitle . ' — ' . get_permalink($pageId) : home_url('/'));
+    $page = optelya_form_page();
+    $lines[] = __('Page', 'optelya') . ' : ' . ($page['title'] !== '' ? $page['title'] . ' — ' : '') . $page['url'];
 
     $subject = sprintf(
         /* translators: 1: site name, 2: company */
@@ -120,7 +120,27 @@ function optelya_contact_send(array $values): bool
     // can be injected through Reply-To.
     $headers = ['Reply-To: ' . $values[OptelyaContactField::Email->value]];
 
-    return wp_mail(optelya_contact_recipient(), $subject, implode("\n", $lines), $headers);
+    if (! wp_mail(optelya_contact_recipient(), $subject, implode("\n", $lines), $headers)) {
+        return false;
+    }
+
+    optelya_store_contact_request($values, $page);
+
+    return true;
+}
+
+/**
+ * The page that showed the form: its title, and its address.
+ *
+ * @return array{title: string, url: string}
+ */
+function optelya_form_page(): array
+{
+    $pageId = is_singular() ? (int) get_queried_object_id() : 0;
+
+    return $pageId > 0
+        ? ['title' => wp_specialchars_decode(get_the_title($pageId), ENT_QUOTES), 'url' => (string) get_permalink($pageId)]
+        : ['title' => '', 'url' => home_url('/')];
 }
 
 /**

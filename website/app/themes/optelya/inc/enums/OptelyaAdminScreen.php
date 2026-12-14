@@ -31,6 +31,9 @@ final class OptelyaAdminScreen
 
     public const string CONTACT_SETTINGS_PAGE = 'optelya-contact-settings';
 
+    /** Contact → Données personnelles: what the forms left on the site. */
+    public const string PERSONAL_DATA_PAGE = 'optelya-personal-data';
+
     /**
      * Allowed to every restricted role, with Settings → Configuration.
      * `admin-ajax.php`, `admin-post.php` and
@@ -88,7 +91,7 @@ final class OptelyaAdminScreen
 
             // admin.php serves every plugin's top-level page: ours only.
             if ($pagenow === 'admin.php') {
-                return in_array($query['page'] ?? '', [self::CONTACT_PAGE, self::CONTACT_SETTINGS_PAGE], true);
+                return in_array($query['page'] ?? '', [self::CONTACT_PAGE, self::CONTACT_SETTINGS_PAGE, self::PERSONAL_DATA_PAGE], true);
             }
 
             // Terms of the perimeter's types only: categories and tags belong

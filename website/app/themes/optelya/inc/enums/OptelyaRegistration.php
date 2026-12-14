@@ -74,7 +74,9 @@ final class OptelyaRegistration
      */
     public static function isExpired(array $days, DateTimeImmutable $now): bool
     {
-        return $days !== [] && $now >= OptelyaEvent::endsAt($days)->modify('+' . self::MONTHS_KEPT . ' months');
+        $erasedAt = OptelyaPersonalData::registrationErasedAt($days);
+
+        return $erasedAt !== null && $now >= $erasedAt;
     }
 
     /**

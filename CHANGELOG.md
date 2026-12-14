@@ -10,6 +10,20 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 4.3.0
+
+### Ajouté
+
+- **Contact → Données personnelles** : une ligne par demande de contact et par
+  inscription (formulaire, nom et prénom, e-mail, page du formulaire et son
+  adresse, date de réception, date d'effacement), avec recherche et bouton
+  « Effacer » pour répondre à une demande d'effacement. Éditeur et
+  administrateur.
+- Une demande de contact est désormais gardée **trois mois** (nom, e-mail,
+  page ; jamais le message, qui reste dans l'e-mail), puis effacée
+  automatiquement. *Outils → Exporter / Effacer les données personnelles* la
+  trouvent par e-mail.
+
 ## 4.2.0
 
 ### Ajouté
