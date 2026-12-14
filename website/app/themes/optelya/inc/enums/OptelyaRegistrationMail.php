@@ -30,6 +30,17 @@ enum OptelyaRegistrationMail: string
         'annulation' => 'Lien personnel pour annuler ou ne plus recevoir d’e-mail',
     ];
 
+    /** Its name in the admin (sending a test). */
+    public function label(): string
+    {
+        return match ($this) {
+            self::Received => __('Demande reçue', 'optelya'),
+            self::Confirmed => __('Place confirmée', 'optelya'),
+            self::Reminder => __('Rappel deux jours avant', 'optelya'),
+            self::Cancelled => __('Inscription annulée', 'optelya'),
+        };
+    }
+
     public function subject(): OptelyaCatalogSetting
     {
         return match ($this) {

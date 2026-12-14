@@ -47,6 +47,7 @@ require_once __DIR__ . '/inc/roles.php';
 require_once __DIR__ . '/inc/contact.php';
 require_once __DIR__ . '/inc/registrations.php';
 require_once __DIR__ . '/inc/registration-cancel.php';
+require_once __DIR__ . '/inc/registration-test-mail.php';
 require_once __DIR__ . '/inc/system-pages.php';
 require_once __DIR__ . '/inc/seed.php';
 require_once __DIR__ . '/inc/seed-catalog-data.php';

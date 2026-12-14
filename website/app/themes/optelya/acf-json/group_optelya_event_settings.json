@@ -20,6 +20,24 @@
             "endpoint": 0
         },
         {
+            "key": "field_optelya_event_settings_about_agenda",
+            "label": "À quoi sert cet onglet",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Textes de la page Agenda (/evenements/). Les événements s'y affichent seuls : ceux à venir dans la frise, puis les 4 derniers passés. Ici : l'en-tête de la page, le titre de chaque section, le message quand rien n'est prévu, le bouton vers tous les événements et le titre du bloc contact.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
             "key": "field_optelya_event_settings_events_head",
             "label": "En-tête",
             "name": "events_head",
@@ -165,6 +183,24 @@
             "endpoint": 0
         },
         {
+            "key": "field_optelya_event_settings_about_all",
+            "label": "À quoi sert cet onglet",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "En-tête de la page Tous les événements (/evenements/tous/), qui range les événements par année, avec un filtre par année. La liste se remplit seule.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
             "key": "field_optelya_event_settings_all_events_head",
             "label": "En-tête",
             "name": "all_events_head",
@@ -202,6 +238,24 @@
             },
             "placement": "top",
             "endpoint": 0
+        },
+        {
+            "key": "field_optelya_event_settings_about_event",
+            "label": "À quoi sert cet onglet",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Textes communs à toutes les fiches événement. Le contenu propre à chaque événement (dates, lieu, texte, blocs) se saisit sur sa fiche. Ici : le titre du programme jour par jour, le bloc d'inscription selon le cas (sur le site, chez l'organisateur, inscriptions closes, complet, terminé), les autres événements et le titre du bloc contact.",
+            "new_lines": "wpautop",
+            "esc_html": 0
         },
         {
             "key": "field_optelya_event_settings_event_schedule",
@@ -395,6 +449,24 @@
             "endpoint": 0
         },
         {
+            "key": "field_optelya_event_settings_about_registration",
+            "label": "À quoi sert cet onglet",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Formulaire d'inscription des événements où l'on s'inscrit sur le site Optelya : les étapes affichées à côté, la case « être recontacté », la mention obligatoire sous le formulaire et le message affiché après l'envoi.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
             "key": "field_optelya_event_settings_registration_steps",
             "label": "Étapes",
             "name": "registration_steps",
@@ -517,6 +589,42 @@
             },
             "placement": "top",
             "endpoint": 0
+        },
+        {
+            "key": "field_optelya_event_settings_about_mails",
+            "label": "À quoi sert cet onglet",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les 4 e-mails envoyés aux inscrits (demande reçue, place confirmée, rappel deux jours avant, inscription annulée) et le pied ajouté sous chacun. Les repères entre accolades, comme {participant} ou {date}, sont remplacés automatiquement : voir l'aide de chaque champ.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_event_settings_test_mail",
+            "label": "Envoyer un e-mail de test",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Réservé à l’éditeur et à l’administrateur.",
+            "new_lines": "",
+            "esc_html": 0
         },
         {
             "key": "field_optelya_event_settings_registration_mail_subject",
@@ -716,6 +824,24 @@
             "endpoint": 0
         },
         {
+            "key": "field_optelya_event_settings_about_cancel",
+            "label": "À quoi sert cet onglet",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Page ouverte par le lien personnel reçu dans chaque e-mail : la personne y annule sa place et/ou ne reçoit plus d'e-mail. Ici : l'en-tête, le libellé des deux cases, les messages une fois fait et le message quand le lien ne fonctionne plus.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
             "key": "field_optelya_event_settings_cancel_head",
             "label": "En-tête",
             "name": "cancel_head",
@@ -874,5 +1000,5 @@
     "active": true,
     "description": "Contenus communs à l’agenda, à la page de tous les événements et à toutes les fiches événement.",
     "show_in_rest": 0,
-    "modified": 1797102213
+    "modified": 1797251000
 }

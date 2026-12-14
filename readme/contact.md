@@ -131,6 +131,16 @@ protections et mêmes compteurs que le contact, traité par
   `{événement}`, `{date}`, `{accès}` (champ « Lien de connexion ou adresse
   précise » de l'événement, jamais affiché sur la page ; vide, le lieu) et
   `{annulation}` (lien personnel). `Reply-To` = le destinataire de l'événement.
+- **E-mail de test** (3.7.0) : sous l'onglet « E-mails », choisir l'e-mail et
+  l'adresse, puis « Envoyer le test ». Même envoi que les vrais
+  (`optelya_send_registration_mail()`), textes **enregistrés**, objet précédé de
+  « [Test] », repères remplis avec le dernier événement créé (ou un exemple) et
+  le nom de l'expéditeur ; le lien `{annulation}` mène à la page de
+  l'événement, jamais à un formulaire d'annulation. Réservé à
+  `optelya_manage_contact` (éditeur, administrateur) : le contributeur voit les
+  réglages, pas de quoi envoyer un e-mail vers n'importe quelle adresse. Les
+  champs appartiennent à un formulaire à part (attribut `form`) : un test
+  n'enregistre ni ne valide les réglages (`inc/registration-test-mail.php`).
 - **Après l'envoi** : `?contact=registered#contact-status`, le message
   « demande reçue » à la place du formulaire.
 

@@ -10,6 +10,21 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 3.7.0
+
+### Ajouté
+
+- **Envoyer un e-mail de test** (*Événements → Réglages*, onglet « E-mails ») :
+  chacun des quatre e-mails des inscrits, à l'adresse de son choix, tel qu'il
+  est enregistré (pied compris, objet précédé de « [Test] »). Les repères sont
+  remplis avec le dernier événement créé. Réservé à l'éditeur et à
+  l'administrateur.
+
+### Modifié
+
+- **Événements → Réglages** : une phrase sous chaque onglet dit à quoi il sert
+  et où ses textes s'affichent.
+
 ## 3.6.2
 
 ### Modifié

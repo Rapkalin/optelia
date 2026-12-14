@@ -356,31 +356,47 @@ function optelya_registration_cancel_url(int $registrationId): string
  */
 function optelya_registration_mail(OptelyaRegistrationMail $mail, int $registrationId): bool
 {
-    $body = optelya_catalog_text($mail->body());
     $email = optelya_registration_email($registrationId);
     $muted = get_post_meta($registrationId, OptelyaRegistration::meta(OptelyaRegistration::MUTED), true) === '1';
 
-    if ($body === '' || is_email($email) === false || $muted) {
+    if (is_email($email) === false || $muted) {
         return false;
     }
 
     $event = optelya_event((int) wp_get_post_parent_id($registrationId));
-    $title = wp_specialchars_decode((string) $event['title'], ENT_QUOTES);
-    $values = [
+
+    return optelya_send_registration_mail($mail, $email, [
         'participant' => optelya_registration_name($registrationId),
-        'événement' => $title,
+        'événement' => wp_specialchars_decode((string) $event['title'], ENT_QUOTES),
         'date' => optelya_registration_date($event),
         'accès' => optelya_event_access($event),
         'annulation' => optelya_registration_cancel_url($registrationId),
-    ];
+    ], optelya_event_recipient((int) $event['id']));
+}
+
+/**
+ * An e-mail as written in the settings, its « {…} » filled with $values, its
+ * footer added. The real ones and the tests (inc/registration-test-mail.php)
+ * go through here: a test shows exactly what a person receives.
+ *
+ * @param array<string, string> $values Keys of OptelyaRegistrationMail::PLACEHOLDERS.
+ */
+function optelya_send_registration_mail(OptelyaRegistrationMail $mail, string $to, array $values, string $replyTo, string $subjectPrefix = ''): bool
+{
+    $body = optelya_catalog_text($mail->body());
+
+    if ($body === '') {
+        return false;
+    }
+
     $subject = optelya_catalog_text($mail->subject());
     $text = implode("\n\n", array_filter([$body, optelya_catalog_text(OptelyaCatalogSetting::RegistrationMailFooter)]));
 
     return wp_mail(
-        $email,
-        OptelyaRegistration::fill($subject !== '' ? $subject : $title, $values),
+        $to,
+        $subjectPrefix . OptelyaRegistration::fill($subject !== '' ? $subject : $values['événement'], $values),
         OptelyaRegistration::fill($text, $values),
-        ['Reply-To: ' . optelya_event_recipient((int) $event['id'])],
+        ['Reply-To: ' . $replyTo],
     );
 }
 
