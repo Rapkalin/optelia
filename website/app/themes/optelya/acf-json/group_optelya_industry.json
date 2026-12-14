@@ -348,9 +348,40 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "message": "Ce bloc se remplit seul : les autres études du secteur, 3 au plus. Tant que le secteur n’a aucune étude publiée, il montre à la place le titre, le texte et les cas proches ci-dessous.",
+                            "message": "Sans choix ci-dessous, ce bloc se remplit seul : les autres études du secteur, 3 au plus. Tant que le secteur n’a aucune étude publiée, il montre à la place le titre, le texte et les cas proches ci-dessous.",
                             "new_lines": "wpautop",
                             "esc_html": 0
+                        },
+                        {
+                            "key": "field_optelya_industry_other_studies",
+                            "label": "Autres études du secteur",
+                            "name": "other_studies",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Les études montrées dans ce bloc, dans cet ordre. Vide : choisies automatiquement parmi celles du secteur.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "optelya_study"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search"
+                            ],
+                            "return_format": "id",
+                            "min": "",
+                            "max": "",
+                            "elements": "",
+                            "bidirectional": 0,
+                            "bidirectional_target": []
                         },
                         {
                             "key": "field_optelya_industry_no_study_title",
@@ -514,5 +545,6 @@
     ],
     "active": true,
     "description": "Secteur (fiche G5, carte de la liste G2).",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1797330000
 }

@@ -115,3 +115,40 @@ it('lets each vendor and solution page write its own « Ce qu’Optelya ajoute �
     'solution' => [OptelyaPostType::Solution],
     'vendor' => [OptelyaPostType::Vendor],
 ]);
+
+/**
+ * @return array<string, mixed>
+ */
+function optelya_test_block_field(OptelyaPostType $type, string $layout, string $name): array
+{
+    $layouts = array_values(array_filter(optelya_test_blocks_field($type)['layouts'], static fn(array $candidate): bool => $candidate['name'] === $layout));
+    $fields = array_values(array_filter($layouts[0]['sub_fields'] ?? [], static fn(array $field): bool => $field['name'] === $name));
+
+    return $fields[0] ?? [];
+}
+
+it('lets a solution page show as many benefits as written, or none, with room to write them', function () {
+    $benefits = optelya_test_block_field(OptelyaPostType::Solution, 'benefits', 'benefits');
+    $lengths = array_column($benefits['sub_fields'], 'maxlength', 'name');
+
+    expect($benefits['type'])->toBe('repeater')
+        ->and((int) $benefits['min'])->toBe(0)
+        ->and((int) $benefits['max'])->toBe(0)
+        ->and($lengths['title'])->toBeGreaterThanOrEqual(80)
+        ->and($lengths['text'])->toBeGreaterThanOrEqual(400);
+});
+
+it('lets each sector page choose its other studies, as many as wanted', function () {
+    $others = optelya_test_block_field(OptelyaPostType::Industry, 'studies', 'other_studies');
+
+    expect($others['type'] ?? '')->toBe('relationship')
+        ->and($others['post_type'])->toBe([OptelyaPostType::Study->value])
+        ->and($others['return_format'])->toBe('id')
+        ->and((int) $others['max'])->toBe(0);
+});
+
+it('names the products of a study « Solutions », as the menu does', function () {
+    $fields = array_column(optelya_test_group('study')['fields'], 'label', 'name');
+
+    expect($fields['solutions'])->toBe('Solutions');
+});

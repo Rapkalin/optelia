@@ -304,6 +304,20 @@ function optelya_event_vendor(array $event): string
 }
 
 /**
+ * The vendor's label of an event, a link to the vendor's page once it is
+ * built (decided on 14/12/2026).
+ *
+ * @param array<string, mixed> $event
+ * @return array{label: string, url: string}
+ */
+function optelya_event_vendor_chip(array $event): array
+{
+    $vendor = optelya_catalog()['vendors'][$event['vendor']] ?? [];
+
+    return ['label' => (string) ($vendor['title'] ?? ''), 'url' => optelya_built_url(OptelyaPostType::Vendor, (string) ($vendor['url'] ?? ''))];
+}
+
+/**
  * Who takes the registrations of an event registered elsewhere: the name
  * typed, else its vendor.
  *
@@ -344,7 +358,7 @@ function optelya_event_card(array $event, bool $dated): array
     $state = optelya_event_state($event);
     $deadline = OptelyaEvent::deadlineText($event['deadline']);
     $card = [
-        'vendors' => [optelya_event_vendor($event)],
+        'vendors' => [optelya_event_vendor_chip($event)],
         'tags' => $event['tags'],
         'when' => OptelyaEvent::when($event['days'], $event['place'], $dated),
         'eyebrow' => $event['type'],

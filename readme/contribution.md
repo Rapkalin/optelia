@@ -53,6 +53,12 @@ champ facultatif laissé vide n'affiche rien, pas même un bloc vide.
 **Les menus** sont rendus à plat (pas de sous-menu dans la maquette) ; l'option
 « Ouvrir dans un nouvel onglet » d'un lien est respectée.
 
+**Nouvel onglet.** Un lien qui ouvre un nouvel onglet le dit : flèche ↗ à
+l'écran, « (nouvel onglet) » lu par les lecteurs d'écran
+(`components/new-tab.php`, critère RGAA 13.2). C'est le cas du lien
+d'inscription d'un événement chez l'organisateur ; un lien vers une page du
+site s'ouvre dans la même page.
+
 **Le hero et sa vidéo.** Boucle MP4 ou WebM téléversée en médiathèque — aucun
 service tiers, donc aucun cookie. Elle démarre seule, sauf si le visiteur a
 demandé moins d'animations : il voit alors l'image d'attente et peut lancer la
@@ -131,9 +137,9 @@ Cinq types de contenu, liés entre eux par des **relations** (on choisit un
 
 | Type | Adresse | Porte |
 | --- | --- | --- |
-| **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, 3 bénéfices, vidéo, études de preuve **ou** applications + industries, détails techniques, fiche PDF, titre du bloc contact |
+| **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, bénéfices (facultatifs, autant que voulu), vidéo, études de preuve **ou** applications + industries, détails techniques, fiche PDF, titre du bloc contact |
 | **Éditeur** | `/editeurs/<nom>/` | positionnement (sous son nom, texte de sa carte), ancienneté (« développe ses logiciels depuis 1996 »), visuel, introduction du tableau des outils, vidéo, titre du bloc contact |
-| **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; sans étude : titre, texte et cas proches ; vidéo ; titre du bloc contact |
+| **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; **autres études du secteur** (choisies, sinon automatiques) ; sans étude : titre, texte et cas proches ; vidéo ; titre du bloc contact |
 | **Étude de cas** | `/etudes-de-cas/` | fiche minimale : chiffre, libellé, source, solutions liées, PDF |
 | **Événement** | `/evenements/<nom>/` | type (webinaire, formation…), introduction, éditeur, **étiquettes**, **jours** (une ligne par journée : date, début, fin, programme du jour), lieu et précision, visuel, inscription (sur le site **ou** lien chez l'organisateur), date limite, **nombre de places**, **adresse qui reçoit les inscriptions** (saisie libre, pré-remplie) et **lien de connexion ou adresse précise**, envoyé aux seuls inscrits confirmés (inscription sur le site) ; puis ses blocs |
 
@@ -263,8 +269,13 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
   des solutions publiées ; « Comparer les N outils <éditeur> » quand toutes les
   solutions d'un enjeu viennent du même éditeur ;
 - sur une **fiche industrie** : ses chiffres (études chiffrées du secteur, 3 au
-  plus), puis ses autres études (3 au plus) ; sans étude publiée, l'état « pas
-  encore d'étude » et les cas proches choisis ;
+  plus), puis ses autres études : celles choisies dans le bloc « Études et
+  vidéo » (champ *Autres études du secteur*, dans l'ordre, sans limite),
+  sinon les études non chiffrées du secteur (3 au plus) ; sans étude publiée ni
+  étude choisie, l'état « pas encore d'étude » et les cas proches choisis ;
+- sur une **fiche événement** et ses cartes : la pastille de l'éditeur mène à
+  sa fiche (`/editeurs/<nom>/`) ; la carte reste cliquable vers l'événement
+  (son titre porte le lien, étendu à toute la carte) ;
 - sur une **fiche éditeur** : le tableau de ses outils (ses solutions publiées,
   avec leur phrase de carte) et ses chiffres (études de ses logiciels) ;
 - une carte d'étude ne mène à l'étude qu'une fois la page étude construite (G6) ;

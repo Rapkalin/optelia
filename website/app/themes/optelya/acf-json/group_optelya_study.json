@@ -104,7 +104,7 @@
         },
         {
             "key": "field_optelya_study_solutions",
-            "label": "Logiciels",
+            "label": "Solutions",
             "name": "solutions",
             "aria-label": "",
             "type": "relationship",
@@ -211,5 +211,6 @@
     ],
     "active": true,
     "description": "Fiche minimale, utilisée par les preuves (gabarit G6 complet à venir).",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1797330000
 }

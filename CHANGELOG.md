@@ -10,6 +10,24 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 4.4.0
+
+### Modifié
+
+- **Fiche solution → « Ce que le logiciel résout »** : les bénéfices sont
+  facultatifs et sans nombre imposé (3 par ligne à l'écran) ; sans bénéfice, le
+  bloc ne s'affiche pas. Titre jusqu'à 80 caractères (40 avant), texte jusqu'à
+  400 (140 avant).
+- **Fiche industrie** : les « autres études du secteur » se choisissent sur la
+  fiche (bloc « Études et vidéo », champ *Autres études du secteur*), dans
+  l'ordre voulu. Laissé vide, le bloc garde le choix automatique.
+- **Études de cas** : le champ « Logiciels » s'appelle « Solutions ».
+- **Événements** : la pastille de l'éditeur, sur la fiche et sur les cartes,
+  mène à la fiche de l'éditeur.
+- **Événements** : le lien d'inscription chez l'organisateur s'ouvre dans un
+  nouvel onglet et le signale (flèche ↗, « nouvel onglet » lu par les lecteurs
+  d'écran) ; les liens vers les pages du site s'ouvrent dans la même page.
+
 ## 4.3.0
 
 ### Ajouté

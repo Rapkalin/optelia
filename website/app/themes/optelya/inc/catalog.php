@@ -436,7 +436,7 @@ function optelya_studies_where(callable $matches): array
 }
 
 /**
- * Published studies citing one of these products, in their « Logiciels » field.
+ * Published studies citing one of these products, in their « Solutions » field.
  *
  * @param list<int> $solutionIds
  * @return list<array<string, mixed>>

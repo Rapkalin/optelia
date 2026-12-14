@@ -49,7 +49,7 @@ $primary = match (true) {
 
     <section class="<?php echo esc_attr($sectionClass()); ?>">
         <div class="section__inner">
-            <?php get_template_part('components/vendor-chips', null, ['vendors' => [optelya_event_vendor($event)], 'tags' => $event['tags'], 'class' => 'event-tags vendor-chips']); ?>
+            <?php get_template_part('components/vendor-chips', null, ['vendors' => [optelya_event_vendor_chip($event)], 'tags' => $event['tags'], 'class' => 'event-tags vendor-chips']); ?>
             <?php get_template_part('components/key-facts', null, ['facts' => optelya_event_facts($event)]); ?>
         </div>
     </section>

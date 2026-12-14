@@ -23,7 +23,11 @@ $studiesBlock = optelya_block($blocks, 'studies') ?? [];
 
 $studies = optelya_studies_where(static fn(array $study): bool => $study['industry'] === $industryId);
 ['figured' => $figured, 'others' => $others] = optelya_split_studies($studies);
-$hasStudies = $studies !== [];
+// The studies chosen on the page, else the sector's own without a figure.
+$chosen = array_values(array_filter(array_map('optelya_study', optelya_ids($studiesBlock['other_studies'] ?? []))));
+$others = $chosen !== [] ? $chosen : $others;
+// Studies to list: the sector's, or those chosen on the page even before the sector has one.
+$hasStudies = $studies !== [] || $chosen !== [];
 $near = array_values(array_filter(array_map('optelya_study', optelya_ids($studiesBlock['near_studies'] ?? []))));
 $video = optelya_video($studiesBlock, $sector);
 $noStudy = [

@@ -155,3 +155,58 @@ $card-footer-gap: 10px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+// A card whose vendor label is a link (an event's): the title's link covers
+// the card, the label sits above it (components/card.php).
+.card--stretched {
+  position: relative;
+
+  .card__stretched {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: $radius-card;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid $color-accent;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &:hover .card__link {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.vendor-chip--link {
+  position: relative;
+  z-index: 1;
+  color: $color-ink;
+  text-decoration: none;
+
+  &:hover {
+    background: $color-ink;
+    color: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// After the label of a link opening a new tab (components/new-tab.php).
+.new-tab {
+  display: inline-block;
+  margin-left: 4px;
+  text-decoration: none;
+}
