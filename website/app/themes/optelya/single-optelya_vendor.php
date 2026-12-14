@@ -30,7 +30,7 @@ $solutions = optelya_solutions_of($vendorId);
         'lead' => optelya_text(optelya_field('tagline', $vendorId)),
         'primary' => optelya_contact_link(),
         'secondary' => [
-            'label' => optelya_catalog_text(OptelyaCatalogSetting::VendorToolsLink),
+            'label' => optelya_text(optelya_field('tools_link', $vendorId)),
             'url' => $solutions !== [] && optelya_block($blocks, 'tools') !== null ? OptelyaSection::Tools->anchor() : '',
             'target' => '',
         ],
@@ -43,7 +43,6 @@ $solutions = optelya_solutions_of($vendorId);
         'name' => $vendor,
         'vendor_id' => $vendorId,
         'solutions' => $solutions,
-        'contact_title' => OptelyaCatalogSetting::VendorContactTitle,
         'section_class' => optelya_section_classes(),
     ]); ?>
 </main>

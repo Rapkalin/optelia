@@ -12,7 +12,8 @@ dans le code les chaînes d'interface et le formulaire (voir
 | Adresse qui reçoit les demandes du formulaire de contact, et leurs compteurs par mois | *Contact → Configuration* et *Contact → Tableau de bord* — administrateurs et éditeurs seulement |
 | Liens de l'en-tête et du pied de page, et lesquels sont « bientôt disponibles » | *Apparence → Menus* — voir [Une section pas encore construite](#une-section-pas-encore-construite) |
 | Logiciels, éditeurs, industries, études de cas, enjeux | *Solutions*, *Éditeurs*, *Industries*, *Études de cas* — voir [Le catalogue](#le-catalogue) |
-| Panneaux « Ce qu'Optelya ajoute » | **Sur chaque fiche Éditeur**, dans son bloc « Ce qu'Optelya ajoute » ; une fiche solution peut avoir les siens, sinon elle reprend ceux de son éditeur. **Tout est facultatif** (lecteur, titre ou texte d'un apport) : seul ce qui est rempli s'affiche, un bloc vide ne s'affiche pas. Le titre par défaut reste dans *Solutions → Réglages des solutions* |
+| Panneaux « Ce qu'Optelya ajoute » | **Sur chaque fiche**, solution ou éditeur, dans son bloc « Ce qu'Optelya ajoute » (titre et panneaux). Depuis la 5.0.0, une solution ne reprend plus ceux de son éditeur : elle a reçu sa copie. **Tout est facultatif** (lecteur, titre ou texte d'un apport) : seul ce qui est rempli s'affiche, un bloc vide ne s'affiche pas |
+| Textes des listes (solutions, industries, agenda, tous les événements) | *Solutions*, *Industries* ou *Événements* → **Textes de la liste** — voir [Une liste se saisit sur sa page](#une-liste-se-saisit-sur-sa-page-500) |
 
 Ces trois écrans sont ouverts au rôle **Éditeur Optelya**. Le **Contributeur
 Optelya** gère ses propres pages et médias et *Réglages → Configuration* : ni
@@ -137,9 +138,9 @@ Cinq types de contenu, liés entre eux par des **relations** (on choisit un
 
 | Type | Adresse | Porte |
 | --- | --- | --- |
-| **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, bénéfices (facultatifs, autant que voulu), vidéo, études de preuve **ou** applications + industries, détails techniques, fiche PDF, titre du bloc contact |
-| **Éditeur** | `/editeurs/<nom>/` | positionnement (sous son nom, texte de sa carte), ancienneté (« développe ses logiciels depuis 1996 »), visuel, introduction du tableau des outils, vidéo, titre du bloc contact |
-| **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; **autres études du secteur** (choisies, sinon automatiques) ; sans étude : titre, texte et cas proches ; vidéo ; titre du bloc contact |
+| **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, bénéfices (facultatifs, autant que voulu), vidéo, études de preuve **ou** applications + industries, détails techniques, fiche PDF, bloc contact, libellés |
+| **Éditeur** | `/editeurs/<nom>/` | positionnement (sous son nom, texte de sa carte), ancienneté (« développe ses logiciels depuis 1996 »), visuel, introduction du tableau des outils, vidéo, bloc contact, libellés |
+| **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; **autres études du secteur** (choisies, sinon automatiques) ; sans étude : titre, texte et cas proches ; vidéo ; bloc contact ; libellés |
 | **Étude de cas** | `/etudes-de-cas/` | fiche minimale : chiffre, libellé, source, solutions liées, PDF |
 | **Événement** | `/evenements/<nom>/` | type (webinaire, formation…), introduction, éditeur, **étiquettes**, **jours** (une ligne par journée : date, début, fin, programme du jour), lieu et précision, visuel, inscription (sur le site **ou** lien chez l'organisateur), date limite, **nombre de places**, **adresse qui reçoit les inscriptions** (saisie libre, pré-remplie) et **lien de connexion ou adresse précise**, envoyé aux seuls inscrits confirmés (inscription sur le site) ; puis ses blocs |
 
@@ -152,22 +153,18 @@ solutions et études ; elle n'a pas de page publique. Son **nom** est le bouton
 du filtre de la liste des solutions et le titre du bloc, sa **description**
 l'introduction du bloc, son **ordre d'affichage** l'ordre des boutons.
 
-### Les réglages : ce qui est écrit une fois
-
-Ce qui est commun à toutes les fiches d'un type, ou propre à une liste, se
-saisit **une fois**, dans le menu du type :
+### Ce qui reste commun : *Événements → Réglages*
 
 | Écran | Onglets |
 | --- | --- |
-| **Solutions → Réglages** | *Fiches solution et éditeur* (titre par défaut de « Ce qu'Optelya ajoute », sections des études et de la démonstration) · *Fiche solution* (lien vers les preuves, titres des sections bénéfices, autres solutions et détails techniques, libellé des industries, lien vers la fiche produit, titre du bloc contact par défaut) · *Liste des solutions* (en-tête, bandeau d'aide, libellé du filtre, section de toutes les solutions, section des éditeurs, titre du bloc contact) · *Fiche éditeur* (lien vers les outils, section des outils, titre du bloc contact par défaut) |
-| **Industries → Réglages** | *Liste des industries* (en-tête, section des secteurs, bandeau, titre du bloc contact) · *Fiche industrie* (liens de l'en-tête, titres des sections, titre du bloc contact par défaut) |
-| **Événements → Réglages** | *Agenda* (en-tête, sections « à venir » et « passés », message sans événement, bouton vers tous les événements, titre du bloc contact) · *Tous les événements* (en-tête) · *E-mails* (« demande reçue », « place confirmée », rappel, « inscription annulée », pied commun) · *Annulation* (page du lien personnel : en-tête, deux cases, messages « c'est fait » et lien sans effet) |
+| **Événements → Réglages** | *E-mails* (« demande reçue », « place confirmée », rappel, « inscription annulée », pied commun) · *Annulation* (page du lien personnel : en-tête, deux cases, messages « c'est fait » et lien sans effet) |
 
-Dans un texte commun, **« {nom} »** est remplacé par le nom de la fiche :
+Les réglages des solutions et des industries n'existent plus (5.0.0) : leurs
+textes sont sur chaque fiche ou sur la page de sa liste.
+
+Dans un texte, **« {nom} »** est remplacé par le nom de la fiche :
 « {nom} en situation » devient « Sigmetrix en situation » ; **« {éditeur} »**,
 par l'éditeur de la solution (« Découvrir les autres solutions {éditeur} »).
-Un champ de la fiche (titre du bloc contact, lien vers les preuves) l'emporte
-sur le réglage commun.
 
 **Un même élément se saisit partout de la même manière** : l'en-tête d'une liste
 (surtitre, titre, introduction, bouton, lien), un titre de section (titre,
@@ -199,6 +196,50 @@ dans *Événements → Réglages*.
   que disaient les réglages, puis ces réglages ont été supprimés
   (`optelya_seed_event_texts()`, une fois par environnement).
 
+### Fiches solution, éditeur et industrie : tout sur la fiche (5.0.0)
+
+La règle du 14/12/2026 vaut pour toutes les fiches :
+
+- **Titre de section** (titre, introduction) : dans chaque bloc qui en a un
+  (bénéfices, démonstration, preuves, autres solutions, détails techniques,
+  outils, études chiffrées, enjeux, chiffres du secteur, études et vidéo). Le
+  libellé des industries et le lien vers la fiche produit sont dans leur bloc.
+- **Liens de l'en-tête** : en haut de la fiche (lien vers les preuves, vers les
+  outils, vers les études ou les cas proches).
+- **Bloc Contact** : titre, introduction, étapes et mention, sur chaque fiche
+  (avant, l'introduction, les étapes et la mention venaient de l'accueil).
+- **Libellés** : les mots des boutons, liens et faits clés (« Lire l'étude »,
+  « Voir les {n} solutions {éditeur} », « {n} places restantes », « Date »,
+  « Lieu »…), dans l'accordéon **« Libellés »** en bas de la fiche. Entre
+  accolades, ce que le site remplace (un nombre, un nom, une date). **Un libellé
+  vidé reprend celui de départ**, affiché en gris : jamais de bouton vide.
+  Liste et valeurs de départ : `OptelyaLabel` (`inc/enums/OptelyaLabel.php`),
+  testés par `tests/Unit/LabelTest.php`. Restent dans le code les textes lus
+  par les seuls lecteurs d'écran, les messages d'erreur et le formulaire.
+- **Pré-remplis** : une nouvelle fiche arrive avec ses blocs, ses titres, son
+  bloc contact et ses libellés de départ, à adapter.
+- **Migration** : au déploiement de la 5.0.0, chaque fiche a reçu ce que
+  disaient les réglages (et l'accueil pour le bloc contact), puis ces réglages
+  ont été supprimés (`optelya_seed_page_texts()`, `optelya_seed_labels()`, une
+  fois par environnement). Le site s'affiche à l'identique.
+
+### Une liste se saisit sur sa page (5.0.0)
+
+Chaque liste a sa page dans *Pages* : « Solutions », « Industries »,
+« Événements » (agenda et tous les événements). On l'ouvre par **Textes de la
+liste**, dans le menu du type. Elle porte l'en-tête, les titres de section, le
+bandeau d'aide, le bloc contact, les libellés de la liste et son
+« Référencement et partage ».
+
+- Elle **n'a pas d'adresse à elle** : son lien mène à la liste, son adresse
+  propre y renvoie (301) et elle n'est pas dans le plan du site.
+- Elle **ne se supprime pas** (corbeille refusée) : la liste n'aurait plus de
+  textes.
+- Elle appartient à l'administrateur, comme l'accueil : **l'éditeur et
+  l'administrateur** la modifient, pas le contributeur.
+- Créée et remplie par `optelya_seed_list_pages()` (`inc/list-pages.php`) avec
+  ce que disaient les réglages.
+
 ### Une fiche : un en-tête fixe, puis des blocs (3.0.0)
 
 Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
@@ -225,9 +266,8 @@ Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
   lien (le lien secondaire de l'en-tête, le bouton « Parler à un expert »).
 - **Un bloc automatique** (autres solutions, outils, études chiffrées) n'a
   rien à saisir : on choisit seulement sa place. Le bloc le dit dans l'admin.
-  « Ce qu'Optelya ajoute » se saisit sur la fiche Éditeur (titre et
-  panneaux) ; une fiche solution peut avoir les siens, sinon elle montre ceux
-  de son éditeur (3.3.0). Vide partout, le bloc ne s'affiche pas.
+  « Ce qu'Optelya ajoute » se saisit sur chaque fiche, solution ou éditeur
+  (titre et panneaux) ; vide, le bloc ne s'affiche pas.
 - **Un bloc vide ne s'affiche pas** (pas de vidéo, pas de détail…), et le fond
   alterné se recale sur les blocs affichés, quel que soit leur ordre : le
   contributeur ne choisit jamais la couleur.
@@ -291,7 +331,7 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
   solutions » vers la page de l'éditeur) ; rien si l'éditeur n'en a pas d'autre.
   Remplace l'« aide au choix » saisie à la main (2.0.0) ;
 - le texte d'introduction, les étapes et la mention du bloc contact : ceux de
-  la section Contact de l'accueil, saisis une fois.
+  la fiche (5.0.0 ; avant, ceux de l'accueil).
 
 **Études ou applications** : une solution qui a des études de preuve les
 affiche ; sinon ses applications et ses industries. Le lien secondaire du hero

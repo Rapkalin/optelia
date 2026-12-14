@@ -1,0 +1,554 @@
+{
+    "key": "group_optelya_list_event",
+    "title": "Page de la liste : « Événements »",
+    "fields": [
+        {
+            "key": "field_optelya_list_tab_event_settings_tab_agenda",
+            "label": "Agenda",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_list_event_about",
+            "label": "Ce que règle cette page",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les textes de la page « Événements ». Les cartes, elles, viennent des fiches publiées. Cette page ne s’affiche pas à son adresse : « Voir la page » ouvre la liste.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_list_events_head",
+            "label": "En-tête",
+            "name": "events_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_events_upcoming",
+            "label": "Section des événements à venir",
+            "name": "events_upcoming",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_events_empty",
+            "label": "Message sans événement à venir",
+            "name": "events_empty",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_events_past",
+            "label": "Section des événements passés",
+            "name": "events_past",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_events_all_link",
+            "label": "Bouton vers tous les événements",
+            "name": "events_all_link",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sous les événements passés, s’il y en a plus de 4.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 60,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_list_event_contact",
+            "label": "Bloc contact",
+            "name": "contact",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_contact"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_tab_event_settings_tab_all",
+            "label": "Tous les événements",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_list_all_events_head",
+            "label": "En-tête",
+            "name": "all_events_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_event_labels_accordion",
+            "label": "Libellés",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_list_event_labels_about",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les mots des boutons, des liens et des faits clés de cette page. Un libellé vidé reprend celui affiché en gris. Entre accolades, ce que le site remplace : {n} un nombre, {nom} le nom, {éditeur} l’éditeur, {date} une date, {organisateur} l’organisateur, {horaires} les horaires, {titre} le titre d’une vidéo, {année} l’année.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_list_event_labels",
+            "label": "",
+            "name": "labels",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_optelya_list_event_label_register",
+                    "label": "Bouton et lien « s’inscrire »",
+                    "name": "register",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "S’inscrire",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_organizer",
+                    "label": "Nom de l’organisateur, quand il n’est pas saisi",
+                    "name": "organizer",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "l’organisateur",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_view_event",
+                    "label": "Lien d’une carte d’événement",
+                    "name": "view_event",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir l’événement",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_full",
+                    "label": "Événement complet",
+                    "name": "full",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Complet",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_place_one",
+                    "label": "Places restantes : une",
+                    "name": "place_one",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} place restante",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_place_many",
+                    "label": "Places restantes : plusieurs",
+                    "name": "place_many",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} places restantes",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_card_external",
+                    "label": "Carte : inscription chez l’organisateur",
+                    "name": "card_external",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscription sur le site de {organisateur}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_card_closed",
+                    "label": "Carte : inscriptions closes",
+                    "name": "card_closed",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscriptions closes",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_card_until",
+                    "label": "Carte : date limite",
+                    "name": "card_until",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscriptions jusqu’au {date}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_card_by_day",
+                    "label": "Carte : horaires variables",
+                    "name": "card_by_day",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Horaires selon le jour",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_year_count_one",
+                    "label": "Tous les événements : un",
+                    "name": "year_count_one",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} événement en {année}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_year_count_many",
+                    "label": "Tous les événements : plusieurs",
+                    "name": "year_count_many",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} événements en {année}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_event_label_year",
+                    "label": "Tous les événements : filtre",
+                    "name": "year",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Année",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "optelya_list_optelya_event"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Textes de la page de la liste « Événements », saisis sur sa page (5.0.0).",
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -14,7 +14,8 @@ Yoast, absent d'Optelya. Les deux rôles sont décrits dans un seul enum,
 | Médias | **les siens** : envoyer, modifier, supprimer | **tous** |
 | Catalogue (solutions, éditeurs, industries, études) | **ses fiches** : mêmes droits que ses pages | **toutes** |
 | Taxonomies | — | celles des pages, des médias et du catalogue (*Enjeux*) |
-| *Solutions → Réglages des solutions* | `optelya_manage_settings` | `optelya_manage_settings` |
+| *Événements → Réglages* (e-mails des inscrits, page d'annulation) | `optelya_manage_settings` | `optelya_manage_settings` |
+| *Textes de la liste* (pages des listes, à l'administrateur) | — | `edit_others_pages` |
 | Menus, personnalisateur | — | `edit_theme_options` |
 | *Réglages → Configuration* | `optelya_manage_settings` | `optelya_manage_settings` |
 | *Contact* (tableau de bord, données personnelles, destinataire des demandes) | — | `optelya_manage_contact` |

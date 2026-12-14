@@ -110,7 +110,7 @@ it('lets each vendor and solution page write its own « Ce qu’Optelya ajoute �
 
     expect(array_merge(...array_column($readers['sub_fields'], 'clone')))->toContain('group_optelya_part_readers')
         ->and(array_column(optelya_test_group('part_readers')['fields'], 'name'))->toBe(['readers'])
-        ->and(array_column(optelya_test_group('solution_settings')['fields'], 'name'))->not->toContain('readers');
+        ->and(file_exists(OPTELYA_THEME_DIR . 'acf-json/group_optelya_solution_settings.json'))->toBeFalse();
 })->with([
     'solution' => [OptelyaPostType::Solution],
     'vendor' => [OptelyaPostType::Vendor],

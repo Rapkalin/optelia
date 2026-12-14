@@ -207,13 +207,13 @@ final class OptelyaEvent
      *
      * @param list<array{date: string, start: string, end: string, label: string}> $days
      */
-    public static function when(array $days, string $place, bool $dated): string
+    public static function when(array $days, string $place, bool $dated, ?string $byDay = null): string
     {
         $hours = self::hours($days);
 
         return implode(' · ', array_filter([
             $dated ? self::shortDate($days) : '',
-            $hours !== '' ? $hours : __('Horaires selon le jour', 'optelya'),
+            $hours !== '' ? $hours : $byDay ?? OptelyaLabel::CardByDay->default(),
             $place,
         ]));
     }

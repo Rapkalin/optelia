@@ -271,9 +271,9 @@ function optelya_event_places_text(array $event): string
 
     return match ($remaining) {
         null => '',
-        0 => __('Complet', 'optelya'),
+        0 => optelya_label(OptelyaLabel::Full),
         /* translators: %d: places left */
-        default => sprintf(_n('%d place restante', '%d places restantes', $remaining, 'optelya'), $remaining),
+        default => optelya_label($remaining > 1 ? OptelyaLabel::PlaceMany : OptelyaLabel::PlaceOne, ['n' => $remaining]),
     };
 }
 
@@ -287,7 +287,7 @@ function optelya_event_availability(array $event): string
 {
     $deadline = OptelyaEvent::deadlineText($event['deadline']);
     /* translators: %s: last day to register, « mardi 8 décembre » */
-    $until = $deadline !== '' ? sprintf(__('inscriptions jusqu’au %s', 'optelya'), $deadline) : '';
+    $until = $deadline !== '' ? optelya_label(OptelyaLabel::FormUntil, ['date' => $deadline]) : '';
     $text = implode(', ', array_filter([optelya_event_places_text($event), $until]));
 
     return $text !== '' ? mb_ucfirst($text) . '.' : '';
@@ -327,7 +327,7 @@ function optelya_event_organizer(array $event): string
 {
     $organizer = $event['organizer'] !== '' ? $event['organizer'] : optelya_event_vendor($event);
 
-    return $organizer !== '' ? $organizer : __('l’organisateur', 'optelya');
+    return $organizer !== '' ? $organizer : optelya_label(OptelyaLabel::Organizer);
 }
 
 /**
@@ -340,7 +340,7 @@ function optelya_event_external_link(array $event): array
 {
     return [
         /* translators: %s: organiser of the event */
-        'label' => sprintf(__('S’inscrire sur le site de %s', 'optelya'), optelya_event_organizer($event)),
+        'label' => optelya_label(OptelyaLabel::RegisterExternal, ['organisateur' => optelya_event_organizer($event)]),
         'url' => $event['registration_url'],
         'target' => '_blank',
     ];
@@ -360,7 +360,7 @@ function optelya_event_card(array $event, bool $dated): array
     $card = [
         'vendors' => [optelya_event_vendor_chip($event)],
         'tags' => $event['tags'],
-        'when' => OptelyaEvent::when($event['days'], $event['place'], $dated),
+        'when' => OptelyaEvent::when($event['days'], $event['place'], $dated, optelya_label_text(OptelyaLabel::CardByDay)),
         'eyebrow' => $event['type'],
         'title' => $event['title'],
         'text' => $event['lead'],
@@ -369,14 +369,14 @@ function optelya_event_card(array $event, bool $dated): array
     return $state === OptelyaEventState::Ended ? $card : $card + [
         'status' => match ($state) {
             /* translators: %s: organiser of the event */
-            OptelyaEventState::External => sprintf(__('Inscription sur le site de %s', 'optelya'), optelya_event_organizer($event)),
-            OptelyaEventState::Closed => __('Inscriptions closes', 'optelya'),
+            OptelyaEventState::External => optelya_label(OptelyaLabel::CardExternal, ['organisateur' => optelya_event_organizer($event)]),
+            OptelyaEventState::Closed => optelya_label(OptelyaLabel::CardClosed),
             default => optelya_event_places_text($event),
         },
         /* translators: %s: last day to register, « mardi 8 décembre » */
-        'source' => $state === OptelyaEventState::Open && $deadline !== '' ? sprintf(__('Inscriptions jusqu’au %s', 'optelya'), $deadline) : '',
+        'source' => $state === OptelyaEventState::Open && $deadline !== '' ? optelya_label(OptelyaLabel::CardUntil, ['date' => $deadline]) : '',
         'link' => [
-            'label' => $state === OptelyaEventState::Open ? __('S’inscrire', 'optelya') : __('Voir l’événement', 'optelya'),
+            'label' => $state === OptelyaEventState::Open ? optelya_label(OptelyaLabel::Register) : optelya_label(OptelyaLabel::ViewEvent),
             'url' => $event['url'],
             'target' => '',
         ],
@@ -413,31 +413,31 @@ function optelya_event_facts(array $event): array
     $places = in_array($state, [OptelyaEventState::Open, OptelyaEventState::Full], true) ? optelya_event_places_text($event) : '';
 
     $facts = [
-        ['term' => count($days) > 1 ? __('Dates', 'optelya') : __('Date', 'optelya'), 'detail' => OptelyaEvent::dateText($days)],
+        ['term' => count($days) > 1 ? optelya_label(OptelyaLabel::FactDates) : optelya_label(OptelyaLabel::FactDate), 'detail' => OptelyaEvent::dateText($days)],
         [
-            'term' => __('Horaires', 'optelya'),
+            'term' => optelya_label(OptelyaLabel::FactHours),
             /* translators: %s: « 11 h – 11 h 45 » */
-            'detail' => $hours !== '' ? sprintf(__('%s (heure de Paris)', 'optelya'), $hours) : __('Selon le jour : voir le programme ci-dessous', 'optelya'),
+            'detail' => $hours !== '' ? optelya_label(OptelyaLabel::FactParis, ['horaires' => $hours]) : optelya_label(OptelyaLabel::FactByDay),
         ],
-        ['term' => __('Lieu', 'optelya'), 'detail' => implode(' · ', array_filter([$event['place'], $event['place_details']]))],
+        ['term' => optelya_label(OptelyaLabel::FactPlace), 'detail' => implode(' · ', array_filter([$event['place'], $event['place_details']]))],
     ];
 
     if ($places !== '') {
-        $facts[] = ['term' => __('Places', 'optelya'), 'detail' => $places];
+        $facts[] = ['term' => optelya_label(OptelyaLabel::FactPlaces), 'detail' => $places];
     }
 
     // Full: « Places : Complet » says it all (mockup complet.html).
     return $state === OptelyaEventState::Full ? $facts : [
         ...$facts,
         [
-            'term' => __('Inscriptions', 'optelya'),
+            'term' => optelya_label(OptelyaLabel::FactRegistration),
             'detail' => match ($state) {
                 /* translators: %s: organiser of the event */
-                OptelyaEventState::External => sprintf(__('Sur le site de %s', 'optelya'), optelya_event_organizer($event)),
+                OptelyaEventState::External => optelya_label(OptelyaLabel::FactExternal, ['organisateur' => optelya_event_organizer($event)]),
                 /* translators: %s: last day to register */
-                OptelyaEventState::Open => $deadline !== '' ? sprintf(__('Jusqu’au %s', 'optelya'), $deadline) : __('Jusqu’au début de l’événement', 'optelya'),
-                OptelyaEventState::Closed => __('Closes', 'optelya'),
-                OptelyaEventState::Ended => __('Événement terminé', 'optelya'),
+                OptelyaEventState::Open => $deadline !== '' ? optelya_label(OptelyaLabel::FactUntil, ['date' => $deadline]) : optelya_label(OptelyaLabel::FactUntilStart),
+                OptelyaEventState::Closed => optelya_label(OptelyaLabel::FactClosed),
+                OptelyaEventState::Ended => optelya_label(OptelyaLabel::FactEnded),
             },
         ],
     ];

@@ -58,7 +58,7 @@ foreach ($blocks as $block) {
         'lead' => optelya_text(optelya_field('lead', $industryId)),
         'primary' => optelya_contact_link(),
         'secondary' => [
-            'label' => optelya_catalog_text($hasStudies ? OptelyaCatalogSetting::IndustryStudiesLink : OptelyaCatalogSetting::IndustryNearLink),
+            'label' => optelya_text(optelya_field($hasStudies ? 'studies_link' : 'near_link', $industryId)),
             'url' => $anchored !== '' ? OptelyaSection::Studies->anchor() : '',
             'target' => '',
         ],
@@ -78,9 +78,8 @@ foreach ($blocks as $block) {
         'no_study' => $noStudy,
         'anchored' => $anchored,
         // « See every study » once per page: under the other studies when they are shown, under the figures otherwise.
-        'studies_label' => OptelyaCatalog::studiesLabel(count($studies), $sector, count($figured) + count($others)),
+        'studies_label' => OptelyaCatalog::studiesLabel(count($studies), $sector, count($figured) + count($others), optelya_label_text(OptelyaLabel::StudiesOne), optelya_label_text(OptelyaLabel::StudiesMany)),
         'figures_link' => ! ($shown['studies'] && $hasStudies && $others !== []),
-        'contact_title' => OptelyaCatalogSetting::IndustryContactTitle,
         'section_class' => optelya_section_classes(),
     ]); ?>
 </main>

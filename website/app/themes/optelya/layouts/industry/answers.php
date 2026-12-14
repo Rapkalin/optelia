@@ -33,7 +33,7 @@ $sectionClass = $context['section_class'];
 <?php if ($answers !== []) : ?>
     <section class="<?php echo esc_attr($sectionClass()); ?>">
         <div class="section__inner">
-            <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::IndustryIssues, $context['name'])); ?>
+            <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
             <?php get_template_part('components/card-grid', null, ['cards' => $answers]); ?>
         </div>
     </section>

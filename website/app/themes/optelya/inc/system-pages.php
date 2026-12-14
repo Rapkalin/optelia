@@ -38,7 +38,7 @@ function optelya_not_found_cards(): array
 {
     return array_map(static function (string $value): array {
         $type = OptelyaPostType::from($value);
-        $head = OptelyaCatalogSetting::listHead($type);
+        $head = OptelyaPageText::listHead($type);
         $name = $type->plural();
 
         return [

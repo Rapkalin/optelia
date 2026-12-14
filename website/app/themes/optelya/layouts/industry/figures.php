@@ -19,7 +19,7 @@ $sectionClass = $context['section_class'];
     <section<?php echo $context['anchored'] === 'figures' ? ' id="' . esc_attr(OptelyaSection::Studies->value) . '"' : ''; ?> class="<?php echo esc_attr($sectionClass()); ?>">
         <div class="section__inner">
             <div class="section__header">
-                <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::IndustryFigures, $context['name'])); ?>
+                <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
                 <?php if ($context['figures_link']) : ?>
                     <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($context['studies_label']), 'class' => 'text-link']); ?>
                 <?php endif; ?>

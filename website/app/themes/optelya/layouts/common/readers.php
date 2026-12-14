@@ -24,11 +24,7 @@ if ($panels === []) {
 ?>
 <section class="<?php echo esc_attr($sectionClass()); ?>">
     <div class="section__inner">
-        <?php get_template_part('components/section-heading', null, ['title' => OptelyaCatalog::ownOrSharedTitle(
-            optelya_text($context['block']['readers_title'] ?? ''),
-            optelya_catalog_text(OptelyaCatalogSetting::ReadersTitle),
-            $context['name'],
-        )]); ?>
+        <?php get_template_part('components/section-heading', null, ['title' => OptelyaCatalog::withName(optelya_text($context['block']['readers_title'] ?? ''), $context['name'])]); ?>
         <?php get_template_part('components/reader-panels', null, ['panels' => $panels]); ?>
     </div>
 </section>

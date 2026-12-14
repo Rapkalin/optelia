@@ -21,8 +21,8 @@ $sectionClass = $context['section_class'];
     <section id="<?php echo esc_attr(OptelyaSection::Studies->value); ?>" class="<?php echo esc_attr($sectionClass()); ?>">
         <div class="section__inner">
             <div class="section__header">
-                <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::ProofsHeading, $context['name'])); ?>
-                <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link(OptelyaCatalog::studiesLabel(count($studies), $context['name'], count($figured))), 'class' => 'text-link']); ?>
+                <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
+                <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link(OptelyaCatalog::studiesLabel(count($studies), $context['name'], count($figured), optelya_label_text(OptelyaLabel::StudiesOne), optelya_label_text(OptelyaLabel::StudiesMany))), 'class' => 'text-link']); ?>
             </div>
             <?php get_template_part('components/card-grid', null, ['cards' => optelya_study_cards($figured, false), 'keep_width' => true]); ?>
         </div>

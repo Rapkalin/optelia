@@ -36,7 +36,7 @@ $secondaryLabel = optelya_text(optelya_field('secondary_label', $solutionId));
         'lead' => optelya_text(optelya_field('promise', $solutionId)),
         'primary' => optelya_contact_link(),
         'secondary' => [
-            'label' => $secondaryLabel !== '' ? $secondaryLabel : optelya_catalog_text_for(OptelyaCatalogSetting::SolutionProofsLink, $product),
+            'label' => OptelyaCatalog::withName($secondaryLabel, $product),
             'url' => $proofs !== [] || $applications !== [] ? $proofSection->anchor() : '',
             'target' => '',
         ],
@@ -52,7 +52,6 @@ $secondaryLabel = optelya_text(optelya_field('secondary_label', $solutionId));
         'proofs' => $proofs,
         'applications' => $applications,
         'proof_section' => $proofSection,
-        'contact_title' => OptelyaCatalogSetting::SolutionContactTitle,
         'section_class' => optelya_section_classes(),
     ]); ?>
 </main>

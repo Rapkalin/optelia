@@ -15,9 +15,7 @@ if (! defined('ABSPATH')) {
 $context = (array) ($args ?? []);
 
 $vendor = $context['name'];
-$tools = optelya_heading(OptelyaCatalogSetting::VendorTools, $vendor);
-$toolsIntro = optelya_text($context['block']['tools_intro'] ?? '');
-$tools['intro'] = $toolsIntro !== '' ? $toolsIntro : $tools['intro'];
+$tools = optelya_block_heading($context);
 $sectionClass = $context['section_class'];
 ?>
 <?php if ($context['solutions'] !== []) : ?>

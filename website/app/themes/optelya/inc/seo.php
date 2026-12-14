@@ -47,14 +47,14 @@ function optelya_is_indexable(): bool
 /**
  * Head of the current list (its settings), if the page is one.
  */
-function optelya_list_head(): ?OptelyaCatalogSetting
+function optelya_list_head(): ?OptelyaPageText
 {
     $list = optelya_current_list();
 
     return match (true) {
         $list === null => null,
-        optelya_is_all_events() => OptelyaCatalogSetting::AllEventsHead,
-        default => OptelyaCatalogSetting::listHead($list),
+        optelya_is_all_events() => OptelyaPageText::AllEventsHead,
+        default => OptelyaPageText::listHead($list),
     };
 }
 
@@ -143,12 +143,20 @@ add_filter('document_title_parts', 'optelya_front_page_title');
 
 /**
  * A value of the page's « Référencement et partage » box (group
- * optelya_share): written, it replaces the automatic one. The homepage's are
- * in Settings → Configuration.
+ * optelya_share): written, it replaces the automatic one. A list's are on its
+ * page (inc/list-pages.php), all events' none: they would repeat the agenda's.
+ * The homepage's are in Settings → Configuration.
  */
 function optelya_share_field(string $name): mixed
 {
-    return is_singular() && ! is_front_page() ? optelya_field($name, (int) get_queried_object_id()) : null;
+    $list = optelya_current_list();
+    $postId = match (true) {
+        is_singular() && ! is_front_page() => (int) get_queried_object_id(),
+        $list !== null && ! optelya_is_all_events() => optelya_list_page_id($list),
+        default => 0,
+    };
+
+    return $postId > 0 ? optelya_field($name, $postId) : null;
 }
 
 /**

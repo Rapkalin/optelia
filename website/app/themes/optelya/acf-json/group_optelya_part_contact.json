@@ -1,0 +1,141 @@
+{
+    "key": "group_optelya_part_contact",
+    "title": "Composant : bloc contact",
+    "fields": [
+        {
+            "key": "field_optelya_part_contact_title",
+            "label": "Titre du bloc contact",
+            "name": "title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Titre h2. « {nom} » est remplacé par le nom de la fiche, s’il y figure.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_part_contact_lead",
+            "label": "Introduction",
+            "name": "lead",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_part_contact_steps",
+            "label": "Étapes",
+            "name": "steps",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Numérotées automatiquement.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_optelya_part_contact_step_text",
+            "button_label": "Ajouter une étape",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_optelya_part_contact_step_text",
+                    "label": "Étape",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_optelya_part_contact_notice",
+            "label": "Mention sous le formulaire",
+            "name": "notice",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Délai de réponse et usage des données.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "page_attributes",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": false,
+    "description": "Titre, introduction, étapes et mention du bloc contact : cloné par l’accueil, chaque fiche et chaque page de liste.",
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

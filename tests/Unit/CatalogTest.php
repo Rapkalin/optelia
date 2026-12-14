@@ -1,5 +1,6 @@
 <?php
 
+require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaLabel.php';
 require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaCatalog.php';
 
 it('never shows « 0 étude » and agrees the label with the count', function (): void {
@@ -58,11 +59,6 @@ it('puts the name of the page in a heading written for every page', function ():
     expect(OptelyaCatalog::withName('{nom} en situation', 'Sigmetrix'))->toBe('Sigmetrix en situation')
         ->and(OptelyaCatalog::withName('Après {nom}, les solutions {éditeur}', 'Optimus', 'Noesis Solutions'))->toBe('Après Optimus, les solutions Noesis Solutions')
         ->and(OptelyaCatalog::withName('Vos enjeux, nos réponses', 'Sigmetrix'))->toBe('Vos enjeux, nos réponses');
-});
-
-it('keeps the title typed on a page as is, else names the page in the shared one', function (): void {
-    expect(OptelyaCatalog::ownOrSharedTitle('Pourquoi Optelya pour Optimus', 'Ce qu’Optelya ajoute à {nom}', 'Optimus'))->toBe('Pourquoi Optelya pour Optimus')
-        ->and(OptelyaCatalog::ownOrSharedTitle('', 'Ce qu’Optelya ajoute à {nom}', 'Optimus'))->toBe('Ce qu’Optelya ajoute à Optimus');
 });
 
 it('proves a product by its first figure, else by its number of studies from 3 on', function (): void {

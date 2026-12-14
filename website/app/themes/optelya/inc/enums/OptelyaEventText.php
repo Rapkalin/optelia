@@ -24,7 +24,7 @@ enum OptelyaEventText: string
     case External = 'event_external';
     case Ended = 'event_ended';
     case Others = 'event_others';
-    case ContactTitle = 'event_contact_title';
+    case Contact = 'event_contact';
 
     /** The message replacing the registration once it can no longer be made. */
     public static function closed(OptelyaEventState $state): self

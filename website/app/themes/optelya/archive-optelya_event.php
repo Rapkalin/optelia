@@ -14,7 +14,6 @@ if (! defined('ABSPATH')) {
 
 get_header();
 
-$contactTitle = optelya_catalog_text(OptelyaCatalogSetting::EventsContactTitle);
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
@@ -23,11 +22,11 @@ $contactTitle = optelya_catalog_text(OptelyaCatalogSetting::EventsContactTitle);
         $year = optelya_all_events_year();
         $events = optelya_events_of_year($year);
         /* translators: 1: number of events, 2: year */
-        $count = sprintf(_n('%1$d événement en %2$d', '%1$d événements en %2$d', count($events), 'optelya'), count($events), $year);
+        $count = optelya_label(count($events) > 1 ? OptelyaLabel::YearCountMany : OptelyaLabel::YearCountOne, ['n' => count($events), 'année' => $year]);
         /* translators: %d: year */
         $yearTitle = sprintf(__('Événements %d', 'optelya'), $year);
         ?>
-        <?php get_template_part('components/hero', null, optelya_page_head(OptelyaCatalogSetting::AllEventsHead) + ['breadcrumb' => optelya_catalog_breadcrumb()]); ?>
+        <?php get_template_part('components/hero', null, optelya_page_head(OptelyaPageText::AllEventsHead) + ['breadcrumb' => optelya_catalog_breadcrumb()]); ?>
 
         <section class="section">
             <div class="section__inner">
@@ -42,14 +41,14 @@ $contactTitle = optelya_catalog_text(OptelyaCatalogSetting::EventsContactTitle);
         $upcoming = optelya_upcoming_events();
         $past = optelya_past_events();
         $sectionClass = optelya_section_classes();
-        $empty = optelya_heading(OptelyaCatalogSetting::EventsEmpty);
+        $empty = optelya_heading(OptelyaPageText::EventsEmpty);
         ?>
-        <?php get_template_part('components/hero', null, optelya_page_head(OptelyaCatalogSetting::EventsHead) + ['breadcrumb' => optelya_catalog_breadcrumb()]); ?>
+        <?php get_template_part('components/hero', null, optelya_page_head(OptelyaPageText::EventsHead) + ['breadcrumb' => optelya_catalog_breadcrumb()]); ?>
 
         <section class="<?php echo esc_attr($sectionClass()); ?>">
             <div class="section__inner">
                 <?php if ($upcoming !== []) : ?>
-                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::EventsUpcoming)); ?>
+                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaPageText::EventsUpcoming)); ?>
                     <?php get_template_part('components/scroller', null, [
                         'kind' => 'h-timeline',
                         'label' => __('Événements à venir, du plus proche au plus lointain', 'optelya'),
@@ -70,12 +69,12 @@ $contactTitle = optelya_catalog_text(OptelyaCatalogSetting::EventsContactTitle);
         <?php if ($past !== []) : ?>
             <section class="<?php echo esc_attr($sectionClass()); ?>">
                 <div class="section__inner">
-                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::EventsPast)); ?>
+                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaPageText::EventsPast)); ?>
                     <?php get_template_part('components/event-grid', null, ['cards' => array_map(static fn(array $event): array => optelya_event_card($event, true), array_slice($past, 0, OptelyaEvent::PAST_SHOWN))]); ?>
                     <?php if (count($past) > OptelyaEvent::PAST_SHOWN) : ?>
                         <p class="past-more">
                             <?php get_template_part('components/link', null, [
-                                'link' => ['label' => optelya_catalog_text(OptelyaCatalogSetting::EventsAllLink), 'url' => optelya_all_events_url(), 'target' => ''],
+                                'link' => ['label' => optelya_catalog_text(OptelyaPageText::EventsAllLink), 'url' => optelya_all_events_url(), 'target' => ''],
                                 'class' => 'button button--large',
                             ]); ?>
                         </p>
@@ -85,7 +84,7 @@ $contactTitle = optelya_catalog_text(OptelyaCatalogSetting::EventsContactTitle);
         <?php endif; ?>
     <?php endif; ?>
 
-    <?php get_template_part('components/contact-block', null, optelya_contact_args($contactTitle, '')); ?>
+    <?php get_template_part('components/contact-block', null, optelya_contact_of(optelya_field('contact', optelya_list_page_id(OptelyaPostType::Event)), '')); ?>
 </main>
 
 <?php

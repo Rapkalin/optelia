@@ -43,6 +43,46 @@
             "new_lines": ""
         },
         {
+            "key": "field_optelya_industry_studies_link",
+            "label": "Lien vers les études (en-tête)",
+            "name": "studies_link",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Lien secondaire de l’en-tête, quand le secteur a des études.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_industry_near_link",
+            "label": "Lien vers les cas proches (en-tête)",
+            "name": "near_link",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Le même lien, tant que le secteur n’a pas d’étude.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_optelya_industry_visual",
             "label": "Visuel",
             "name": "visual_part",
@@ -173,6 +213,28 @@
                     "label": "Vos enjeux, nos réponses",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_optelya_industry_answers_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
                         {
                             "key": "field_optelya_industry_answers",
                             "label": "Vos enjeux, nos réponses",
@@ -307,6 +369,28 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_optelya_industry_figures_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
+                        {
                             "key": "field_optelya_industry_figures_message",
                             "label": "Contenu automatique",
                             "name": "",
@@ -334,6 +418,28 @@
                     "label": "Études et vidéo",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_optelya_industry_studies_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
                         {
                             "key": "field_optelya_industry_studies_message",
                             "label": "Contenu automatique",
@@ -487,12 +593,12 @@
                     "display": "block",
                     "sub_fields": [
                         {
-                            "key": "field_optelya_industry_contact_title",
-                            "label": "Titre du bloc contact",
-                            "name": "contact_title",
+                            "key": "field_optelya_industry_contact",
+                            "label": "Bloc contact",
+                            "name": "contact",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "Vide : celui des réglages des industries. Introduction, étapes et mention viennent de la section contact de l’accueil.",
+                            "type": "clone",
+                            "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -500,11 +606,13 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "",
-                            "maxlength": "",
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
+                            "clone": [
+                                "group_optelya_part_contact"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
                         }
                     ],
                     "min": "",
@@ -514,6 +622,220 @@
             "min": "",
             "max": "",
             "button_label": "Ajouter un bloc"
+        },
+        {
+            "key": "field_optelya_industry_labels_accordion",
+            "label": "Libellés",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_industry_labels_about",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les mots des boutons, des liens et des faits clés de cette page. Un libellé vidé reprend celui affiché en gris. Entre accolades, ce que le site remplace : {n} un nombre, {nom} le nom, {éditeur} l’éditeur, {date} une date, {organisateur} l’organisateur, {horaires} les horaires, {titre} le titre d’une vidéo, {année} l’année.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_industry_labels",
+            "label": "",
+            "name": "labels",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_optelya_industry_label_study_read",
+                    "label": "Lien d’une carte d’étude",
+                    "name": "study_read",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire l’étude",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_studies_one",
+                    "label": "Lien vers la seule étude",
+                    "name": "studies_one",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir l’étude {nom}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_studies_many",
+                    "label": "Lien vers toutes les études",
+                    "name": "studies_many",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir les {n} études {nom}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_view",
+                    "label": "Lien d’une carte de solution ou de secteur",
+                    "name": "view",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir {nom}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_video_play",
+                    "label": "Bouton de lecture de la vidéo",
+                    "name": "video_play",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire la vidéo de démonstration {nom}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_video_subtitles",
+                    "label": "Mention des sous-titres",
+                    "name": "video_subtitles",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "sous-titres français",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_video_on_demand",
+                    "label": "Mention sous la vidéo",
+                    "name": "video_on_demand",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "La vidéo ne se charge qu’à votre demande.",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_industry_label_video_transcript",
+                    "label": "Lien vers la transcription",
+                    "name": "video_transcript",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire la transcription",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
         }
     ],
     "location": [
@@ -546,5 +868,5 @@
     "active": true,
     "description": "Secteur (fiche G5, carte de la liste G2).",
     "show_in_rest": 0,
-    "modified": 1797330000
+    "modified": 1797400000
 }

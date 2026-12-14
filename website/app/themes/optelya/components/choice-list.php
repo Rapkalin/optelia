@@ -25,8 +25,8 @@ $showVendors = count(array_unique(array_map(static fn(array $item): string => (s
 ?>
 <div class="choice-list">
     <div class="choice-list__head" aria-hidden="true">
-        <span><?php esc_html_e('Solution', 'optelya'); ?></span>
-        <span><?php esc_html_e('Pour quel besoin', 'optelya'); ?></span>
+        <span><?php echo esc_html(optelya_label(OptelyaLabel::ToolsSolution)); ?></span>
+        <span><?php echo esc_html(optelya_label(OptelyaLabel::ToolsNeed)); ?></span>
     </div>
     <ul class="choice-list__items">
         <?php foreach ($items as $item) : ?>
@@ -47,7 +47,7 @@ $showVendors = count(array_unique(array_map(static fn(array $item): string => (s
                     <span class="choice-list__text"><?php echo esc_html((string) $item['usage']); ?></span>
                     <?php if ($isLink) : ?>
                         <?php /* translators: %s: product name */ ?>
-                        <span class="card__link"><?php echo esc_html(sprintf(__('Voir %s', 'optelya'), $name)); ?></span>
+                        <span class="card__link"><?php echo esc_html(optelya_label(OptelyaLabel::View, ['nom' => $name])); ?></span>
                     <?php else : ?>
                         <span class="choice-list__here"><?php esc_html_e('Vous êtes sur cette page', 'optelya'); ?></span>
                     <?php endif; ?>

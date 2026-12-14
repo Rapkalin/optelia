@@ -14,6 +14,25 @@ if (! defined('ABSPATH')) {
 }
 
 /**
+ * Intro, steps and notice of a contact block: the homepage's first content,
+ * and the start of each page's own (5.0.0).
+ *
+ * @return array{lead: string, steps: list<array{text: string}>, notice: string}
+ */
+function optelya_seed_contact_texts(): array
+{
+    return [
+        'lead' => "Un expert vous aide à choisir la bonne approche, quel que soit l'éditeur.",
+        'steps' => [
+            ['text' => "Un expert vous répond, par e-mail ou par téléphone si vous l'avez indiqué."],
+            ['text' => 'Vous échangez sur votre enjeu.'],
+            ['text' => 'Démonstration ou benchmark sur votre cas.'],
+        ],
+        'notice' => "Un expert vous répond par e-mail, ou par téléphone si vous l'avez indiqué, sous [délai à fournir]. Vos données servent uniquement à traiter votre demande.",
+    ];
+}
+
+/**
  * Section titles of the solution page, written in the template until 2.2.0
  * (same words), and the two shared with the vendor page.
  *
@@ -22,15 +41,15 @@ if (! defined('ABSPATH')) {
 function optelya_seed_page_headings_data(): array
 {
     return [
-        OptelyaCatalogSetting::ProofsHeading->value => ['title' => '{nom} en situation', 'intro' => 'Des gains mesurés, tirés d’études publiées.'],
-        OptelyaCatalogSetting::DemoHeading->value => ['title' => '{nom} en démonstration', 'intro' => 'Moins de 3 minutes, sous-titrée.'],
-        OptelyaCatalogSetting::SolutionProofsLink->value => 'Voir {nom} en situation',
-        OptelyaCatalogSetting::SolutionBenefits->value => ['title' => 'Ce que {nom} résout', 'intro' => ''],
-        OptelyaCatalogSetting::SolutionSectorsLabel->value => 'Industries concernées :',
-        OptelyaCatalogSetting::SolutionOthers->value => ['title' => 'Découvrir les autres solutions {éditeur}', 'intro' => ''],
-        OptelyaCatalogSetting::SolutionDetails->value => ['title' => 'Détails techniques', 'intro' => 'Pour l’ingénieur qui veut vérifier avant d’échanger.'],
-        OptelyaCatalogSetting::SolutionDatasheetLink->value => 'Fiche produit {nom}',
-        OptelyaCatalogSetting::SolutionContactTitle->value => 'Parlons de votre cas {nom}',
+        OptelyaPageText::ProofsHeading->value => ['title' => '{nom} en situation', 'intro' => 'Des gains mesurés, tirés d’études publiées.'],
+        OptelyaPageText::DemoHeading->value => ['title' => '{nom} en démonstration', 'intro' => 'Moins de 3 minutes, sous-titrée.'],
+        OptelyaPageText::SolutionProofsLink->value => 'Voir {nom} en situation',
+        OptelyaPageText::SolutionBenefits->value => ['title' => 'Ce que {nom} résout', 'intro' => ''],
+        OptelyaPageText::SolutionSectorsLabel->value => 'Industries concernées :',
+        OptelyaPageText::SolutionOthers->value => ['title' => 'Découvrir les autres solutions {éditeur}', 'intro' => ''],
+        OptelyaPageText::SolutionDetails->value => ['title' => 'Détails techniques', 'intro' => 'Pour l’ingénieur qui veut vérifier avant d’échanger.'],
+        OptelyaPageText::SolutionDatasheetLink->value => 'Fiche produit {nom}',
+        OptelyaPageText::SolutionContactTitle->value => 'Parlons de votre cas {nom}',
     ];
 }
 
@@ -44,43 +63,43 @@ function optelya_seed_catalog_pages_data(): array
 
     return [
         'options' => [
-            OptelyaCatalogSetting::SolutionsHead->value => [
+            OptelyaPageText::SolutionsHead->value => [
                 'eyebrow' => 'Solutions',
                 'title' => '7 logiciels, 1 formation : partez de votre enjeu.',
                 'lead' => 'Optelya sélectionne parmi trois éditeurs complémentaires. Un expert vous aide à choisir.',
                 'primary_link' => $expert,
                 'secondary_link' => ['title' => 'Nos 3 éditeurs', 'url' => '#editeurs', 'target' => ''],
             ],
-            OptelyaCatalogSetting::SolutionsBand->value => [
+            OptelyaPageText::SolutionsBand->value => [
                 'help_text' => 'Vous hésitez entre deux logiciels ?',
                 'help_link' => ['title' => 'Un expert vous oriente', 'url' => '{home}#expert', 'target' => ''],
             ],
-            OptelyaCatalogSetting::SolutionsFilterLabel->value => 'Enjeux',
-            OptelyaCatalogSetting::SolutionsAll->value => ['title' => 'Toutes les solutions', 'intro' => '7 logiciels et 1 formation, de 3 éditeurs.'],
-            OptelyaCatalogSetting::SolutionsVendors->value => ['title' => 'Nos 3 éditeurs', 'intro' => 'Trois spécialistes complémentaires, un seul interlocuteur en France.'],
-            OptelyaCatalogSetting::SolutionsContactTitle->value => 'Pas sûr du bon logiciel ? Parlons-en.',
-            OptelyaCatalogSetting::VendorToolsLink->value => 'Quel outil pour quel besoin ?',
-            OptelyaCatalogSetting::VendorTools->value => ['title' => 'Quel outil {nom} pour quel besoin ?', 'intro' => ''],
-            OptelyaCatalogSetting::VendorContactTitle->value => 'Un projet autour de {nom} ? Parlons-en.',
-            OptelyaCatalogSetting::IndustriesHead->value => [
+            OptelyaPageText::SolutionsFilterLabel->value => 'Enjeux',
+            OptelyaPageText::SolutionsAll->value => ['title' => 'Toutes les solutions', 'intro' => '7 logiciels et 1 formation, de 3 éditeurs.'],
+            OptelyaPageText::SolutionsVendors->value => ['title' => 'Nos 3 éditeurs', 'intro' => 'Trois spécialistes complémentaires, un seul interlocuteur en France.'],
+            OptelyaPageText::SolutionsContactTitle->value => 'Pas sûr du bon logiciel ? Parlons-en.',
+            OptelyaPageText::VendorToolsLink->value => 'Quel outil pour quel besoin ?',
+            OptelyaPageText::VendorTools->value => ['title' => 'Quel outil {nom} pour quel besoin ?', 'intro' => ''],
+            OptelyaPageText::VendorContactTitle->value => 'Un projet autour de {nom} ? Parlons-en.',
+            OptelyaPageText::IndustriesHead->value => [
                 'eyebrow' => 'Industries',
                 'title' => 'Votre secteur d’abord, le bon logiciel ensuite.',
                 'lead' => 'Les secteurs où nos experts accompagnent les équipes de conception et de calcul.',
                 'primary_link' => $expert,
             ],
-            OptelyaCatalogSetting::IndustriesChoose->value => ['title' => 'Choisissez votre secteur', 'intro' => ''],
-            OptelyaCatalogSetting::IndustriesBand->value => [
+            OptelyaPageText::IndustriesChoose->value => ['title' => 'Choisissez votre secteur', 'intro' => ''],
+            OptelyaPageText::IndustriesBand->value => [
                 'help_text' => 'Un autre secteur ? Nos études couvrent aussi l’énergie, le médical et l’optique.',
                 'label' => 'Vous connaissez votre enjeu ?',
                 'links' => [['link' => ['title' => 'Voir les solutions par enjeu', 'url' => '{home}solutions/', 'target' => '']]],
             ],
-            OptelyaCatalogSetting::IndustriesContactTitle->value => 'Un projet dans votre secteur ? Parlons-en.',
-            OptelyaCatalogSetting::IndustryStudiesLink->value => 'Voir les études du secteur',
-            OptelyaCatalogSetting::IndustryNearLink->value => 'Voir des cas proches',
-            OptelyaCatalogSetting::IndustryIssues->value => ['title' => 'Vos enjeux, nos réponses', 'intro' => $proved],
-            OptelyaCatalogSetting::IndustryFigures->value => ['title' => 'Les résultats en chiffres', 'intro' => 'Des gains mesurés, tirés d’études publiées.'],
-            OptelyaCatalogSetting::IndustryStudies->value => ['title' => 'Autres études du secteur', 'intro' => ''],
-            OptelyaCatalogSetting::IndustryContactTitle->value => 'Un projet dans votre secteur ? Parlons-en.',
+            OptelyaPageText::IndustriesContactTitle->value => 'Un projet dans votre secteur ? Parlons-en.',
+            OptelyaPageText::IndustryStudiesLink->value => 'Voir les études du secteur',
+            OptelyaPageText::IndustryNearLink->value => 'Voir des cas proches',
+            OptelyaPageText::IndustryIssues->value => ['title' => 'Vos enjeux, nos réponses', 'intro' => $proved],
+            OptelyaPageText::IndustryFigures->value => ['title' => 'Les résultats en chiffres', 'intro' => 'Des gains mesurés, tirés d’études publiées.'],
+            OptelyaPageText::IndustryStudies->value => ['title' => 'Autres études du secteur', 'intro' => ''],
+            OptelyaPageText::IndustryContactTitle->value => 'Un projet dans votre secteur ? Parlons-en.',
         ],
         'issues' => [
             'optimiser' => 'Automatiser vos chaînes de calcul et explorer les compromis de conception.',
@@ -152,20 +171,20 @@ function optelya_seed_event_settings_data(): array
     $contactTitle = 'Une démonstration sur votre cas ? Parlons-en.';
 
     return [
-        OptelyaCatalogSetting::EventsHead->value => [
+        OptelyaPageText::EventsHead->value => [
             'eyebrow' => 'Événements',
             'title' => 'Webinaires, journées techniques et formations.',
             'lead' => 'Voir les logiciels en situation, avec les experts Optelya et les éditeurs.',
         ],
-        OptelyaCatalogSetting::EventsUpcoming->value => ['title' => 'À venir', 'intro' => ''],
-        OptelyaCatalogSetting::EventsEmpty->value => [
+        OptelyaPageText::EventsUpcoming->value => ['title' => 'À venir', 'intro' => ''],
+        OptelyaPageText::EventsEmpty->value => [
             'title' => 'Aucun événement n’est prévu pour l’instant.',
             'intro' => 'Les prochaines dates seront annoncées ici. Sans attendre, un expert peut vous montrer un logiciel sur votre propre cas.',
         ],
-        OptelyaCatalogSetting::EventsPast->value => ['title' => 'Événements passés', 'intro' => ''],
-        OptelyaCatalogSetting::EventsAllLink->value => 'Voir tous les événements',
-        OptelyaCatalogSetting::EventsContactTitle->value => $contactTitle,
-        OptelyaCatalogSetting::AllEventsHead->value => [
+        OptelyaPageText::EventsPast->value => ['title' => 'Événements passés', 'intro' => ''],
+        OptelyaPageText::EventsAllLink->value => 'Voir tous les événements',
+        OptelyaPageText::EventsContactTitle->value => $contactTitle,
+        OptelyaPageText::AllEventsHead->value => [
             'eyebrow' => 'Événements',
             'title' => 'Tous les événements.',
             'lead' => 'Webinaires, journées techniques et formations, année par année.',
@@ -319,7 +338,7 @@ function optelya_event_text_defaults(): array
             'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
         ],
         OptelyaEventText::Others->value => ['title' => 'Les autres événements', 'intro' => ''],
-        OptelyaEventText::ContactTitle->value => 'Une autre date vous conviendrait ? Parlons-en.',
+        OptelyaEventText::Contact->value => ['title' => 'Une autre date vous conviendrait ? Parlons-en.'] + optelya_seed_contact_texts(),
         OptelyaEventText::Full->value => [
             'title' => 'Cet événement est complet.',
             'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',

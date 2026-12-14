@@ -27,7 +27,7 @@ if ($blocks === [] || $cards === []) {
 
 $labelId = 'issue-filter-label';
 ?>
-<div class="issue-filter" data-issue-filter data-parameter="<?php echo esc_attr(OptelyaCatalog::ISSUE_PARAMETER); ?>" data-count-one="<?php /* translators: %d: number of solutions */ echo esc_attr(__('%d solution', 'optelya')); ?>" data-count-many="<?php /* translators: %d: number of solutions */ echo esc_attr(__('%d solutions', 'optelya')); ?>">
+<div class="issue-filter" data-issue-filter data-parameter="<?php echo esc_attr(OptelyaCatalog::ISSUE_PARAMETER); ?>" data-count-one="<?php echo esc_attr(optelya_label_text(OptelyaLabel::CountOne)); ?>" data-count-many="<?php echo esc_attr(optelya_label_text(OptelyaLabel::CountMany)); ?>">
     <div class="issue-filter__bar" role="group" aria-labelledby="<?php echo esc_attr($labelId); ?>" hidden>
         <span id="<?php echo esc_attr($labelId); ?>" class="issue-filter__label"><?php echo esc_html((string) ($args['label'] ?? '')); ?></span>
         <div class="issue-filter__options">
@@ -36,7 +36,7 @@ $labelId = 'issue-filter-label';
             <?php endforeach; ?>
         </div>
     </div>
-    <p class="issue-filter__count" aria-live="polite" data-issue-count><?php echo esc_html(OptelyaCatalog::solutionsCount(count($cards))); ?></p>
+    <p class="issue-filter__count" aria-live="polite" data-issue-count><?php echo esc_html(OptelyaCatalog::solutionsCount(count($cards), optelya_label_text(OptelyaLabel::CountOne), optelya_label_text(OptelyaLabel::CountMany))); ?></p>
     <?php foreach ($blocks as $index => $block) : ?>
         <div data-filters="<?php echo esc_attr((string) $block['slug']); ?>"<?php echo $index === 0 ? '' : ' hidden'; ?>>
             <?php get_template_part('components/section-heading', null, $block['heading']); ?>

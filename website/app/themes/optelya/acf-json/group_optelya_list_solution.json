@@ -1,0 +1,398 @@
+{
+    "key": "group_optelya_list_solution",
+    "title": "Page de la liste : « Solutions »",
+    "fields": [
+        {
+            "key": "field_optelya_list_solution_about",
+            "label": "Ce que règle cette page",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les textes de la page « Solutions ». Les cartes, elles, viennent des fiches publiées. Cette page ne s’affiche pas à son adresse : « Voir la page » ouvre la liste.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_list_solutions_head",
+            "label": "En-tête",
+            "name": "solutions_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_solutions_band",
+            "label": "Bandeau d’aide",
+            "name": "solutions_band",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_band"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_solutions_filter_label",
+            "label": "Libellé du filtre",
+            "name": "solutions_filter_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Devant les boutons des enjeux.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_list_solutions_all",
+            "label": "Section de toutes les solutions",
+            "name": "solutions_all",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Montrée avec le filtre « Tous ». Les autres blocs prennent le nom et la description de leur enjeu (Solutions → Enjeux).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_solutions_vendors",
+            "label": "Section des éditeurs",
+            "name": "solutions_vendors",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_solution_contact",
+            "label": "Bloc contact",
+            "name": "contact",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_contact"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_solution_labels_accordion",
+            "label": "Libellés",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_list_solution_labels_about",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les mots des boutons, des liens et des faits clés de cette page. Un libellé vidé reprend celui affiché en gris. Entre accolades, ce que le site remplace : {n} un nombre, {nom} le nom, {éditeur} l’éditeur, {date} une date, {organisateur} l’organisateur, {horaires} les horaires, {titre} le titre d’une vidéo, {année} l’année.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_list_solution_labels",
+            "label": "",
+            "name": "labels",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_optelya_list_solution_label_view",
+                    "label": "Lien d’une carte de solution ou de secteur",
+                    "name": "view",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir {nom}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_filter_all",
+                    "label": "Filtre : toutes les solutions",
+                    "name": "filter_all",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Tous",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_count_one",
+                    "label": "Nombre de solutions : une",
+                    "name": "count_one",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} solution",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_count_many",
+                    "label": "Nombre de solutions : plusieurs",
+                    "name": "count_many",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} solutions",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_compare",
+                    "label": "Lien vers les outils d’un éditeur",
+                    "name": "compare",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Comparer les {n} outils {éditeur}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_proof_studies",
+                    "label": "Preuve d’une carte : nombre d’études",
+                    "name": "proof_studies",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} études",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_proof_studies_label",
+                    "label": "Preuve d’une carte : suite",
+                    "name": "proof_studies_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "de cas publiées",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_solution_label_discover",
+                    "label": "Lien d’une carte d’éditeur",
+                    "name": "discover",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Découvrir {nom}",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "optelya_list_optelya_solution"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Textes de la page de la liste « Solutions », saisis sur sa page (5.0.0).",
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

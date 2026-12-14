@@ -24,7 +24,7 @@ $sectionClass = $context['section_class'];
                 <?php get_template_part('components/card-grid', null, ['cards' => optelya_study_cards($context['near'])]); ?>
             <?php elseif ($context['others'] !== []) : ?>
                 <div class="section__header">
-                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::IndustryStudies, $context['name'])); ?>
+                    <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
                     <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($context['studies_label']), 'class' => 'text-link']); ?>
                 </div>
                 <?php get_template_part('components/card-grid', null, ['cards' => optelya_study_cards($context['others'], false)]); ?>

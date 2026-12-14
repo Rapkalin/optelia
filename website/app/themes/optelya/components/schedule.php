@@ -22,9 +22,9 @@ if ($days === []) {
     <caption class="visually-hidden"><?php echo esc_html((string) ($args['caption'] ?? '')); ?></caption>
     <thead>
         <tr>
-            <th scope="col"><?php esc_html_e('Jour', 'optelya'); ?></th>
-            <th scope="col"><?php esc_html_e('Horaires', 'optelya'); ?></th>
-            <th scope="col"><?php esc_html_e('Au programme', 'optelya'); ?></th>
+            <th scope="col"><?php echo esc_html(optelya_label(OptelyaLabel::ScheduleDay)); ?></th>
+            <th scope="col"><?php echo esc_html(optelya_label(OptelyaLabel::FactHours)); ?></th>
+            <th scope="col"><?php echo esc_html(optelya_label(OptelyaLabel::ScheduleProgram)); ?></th>
         </tr>
     </thead>
     <tbody>

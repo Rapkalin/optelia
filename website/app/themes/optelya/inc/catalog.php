@@ -10,16 +10,15 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-const OPTELYA_SOLUTION_SETTINGS_PAGE = 'optelya-solution-settings';
 /** Cards shown before a « see all » link: one row (three columns at full width). */
 const OPTELYA_ROW_OF_CARDS = 3;
-const OPTELYA_INDUSTRY_SETTINGS_PAGE = 'optelya-industry-settings';
 const OPTELYA_EVENT_SETTINGS_PAGE = 'optelya-event-settings';
 /** The panels of a « Ce qu'Optelya ajoute » block (part group_optelya_part_readers). */
 const OPTELYA_READERS_PART_FIELD = 'field_optelya_part_readers';
 
 /**
- * Texts shared by a list and its pages, under the content type's menu.
+ * The settings shared by every event (e-mails, cancellation page), under the
+ * Events menu. The texts of the lists are on their pages (inc/list-pages.php).
  */
 function optelya_register_catalogue_settings(): void
 {
@@ -28,8 +27,6 @@ function optelya_register_catalogue_settings(): void
     }
 
     $pages = [
-        OPTELYA_SOLUTION_SETTINGS_PAGE => [OptelyaPostType::Solution, __('Réglages des solutions', 'optelya')],
-        OPTELYA_INDUSTRY_SETTINGS_PAGE => [OptelyaPostType::Industry, __('Réglages des industries', 'optelya')],
         OPTELYA_EVENT_SETTINGS_PAGE => [OptelyaPostType::Event, __('Réglages des événements', 'optelya')],
     ];
 
@@ -245,26 +242,51 @@ function optelya_solution_document_title(array $parts): array
 add_filter('document_title_parts', 'optelya_solution_document_title');
 
 /**
- * Intro, steps and notice of the homepage's contact section: written once,
- * shown on every page that has the contact block.
+ * The homepage's contact section, by field names (title, lead, steps,
+ * notice): what every page copied when it got its own (5.0.0).
  *
- * @return array{lead: string, steps: list<string>, notice: string}
+ * @return array<string, mixed>
  */
-function optelya_contact_texts(): array
+function optelya_home_contact_section(): array
 {
     foreach (optelya_rows(optelya_field('sections', (int) get_option('page_on_front'))) as $section) {
-        if (($section['acf_fc_layout'] ?? '') !== 'contact') {
-            continue;
+        if (($section['acf_fc_layout'] ?? '') === 'contact') {
+            return $section;
         }
-
-        return [
-            'lead' => optelya_text($section['lead'] ?? ''),
-            'steps' => array_map(static fn(array $step): string => optelya_text($step['text'] ?? ''), optelya_rows($section['steps'] ?? null)),
-            'notice' => optelya_text($section['notice'] ?? ''),
-        ];
     }
 
-    return ['lead' => '', 'steps' => [], 'notice' => ''];
+    return [];
+}
+
+/**
+ * A contact block as components/contact-block.php takes it, from its part
+ * « bloc contact » (title, intro, steps, notice), « {nom} » replaced by the
+ * page's name.
+ *
+ * @return array{title: string, lead: string, steps: list<string>, notice: string}
+ */
+function optelya_contact_of(mixed $value, string $name): array
+{
+    $contact = (array) $value;
+
+    return [
+        'title' => OptelyaCatalog::withName(optelya_text($contact['title'] ?? ''), $name),
+        'lead' => optelya_text($contact['lead'] ?? ''),
+        'steps' => array_map(static fn(array $step): string => optelya_text($step['text'] ?? ''), optelya_rows($contact['steps'] ?? null)),
+        'notice' => optelya_text($contact['notice'] ?? ''),
+    ];
+}
+
+/**
+ * Title and intro of a block (its part « titre de section »), « {nom} » and
+ * « {éditeur} » replaced by the names of the page and of its vendor.
+ *
+ * @param array<string, mixed> $context What the page passes to its blocks (optelya_render_blocks()).
+ * @return array{title: string, intro: string}
+ */
+function optelya_block_heading(array $context): array
+{
+    return optelya_heading_of($context['block']['heading'] ?? null, (string) ($context['name'] ?? ''), (string) ($context['vendor'] ?? ''));
 }
 
 /**
@@ -492,7 +514,7 @@ function optelya_card_link(string $label, OptelyaPostType $type, string $url): a
 function optelya_view_link(array $entry, OptelyaPostType $type): array
 {
     /* translators: %s: product or sector name */
-    return optelya_card_link(sprintf(__('Voir %s', 'optelya'), $entry['title']), $type, $entry['url']);
+    return optelya_card_link(optelya_label(OptelyaLabel::View, ['nom' => $entry['title']]), $type, $entry['url']);
 }
 
 /**
@@ -573,7 +595,7 @@ function optelya_study_card(int $studyId, bool $namesSector = true): ?array
         'figure_label' => $study['result'],
         'products' => $namesSector ? optelya_study_sector($study) : $products,
         'source' => implode(' · ', array_filter([$study['client'], $study['source']])),
-        'link' => optelya_card_link(__('Lire l’étude', 'optelya'), OptelyaPostType::Study, $study['url']),
+        'link' => optelya_card_link(optelya_label(OptelyaLabel::StudyRead), OptelyaPostType::Study, $study['url']),
     ];
 }
 
@@ -593,7 +615,7 @@ function optelya_study_summary_card(array $study, bool $namesSector = true): arr
         'title' => $study['title'],
         'text' => $study['summary'],
         'products' => $products,
-        'link' => optelya_card_link(__('Lire l’étude', 'optelya'), OptelyaPostType::Study, $study['url']),
+        'link' => optelya_card_link(optelya_label(OptelyaLabel::StudyRead), OptelyaPostType::Study, $study['url']),
     ];
 }
 
@@ -623,7 +645,7 @@ function optelya_solution_card(array $solution): array
         'vendors' => [optelya_catalog()['vendors'][$solution['vendor']]['title'] ?? ''],
         'title' => $solution['title'],
         'text' => $solution['card_text'],
-        'proof' => OptelyaCatalog::proofLine($figures, count($studies)),
+        'proof' => OptelyaCatalog::proofLine($figures, count($studies), optelya_label_text(OptelyaLabel::ProofStudies), optelya_label_text(OptelyaLabel::ProofStudiesLabel)),
         'link' => optelya_view_link($solution, OptelyaPostType::Solution),
         'filters' => array_filter([OptelyaCatalog::ALL_ISSUES, $solution['issue']]),
     ];
@@ -658,7 +680,7 @@ function optelya_vendor_card(array $vendor): array
         'products' => optelya_products(array_column(optelya_solutions_of($vendor['id']), 'id')),
         'source' => $vendor['since'],
         /* translators: %s: vendor name */
-        'link' => optelya_card_link(sprintf(__('Découvrir %s', 'optelya'), $vendor['title']), OptelyaPostType::Vendor, $vendor['url']),
+        'link' => optelya_card_link(optelya_label(OptelyaLabel::Discover, ['nom' => $vendor['title']]), OptelyaPostType::Vendor, $vendor['url']),
     ];
 }
 
@@ -677,7 +699,6 @@ function optelya_industry_card(array $industry): array
         'link' => optelya_view_link($industry, OptelyaPostType::Industry),
     ];
 }
-
 
 /**
  * The other published solutions of the same vendor, as cards
@@ -701,12 +722,12 @@ function optelya_other_solutions(int $solutionId, int $vendorId): array
 
 /* Texts written once in the catalogue settings (OptelyaCatalogSetting). */
 
-function optelya_catalog_option(OptelyaCatalogSetting $setting): mixed
+function optelya_catalog_option(OptelyaCatalogSetting|OptelyaPageText $setting): mixed
 {
-    return optelya_field($setting->value, 'option');
+    return $setting instanceof OptelyaPageText ? optelya_field($setting->value, optelya_list_page_id($setting->list())) : optelya_field($setting->value, 'option');
 }
 
-function optelya_catalog_text(OptelyaCatalogSetting $setting): string
+function optelya_catalog_text(OptelyaCatalogSetting|OptelyaPageText $setting): string
 {
     return optelya_text(optelya_catalog_option($setting));
 }
@@ -715,7 +736,7 @@ function optelya_catalog_text(OptelyaCatalogSetting $setting): string
  * A text of the settings, « {nom} » and « {éditeur} » replaced by the names
  * of the page and of its vendor.
  */
-function optelya_catalog_text_for(OptelyaCatalogSetting $setting, string $name, string $vendor = ''): string
+function optelya_catalog_text_for(OptelyaCatalogSetting|OptelyaPageText $setting, string $name, string $vendor = ''): string
 {
     return OptelyaCatalog::withName(optelya_catalog_text($setting), $name, $vendor);
 }
@@ -726,7 +747,7 @@ function optelya_catalog_text_for(OptelyaCatalogSetting $setting, string $name, 
  *
  * @return array{title: string, intro: string}
  */
-function optelya_heading(OptelyaCatalogSetting $setting, string $name = '', string $vendor = ''): array
+function optelya_heading(OptelyaCatalogSetting|OptelyaPageText $setting, string $name = '', string $vendor = ''): array
 {
     return optelya_heading_of(optelya_catalog_option($setting), $name, $vendor);
 }
@@ -767,7 +788,7 @@ function optelya_local_link(mixed $value): array
  *
  * @return array<string, mixed>
  */
-function optelya_page_head(OptelyaCatalogSetting $setting): array
+function optelya_page_head(OptelyaCatalogSetting|OptelyaPageText $setting): array
 {
     return optelya_hero_head((array) optelya_catalog_option($setting), 'optelya_local_link');
 }
@@ -797,7 +818,7 @@ function optelya_hero_head(array $head, callable $link): array
  *
  * @return array<string, mixed>
  */
-function optelya_band(OptelyaCatalogSetting $setting): array
+function optelya_band(OptelyaCatalogSetting|OptelyaPageText $setting): array
 {
     $band = (array) optelya_catalog_option($setting);
 
@@ -845,10 +866,10 @@ function optelya_video(array $block, string $name): ?array
         'poster_url' => (string) wp_get_attachment_image_url(optelya_attachment_id($block['video_poster'] ?? null), 'large'),
         'captions_url' => (string) wp_get_attachment_url(optelya_attachment_id($block['video_captions'] ?? null)),
         /* translators: %s: product or vendor name */
-        'title' => sprintf(__('Lire la vidéo de démonstration %s', 'optelya'), $name),
+        'title' => optelya_label(OptelyaLabel::VideoPlay, ['nom' => $name]),
         /* translators: %s: product or vendor name */
         'player_label' => sprintf(__('Vidéo de démonstration %s', 'optelya'), $name),
-        'meta' => implode(' · ', array_filter([optelya_text($block['video_duration'] ?? ''), __('sous-titres français', 'optelya')])),
+        'meta' => implode(' · ', array_filter([optelya_text($block['video_duration'] ?? ''), optelya_label(OptelyaLabel::VideoSubtitles)])),
         'transcript' => optelya_text($block['video_transcript'] ?? ''),
     ];
 }
@@ -872,17 +893,6 @@ function optelya_section_classes(bool $startOnBand = false): Closure
 }
 
 /**
- * The contact block of a page, its title first from the page, then from the
- * settings of its list.
- *
- * @return array<string, mixed>
- */
-function optelya_contact_args(string $title, string $fallback, string $name = ''): array
-{
-    return ['title' => OptelyaCatalog::ownOrSharedTitle($title, $fallback, $name)] + optelya_contact_texts();
-}
-
-/**
  * Panels by reader (components/reader-panels.php) from their repeater: the
  * homepage's section, and the « Ce qu'Optelya ajoute » block of a vendor or
  * solution page.
@@ -899,20 +909,14 @@ function optelya_reader_panels(mixed $value): array
 }
 
 /**
- * The panels of a « Ce qu'Optelya ajoute » block: its own, else those of the
- * vendor's page (a solution without panels), the vendor's seniority added to
- * the dark one.
+ * The panels of a « Ce qu'Optelya ajoute » block, the vendor's seniority
+ * added to the dark one. A solution writes its own (5.0.0): it no longer
+ * shows its vendor's.
  *
  * @param array<string, mixed> $block
  * @return list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}>
  */
 function optelya_readers(array $block, int $vendorId): array
 {
-    $panels = optelya_reader_panels($block['readers'] ?? null);
-
-    if ($panels === [] && $vendorId > 0) {
-        $panels = optelya_reader_panels(optelya_block(optelya_blocks($vendorId), 'readers')['readers'] ?? null);
-    }
-
-    return OptelyaCatalog::readersWithVendor($panels, optelya_text(optelya_field('since', $vendorId)));
+    return OptelyaCatalog::readersWithVendor(optelya_reader_panels($block['readers'] ?? null), optelya_text(optelya_field('since', $vendorId)), optelya_label_text(OptelyaLabel::Established));
 }

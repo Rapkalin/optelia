@@ -948,31 +948,11 @@
                     "display": "block",
                     "sub_fields": [
                         {
-                            "key": "field_optelya_contact_title",
-                            "label": "Titre de la section",
-                            "name": "title",
+                            "key": "field_optelya_contact_part",
+                            "label": "Bloc contact",
+                            "name": "contact_part",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "Titre h2.",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_optelya_contact_lead",
-                            "label": "Introduction",
-                            "name": "lead",
-                            "aria-label": "",
-                            "type": "textarea",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
@@ -981,75 +961,13 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "",
-                            "maxlength": "",
-                            "rows": 3,
-                            "placeholder": "",
-                            "new_lines": ""
-                        },
-                        {
-                            "key": "field_optelya_contact_steps",
-                            "label": "Étapes",
-                            "name": "steps",
-                            "aria-label": "",
-                            "type": "repeater",
-                            "instructions": "Numérotées automatiquement.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
+                            "clone": [
+                                "group_optelya_part_contact"
+                            ],
+                            "display": "seamless",
                             "layout": "block",
-                            "pagination": 0,
-                            "min": 0,
-                            "max": 0,
-                            "collapsed": "field_optelya_contact_step_text",
-                            "button_label": "Ajouter une étape",
-                            "rows_per_page": 20,
-                            "sub_fields": [
-                                {
-                                    "key": "field_optelya_contact_step_text",
-                                    "label": "Étape",
-                                    "name": "text",
-                                    "aria-label": "",
-                                    "type": "text",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "conditional_logic": 0,
-                                    "wrapper": {
-                                        "width": "",
-                                        "class": "",
-                                        "id": ""
-                                    },
-                                    "default_value": "",
-                                    "maxlength": "",
-                                    "placeholder": "",
-                                    "prepend": "",
-                                    "append": ""
-                                }
-                            ]
-                        },
-                        {
-                            "key": "field_optelya_contact_notice",
-                            "label": "Mention sous le formulaire",
-                            "name": "notice",
-                            "aria-label": "",
-                            "type": "textarea",
-                            "instructions": "Délai de réponse et usage des données.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "rows": 3,
-                            "placeholder": "",
-                            "new_lines": ""
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -1087,5 +1005,5 @@
     "active": true,
     "description": "Sections de la page d’accueil. Le contenu de l’éditeur est masqué : tout se saisit ici.",
     "show_in_rest": 0,
-    "modified": 1797320000
+    "modified": 1797400000
 }

@@ -30,7 +30,7 @@ $received = optelya_contact_state()['outcome'] === OptelyaContactOutcome::Regist
 // The closing contact block too: after taking the last place, one #expert, one status.
 $asksExpert = ! $registers && $external === null && ! $received;
 $primary = match (true) {
-    $registers => ['label' => __('S’inscrire', 'optelya'), 'url' => OptelyaSection::Contact->anchor(), 'target' => ''],
+    $registers => ['label' => optelya_label(OptelyaLabel::Register), 'url' => OptelyaSection::Contact->anchor(), 'target' => ''],
     $external !== null => $external,
     default => [],
 };
@@ -77,7 +77,7 @@ $primary = match (true) {
                 <?php get_template_part('components/empty-state', null, ['title' => $receivedHeading['title'], 'text' => $receivedHeading['intro']]); ?>
                 <p class="empty-state__action">
                     <?php get_template_part('components/link', null, [
-                        'link' => ['label' => __('Voir les autres événements', 'optelya'), 'url' => optelya_list_url(OptelyaPostType::Event), 'target' => ''],
+                        'link' => ['label' => optelya_label(OptelyaLabel::OtherEvents), 'url' => optelya_list_url(OptelyaPostType::Event), 'target' => ''],
                         'class' => 'button button--large',
                     ]); ?>
                 </p>
@@ -117,7 +117,7 @@ $primary = match (true) {
                 <div class="section__header">
                     <?php get_template_part('components/section-heading', null, optelya_event_heading(OptelyaEventText::Others, $eventId)); ?>
                     <?php get_template_part('components/link', null, [
-                        'link' => ['label' => __('Tous les événements', 'optelya'), 'url' => optelya_list_url(OptelyaPostType::Event), 'target' => ''],
+                        'link' => ['label' => optelya_label(OptelyaLabel::AllEvents), 'url' => optelya_list_url(OptelyaPostType::Event), 'target' => ''],
                         'class' => 'text-link',
                     ]); ?>
                 </div>
@@ -127,7 +127,7 @@ $primary = match (true) {
     <?php endif; ?>
 
     <?php if ($asksExpert) : ?>
-        <?php get_template_part('components/contact-block', null, optelya_contact_args(optelya_event_text(OptelyaEventText::ContactTitle, $eventId), '')); ?>
+        <?php get_template_part('components/contact-block', null, optelya_contact_of(optelya_field(OptelyaEventText::Contact->value, $eventId), '')); ?>
     <?php endif; ?>
 </main>
 

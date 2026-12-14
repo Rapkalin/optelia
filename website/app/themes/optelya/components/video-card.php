@@ -37,10 +37,10 @@ $transcript = (string) ($args['transcript'] ?? '');
             <span class="video-card__meta"><?php echo esc_html($meta); ?></span>
         <?php endif; ?>
     </a>
-    <figcaption class="video-card__caption"><?php esc_html_e('La vidéo ne se charge qu’à votre demande.', 'optelya'); ?></figcaption>
+    <figcaption class="video-card__caption"><?php echo esc_html(optelya_label(OptelyaLabel::VideoOnDemand)); ?></figcaption>
     <?php if ($transcript !== '') : ?>
         <details class="video-card__transcript">
-            <summary><?php esc_html_e('Lire la transcription', 'optelya'); ?></summary>
+            <summary><?php echo esc_html(optelya_label(OptelyaLabel::VideoTranscript)); ?></summary>
             <p><?php echo nl2br(esc_html($transcript)); ?></p>
         </details>
     <?php endif; ?>

@@ -13,9 +13,11 @@ require_once OPTELYA_THEME_DIR . 'inc/seed-catalog-pages-data.php';
 function eventTextFields(): array
 {
     $json = json_decode((string) file_get_contents(OPTELYA_THEME_DIR . 'acf-json/group_optelya_event.json'), true);
-    $tab = array_search('Textes de la page', array_column($json['fields'], 'label'), true);
+    $labels = array_column($json['fields'], 'label');
+    $tab = (int) array_search('Textes de la page', $labels, true);
+    $next = (int) array_search('Libellés', $labels, true);
 
-    return array_values(array_filter(array_column(array_slice($json['fields'], (int) $tab + 1), 'name')));
+    return array_values(array_filter(array_column(array_slice($json['fields'], $tab + 1, $next - $tab - 1), 'name')));
 }
 
 $cases = static fn(): array => array_map(static fn(OptelyaEventText $text): string => $text->value, OptelyaEventText::cases());

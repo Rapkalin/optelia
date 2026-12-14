@@ -1128,12 +1128,12 @@
             "prefix_name": 1
         },
         {
-            "key": "field_optelya_event_text_event_contact_title",
-            "label": "Titre du bloc contact",
-            "name": "event_contact_title",
+            "key": "field_optelya_event_contact",
+            "label": "Bloc contact",
+            "name": "event_contact",
             "aria-label": "",
-            "type": "text",
-            "instructions": "Quand on ne peut plus s’inscrire. Introduction, étapes et mention viennent de la section contact de l’accueil.",
+            "type": "clone",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -1141,11 +1141,747 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": 80,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "clone": [
+                "group_optelya_part_contact"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_labels_accordion",
+            "label": "Libellés",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_event_labels_about",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les mots des boutons, des liens et des faits clés de cette page. Un libellé vidé reprend celui affiché en gris. Entre accolades, ce que le site remplace : {n} un nombre, {nom} le nom, {éditeur} l’éditeur, {date} une date, {organisateur} l’organisateur, {horaires} les horaires, {titre} le titre d’une vidéo, {année} l’année.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_event_labels",
+            "label": "",
+            "name": "labels",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_optelya_event_label_video_play",
+                    "label": "Bouton de lecture de la vidéo",
+                    "name": "video_play",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire la vidéo de démonstration {nom}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_video_title",
+                    "label": "Bouton de lecture d’une vidéo titrée",
+                    "name": "video_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire la vidéo : {titre}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_video_subtitles",
+                    "label": "Mention des sous-titres",
+                    "name": "video_subtitles",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "sous-titres français",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_video_on_demand",
+                    "label": "Mention sous la vidéo",
+                    "name": "video_on_demand",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "La vidéo ne se charge qu’à votre demande.",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_video_transcript",
+                    "label": "Lien vers la transcription",
+                    "name": "video_transcript",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire la transcription",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_register",
+                    "label": "Bouton et lien « s’inscrire »",
+                    "name": "register",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "S’inscrire",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_register_external",
+                    "label": "Bouton d’inscription chez l’organisateur",
+                    "name": "register_external",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "S’inscrire sur le site de {organisateur}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_organizer",
+                    "label": "Nom de l’organisateur, quand il n’est pas saisi",
+                    "name": "organizer",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "l’organisateur",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_other_events",
+                    "label": "Lien après l’inscription",
+                    "name": "other_events",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir les autres événements",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_all_events",
+                    "label": "Lien vers l’agenda",
+                    "name": "all_events",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Tous les événements",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_view_event",
+                    "label": "Lien d’une carte d’événement",
+                    "name": "view_event",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Voir l’événement",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_full",
+                    "label": "Événement complet",
+                    "name": "full",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Complet",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_place_one",
+                    "label": "Places restantes : une",
+                    "name": "place_one",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} place restante",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_place_many",
+                    "label": "Places restantes : plusieurs",
+                    "name": "place_many",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} places restantes",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_form_until",
+                    "label": "Date limite, sous le formulaire",
+                    "name": "form_until",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "inscriptions jusqu’au {date}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_card_external",
+                    "label": "Carte : inscription chez l’organisateur",
+                    "name": "card_external",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscription sur le site de {organisateur}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_card_closed",
+                    "label": "Carte : inscriptions closes",
+                    "name": "card_closed",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscriptions closes",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_card_until",
+                    "label": "Carte : date limite",
+                    "name": "card_until",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscriptions jusqu’au {date}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_card_by_day",
+                    "label": "Carte : horaires variables",
+                    "name": "card_by_day",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Horaires selon le jour",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_date",
+                    "label": "Faits clés : date",
+                    "name": "fact_date",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Date",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_dates",
+                    "label": "Faits clés : dates",
+                    "name": "fact_dates",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Dates",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_hours",
+                    "label": "Faits clés et programme : horaires",
+                    "name": "fact_hours",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Horaires",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_paris",
+                    "label": "Faits clés : fuseau",
+                    "name": "fact_paris",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{horaires} (heure de Paris)",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_by_day",
+                    "label": "Faits clés : horaires variables",
+                    "name": "fact_by_day",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Selon le jour : voir le programme ci-dessous",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_place",
+                    "label": "Faits clés : lieu",
+                    "name": "fact_place",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lieu",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_places",
+                    "label": "Faits clés : places",
+                    "name": "fact_places",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Places",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_registration",
+                    "label": "Faits clés : inscriptions",
+                    "name": "fact_registration",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Inscriptions",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_external",
+                    "label": "Faits clés : inscription chez l’organisateur",
+                    "name": "fact_external",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Sur le site de {organisateur}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_until",
+                    "label": "Faits clés : date limite",
+                    "name": "fact_until",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Jusqu’au {date}",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_until_start",
+                    "label": "Faits clés : sans date limite",
+                    "name": "fact_until_start",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Jusqu’au début de l’événement",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_closed",
+                    "label": "Faits clés : inscriptions closes",
+                    "name": "fact_closed",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Closes",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_fact_ended",
+                    "label": "Faits clés : événement terminé",
+                    "name": "fact_ended",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Événement terminé",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_schedule_day",
+                    "label": "Programme : colonne du jour",
+                    "name": "schedule_day",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Jour",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_event_label_schedule_program",
+                    "label": "Programme : colonne du contenu",
+                    "name": "schedule_program",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Au programme",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
         }
     ],
     "location": [
@@ -1178,5 +1914,5 @@
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
     "show_in_rest": 0,
-    "modified": 1797310000
+    "modified": 1797400000
 }

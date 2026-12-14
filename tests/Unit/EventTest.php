@@ -6,6 +6,7 @@
  */
 
 require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaEventState.php';
+require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaLabel.php';
 require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaEvent.php';
 
 /**

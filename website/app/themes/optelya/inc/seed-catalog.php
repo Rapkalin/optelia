@@ -26,8 +26,8 @@ const OPTELYA_EVENT_RECIPIENTS_SEEDED_OPTION = 'optelya_event_recipients_seeded'
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
 const OPTELYA_MOVED_SETTINGS = [
-    'vendor_proofs' => OptelyaCatalogSetting::ProofsHeading,
-    'vendor_demo' => OptelyaCatalogSetting::DemoHeading,
+    'vendor_proofs' => OptelyaPageText::ProofsHeading,
+    'vendor_demo' => OptelyaPageText::DemoHeading,
 ];
 
 function optelya_seed_catalog(): string
@@ -89,7 +89,7 @@ function optelya_seed_catalog(): string
         optelya_seed_write('details', $solution['details'], $postId);
     }
 
-    update_field(OptelyaCatalogSetting::ReadersTitle->value, $data['readers']['title'], 'option');
+    update_field(OptelyaPageText::ReadersTitle->value, $data['readers']['title'], 'option');
     // The panels go to each vendor's page once its blocks exist: optelya_seed_vendor_readers().
 
     update_option(OPTELYA_CATALOG_SEEDED_OPTION, optelya_site_version(), false);
@@ -406,6 +406,13 @@ function optelya_seed_former_option(string $option, mixed $like): mixed
 {
     if (! is_array($like)) {
         return (string) get_option($option, '');
+    }
+
+    // A link is stored whole, in one row.
+    $stored = get_option($option, '');
+
+    if (is_array($stored)) {
+        return $stored;
     }
 
     if (array_is_list($like)) {

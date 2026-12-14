@@ -10,6 +10,39 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.0.0
+
+Version majeure : la contribution change d'écran. Tout ce qu'une page affiche
+se saisit sur cette page (règle du 14/12/2026). Seuls les e-mails des inscrits
+et la page d'annulation restent communs. Le site s'affiche à l'identique après
+le déploiement : la migration recopie les textes existants.
+
+### Modifié
+
+- **Fiches solution, éditeur et industrie** : les titres de section sont dans
+  leur bloc, les liens de l'en-tête en haut de la fiche. *Solutions →
+  Réglages* et *Industries → Réglages* sont supprimés.
+- **Bloc contact** : titre, introduction, étapes et mention se saisissent sur
+  chaque fiche (solution, éditeur, industrie, événement) et sur chaque liste,
+  pré-remplis. Avant, seul le titre était propre à la page.
+- **Listes** (solutions, industries, agenda et tous les événements) : leurs
+  textes passent dans une page de *Pages*, ouverte par **Textes de la liste**
+  dans le menu du type, avec son propre « Référencement et partage ». Ces pages
+  appartiennent à l'administrateur : l'éditeur et l'administrateur les
+  modifient, plus le contributeur.
+- **« Ce qu'Optelya ajoute »** : une solution ne reprend plus les panneaux de
+  son éditeur ; chaque solution qui n'en avait pas a reçu leur copie.
+- *Événements → Réglages* ne garde que les e-mails et la page d'annulation.
+
+### Ajouté
+
+- **Libellés** : les mots des boutons, liens et faits clés (« Lire l'étude »,
+  « Voir les {n} solutions {éditeur} », « {n} places restantes », « Date »,
+  « Lieu »…) se modifient sur la fiche ou la liste qui les montre, accordéon
+  « Libellés ». Un libellé vidé reprend celui de départ.
+- Une nouvelle fiche arrive avec ses titres, son bloc contact et ses libellés
+  de départ.
+
 ## 4.4.0
 
 ### Modifié

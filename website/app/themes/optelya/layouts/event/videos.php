@@ -20,7 +20,7 @@ foreach (optelya_rows($block['videos'] ?? null) as $row) {
 
     if ($video !== null) {
         /* translators: %s: title of the video */
-        $videos[] = $title === '' ? $video : ['title' => sprintf(__('Lire la vidéo : %s', 'optelya'), $title), 'player_label' => $title] + $video;
+        $videos[] = $title === '' ? $video : ['title' => optelya_label(OptelyaLabel::VideoTitle, ['titre' => $title]), 'player_label' => $title] + $video;
     }
 }
 

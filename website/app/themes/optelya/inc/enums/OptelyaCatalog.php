@@ -29,12 +29,6 @@ final class OptelyaCatalog
         return str_replace([self::NAME_TOKEN, self::VENDOR_TOKEN], [$name, $vendor], $text);
     }
 
-    /** A block's title: the one typed on the page as is, else the shared one with the page's name. */
-    public static function ownOrSharedTitle(string $own, string $shared, string $name): string
-    {
-        return $own !== '' ? $own : self::withName($shared, $name);
-    }
-
     /**
      * The proof line of a product card: the figure of its first figured study,
      * otherwise its number of studies when it says something (3 or more).
@@ -42,14 +36,16 @@ final class OptelyaCatalog
      * @param list<array{figure: string, label: string}> $figures Figured studies, in order.
      * @return array{figure: string, label: string}|null
      */
-    public static function proofLine(array $figures, int $count): ?array
+    public static function proofLine(array $figures, int $count, ?string $studies = null, ?string $label = null): ?array
     {
         if ($figures !== []) {
             return $figures[0];
         }
 
-        /* translators: %d: number of studies */
-        return $count >= self::STUDIES_SHOWN_FROM ? ['figure' => sprintf(__('%d études', 'optelya'), $count), 'label' => __('de cas publiées', 'optelya')] : null;
+        return $count >= self::STUDIES_SHOWN_FROM ? [
+            'figure' => OptelyaLabel::fill($studies ?? OptelyaLabel::ProofStudies->default(), ['n' => $count]),
+            'label' => $label ?? OptelyaLabel::ProofStudiesLabel->default(),
+        ] : null;
     }
 
     /**
@@ -59,21 +55,21 @@ final class OptelyaCatalog
      *
      * @param list<string> $vendors Vendor of each product of the issue.
      */
-    public static function compareLabel(array $vendors): string
+    public static function compareLabel(array $vendors, ?string $label = null): string
     {
         $distinct = array_values(array_unique($vendors));
 
-        /* translators: 1: number of tools, 2: vendor name */
-        return count($vendors) > 1 && count($distinct) === 1 && $distinct[0] !== '' ? sprintf(__('Comparer les %1$d outils %2$s', 'optelya'), count($vendors), $distinct[0]) : '';
+        return count($vendors) > 1 && count($distinct) === 1 && $distinct[0] !== ''
+            ? OptelyaLabel::fill($label ?? OptelyaLabel::Compare->default(), ['n' => count($vendors), 'éditeur' => $distinct[0]])
+            : '';
     }
 
     /**
      * « 1 solution », « 8 solutions »: French plural, from 2 on.
      */
-    public static function solutionsCount(int $count): string
+    public static function solutionsCount(int $count, ?string $one = null, ?string $many = null): string
     {
-        /* translators: %d: number of solutions */
-        return sprintf($count > 1 ? __('%d solutions', 'optelya') : __('%d solution', 'optelya'), $count);
+        return OptelyaLabel::fill($count > 1 ? $many ?? OptelyaLabel::CountMany->default() : $one ?? OptelyaLabel::CountOne->default(), ['n' => $count]);
     }
 
     /**
@@ -94,14 +90,12 @@ final class OptelyaCatalog
      * already are all of them: never « 0 étude » (zoning v2, decision 11), and
      * no « see all » repeating the only card (decision of 20/11/2026).
      */
-    public static function studiesLabel(int $count, string $product, int $shown = 0): string
+    public static function studiesLabel(int $count, string $product, int $shown = 0, ?string $one = null, ?string $many = null): string
     {
         return match (true) {
             $count < 1, $count <= $shown => '',
-            /* translators: %s: product name */
-            $count === 1 => sprintf(__('Voir l’étude %s', 'optelya'), $product),
-            /* translators: 1: number of studies, 2: product name */
-            default => sprintf(__('Voir les %1$d études %2$s', 'optelya'), $count, $product),
+            $count === 1 => OptelyaLabel::fill($one ?? OptelyaLabel::StudiesOne->default(), ['nom' => $product]),
+            default => OptelyaLabel::fill($many ?? OptelyaLabel::StudiesMany->default(), ['n' => $count, 'nom' => $product]),
         };
     }
 
@@ -109,10 +103,9 @@ final class OptelyaCatalog
      * Label of the link to every solution of a vendor, under a few of them;
      * '' when the cards shown already are all of them.
      */
-    public static function solutionsLabel(int $count, string $vendor, int $shown): string
+    public static function solutionsLabel(int $count, string $vendor, int $shown, ?string $label = null): string
     {
-        /* translators: 1: number of solutions, 2: vendor name */
-        return $count > $shown ? sprintf(__('Voir les %1$d solutions %2$s', 'optelya'), $count, $vendor) : '';
+        return $count > $shown ? OptelyaLabel::fill($label ?? OptelyaLabel::OthersAll->default(), ['n' => $count, 'éditeur' => $vendor]) : '';
     }
 
     /**
@@ -181,7 +174,7 @@ final class OptelyaCatalog
      *
      * @return list<array{reader: string, is_dark: bool, items: list<array{title: string, text: string}>}>
      */
-    public static function readersWithVendor(array $panels, string $since): array
+    public static function readersWithVendor(array $panels, string $since, ?string $title = null): array
     {
         if ($since === '') {
             return $panels;
@@ -189,7 +182,7 @@ final class OptelyaCatalog
 
         foreach ($panels as $index => $panel) {
             if ($panel['is_dark']) {
-                array_splice($panels[$index]['items'], 1, 0, [['title' => __('Un éditeur établi', 'optelya'), 'text' => $since]]);
+                array_splice($panels[$index]['items'], 1, 0, [['title' => $title ?? OptelyaLabel::Established->default(), 'text' => $since]]);
 
                 return $panels;
             }

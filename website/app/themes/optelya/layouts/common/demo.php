@@ -19,7 +19,7 @@ $sectionClass = $context['section_class'];
 <?php if ($video !== null) : ?>
     <section class="<?php echo esc_attr($sectionClass()); ?>">
         <div class="section__inner">
-            <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::DemoHeading, $context['name'])); ?>
+            <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
             <?php get_template_part('components/video-card', null, $video); ?>
         </div>
     </section>

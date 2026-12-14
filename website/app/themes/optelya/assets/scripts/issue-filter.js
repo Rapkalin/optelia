@@ -23,7 +23,7 @@ export function initIssueFilter() {
         });
 
         const shown = root.querySelectorAll('.card[data-filters]:not([hidden])').length;
-        count.textContent = (shown > 1 ? root.dataset.countMany : root.dataset.countOne).replace('%d', String(shown));
+        count.textContent = (shown > 1 ? root.dataset.countMany : root.dataset.countOne).replace('{n}', String(shown));
         // A single scrolling row on small screens: bring the chosen pill into
         // view, once the frame is drawn (no layout forced in the middle of it).
         const pressed = buttons.find((button) => button.dataset.filter === slug);

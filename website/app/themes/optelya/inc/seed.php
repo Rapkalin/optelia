@@ -49,6 +49,9 @@ function optelya_seed(): array
     $log[] = optelya_seed_event_recipients();
     $log[] = optelya_seed_blocks();
     $log[] = optelya_seed_vendor_readers();
+    $log[] = optelya_seed_page_texts();
+    $log[] = optelya_seed_list_pages();
+    $log[] = optelya_seed_labels();
     $log[] = optelya_seed_system_pages();
 
     return $log;
@@ -280,13 +283,6 @@ function optelya_seed_sections(): array
         [
             'acf_fc_layout' => 'contact',
             'title' => 'Un projet de simulation ? Parlons-en.',
-            'lead' => "Un expert vous aide à choisir la bonne approche, quel que soit l'éditeur.",
-            'steps' => [
-                ['text' => "Un expert vous répond, par e-mail ou par téléphone si vous l'avez indiqué."],
-                ['text' => 'Vous échangez sur votre enjeu.'],
-                ['text' => 'Démonstration ou benchmark sur votre cas.'],
-            ],
-            'notice' => "Un expert vous répond par e-mail, ou par téléphone si vous l'avez indiqué, sous [délai à fournir]. Vos données servent uniquement à traiter votre demande.",
-        ],
+        ] + optelya_seed_contact_texts(),
     ];
 }
