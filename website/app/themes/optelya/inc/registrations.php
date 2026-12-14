@@ -16,7 +16,8 @@ if (! defined('ABSPATH')) {
 }
 
 /** Field of acf-json/group_optelya_contact_settings.json: the addresses an event can send its registrations to. */
-const OPTELYA_EVENT_RECIPIENTS_FIELD = 'event_recipients';
+const OPTELYA_EVENT_RECIPIENT_FIELD = 'field_optelya_event_recipient';
+const OPTELYA_EVENT_RECIPIENT_CHANGE_META = '_optelya_recipient_change';
 const OPTELYA_REGISTRATION_PURGE_HOOK = 'optelya_purge_registrations';
 const OPTELYA_REGISTRATION_REMINDER_HOOK = 'optelya_remind_registrations';
 /** Filter of the registrations list: one event. Not « optelya_event », the events' own query var. */
@@ -138,53 +139,79 @@ function optelya_registrations_taken(): array
 }
 
 /**
- * The addresses written in Contact → Configuration, the valid ones.
- *
- * @return list<array{name: string, email: string}>
- */
-function optelya_event_recipients(): array
-{
-    $recipients = array_map(static fn(array $row): array => [
-        'name' => optelya_text($row['name'] ?? ''),
-        'email' => optelya_text($row['email'] ?? ''),
-    ], optelya_rows(optelya_field(OPTELYA_EVENT_RECIPIENTS_FIELD, 'option')));
-
-    return array_values(array_filter($recipients, static fn(array $recipient): bool => is_email($recipient['email']) !== false));
-}
-
-/**
- * The address chosen on the event, only if it is still in the list: a value
- * typed or posted otherwise never receives anything. Else the contact form's.
+ * The address typed on the event (decided on 14/12/2026: free, on the page),
+ * else the contact form's.
  */
 function optelya_event_recipient(int $eventId): string
 {
-    $chosen = optelya_text(optelya_field('recipient', $eventId));
+    $typed = sanitize_email(optelya_text(optelya_field('recipient', $eventId)));
 
-    return in_array($chosen, array_column(optelya_event_recipients(), 'email'), true) ? $chosen : optelya_contact_recipient();
+    return is_email($typed) ? $typed : optelya_contact_recipient();
 }
 
 /**
- * The event's « Destinataire » menu offers the list. Not on the field group's
- * own screen: the choices would be saved into its JSON.
+ * Anyone who edits an event may send its registrations elsewhere: each change
+ * is kept on the event and told to the contact form's address.
+ */
+function optelya_event_recipient_changed(mixed $value, int|string $postId): mixed
+{
+    $after = sanitize_email((string) $value);
+    $before = is_int($postId) || ctype_digit((string) $postId) ? (string) get_post_meta((int) $postId, 'recipient', true) : '';
+
+    if ($before === '' || $after === $before || get_post_type((int) $postId) !== OptelyaPostType::Event->value) {
+        return $after;
+    }
+
+    $user = wp_get_current_user();
+    $who = $user->exists() ? $user->display_name : __('Système', 'optelya');
+    update_post_meta((int) $postId, OPTELYA_EVENT_RECIPIENT_CHANGE_META, ['who' => $who, 'time' => time(), 'before' => $before]);
+
+    $title = get_the_title((int) $postId);
+    wp_mail(optelya_contact_recipient(), sprintf(
+        /* translators: %s: event title */
+        __('Adresse des inscriptions modifiée – %s', 'optelya'),
+        $title,
+    ), implode("\n", [
+        /* translators: %s: event title */
+        sprintf(__('Les inscriptions à « %s » partent désormais vers une autre adresse.', 'optelya'), $title),
+        '',
+        /* translators: %s: e-mail address */
+        sprintf(__('Avant : %s', 'optelya'), $before),
+        /* translators: %s: e-mail address */
+        sprintf(__('Après : %s', 'optelya'), $after !== '' ? $after : optelya_contact_recipient()),
+        /* translators: %s: name of the person */
+        sprintf(__('Par : %s', 'optelya'), $who),
+        '',
+        (string) get_edit_post_link((int) $postId, 'raw'),
+    ]));
+
+    return $after;
+}
+add_filter('acf/update_value/key=' . OPTELYA_EVENT_RECIPIENT_FIELD, 'optelya_event_recipient_changed', 10, 2);
+
+/**
+ * The last change, under the field.
  *
  * @param array<string, mixed> $field
  * @return array<string, mixed>
  */
-function optelya_event_recipient_choices(array $field): array
+function optelya_event_recipient_history(array $field): array
 {
-    if (function_exists('get_current_screen') && get_current_screen()?->post_type === 'acf-field-group') {
-        return $field;
-    }
+    $change = get_post_meta((int) get_the_ID(), OPTELYA_EVENT_RECIPIENT_CHANGE_META, true);
 
-    $field['choices'] = [];
-
-    foreach (optelya_event_recipients() as $recipient) {
-        $field['choices'][$recipient['email']] = $recipient['name'] !== '' ? $recipient['name'] . ' — ' . $recipient['email'] : $recipient['email'];
+    if (is_array($change) && isset($change['who'], $change['time'], $change['before'])) {
+        $field['instructions'] .= ' ' . sprintf(
+            /* translators: 1: name, 2: date, 3: former address */
+            __('Dernier changement : %1$s, le %2$s (avant : %3$s).', 'optelya'),
+            (string) $change['who'],
+            wp_date(__('j/m/Y à H:i', 'optelya'), (int) $change['time']),
+            (string) $change['before'],
+        );
     }
 
     return $field;
 }
-add_filter('acf/load_field/key=field_optelya_event_recipient', 'optelya_event_recipient_choices');
+add_filter('acf/prepare_field/key=' . OPTELYA_EVENT_RECIPIENT_FIELD, 'optelya_event_recipient_history');
 
 /**
  * @return list<WP_Post>

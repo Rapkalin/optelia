@@ -389,11 +389,11 @@
         },
         {
             "key": "field_optelya_event_recipient",
-            "label": "Destinataire des inscriptions",
+            "label": "Adresse qui reçoit les inscriptions",
             "name": "recipient",
             "aria-label": "",
-            "type": "select",
-            "instructions": "Qui reçoit chaque inscription par e-mail. La liste se gère dans Contact → Configuration (éditeur et administrateur). Vide : le destinataire des demandes de contact.",
+            "type": "email",
+            "instructions": "Chaque inscription y part par e-mail. Pré-remplie avec l’adresse des demandes de contact ; vide : cette même adresse. Tout changement est signalé par e-mail à l’adresse des demandes de contact.",
             "required": 0,
             "conditional_logic": [
                 [
@@ -409,16 +409,10 @@
                 "class": "",
                 "id": ""
             },
-            "choices": {},
-            "default_value": false,
-            "return_format": "value",
-            "multiple": 0,
-            "allow_null": 1,
-            "ui": 0,
-            "ajax": 0,
+            "default_value": "",
             "placeholder": "",
-            "allow_custom": 0,
-            "search_placeholder": ""
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_optelya_event_access",
@@ -1184,5 +1178,5 @@
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
     "show_in_rest": 0,
-    "modified": 1797300000
+    "modified": 1797310000
 }

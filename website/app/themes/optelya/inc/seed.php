@@ -46,6 +46,7 @@ function optelya_seed(): array
     $log[] = optelya_seed_registration_settings();
     $log[] = optelya_seed_registration_mails();
     $log[] = optelya_seed_event_texts();
+    $log[] = optelya_seed_event_recipients();
     $log[] = optelya_seed_blocks();
     $log[] = optelya_seed_vendor_readers();
     $log[] = optelya_seed_system_pages();

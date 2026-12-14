@@ -130,3 +130,11 @@ it('leaves the cancellation to the person: not an action of the list', function 
     expect(OptelyaRegistrationStatus::settable())->toBe([OptelyaRegistrationStatus::Pending, OptelyaRegistrationStatus::Confirmed])
         ->and(OptelyaRegistrationStatus::of('cancelled'))->toBe(OptelyaRegistrationStatus::Cancelled);
 });
+
+it('lets each event type the address of its registrations, without a shared list', function (): void {
+    $group = static fn(string $name): array => json_decode((string) file_get_contents(OPTELYA_THEME_DIR . "acf-json/group_optelya_{$name}.json"), true)['fields'];
+    $recipient = array_values(array_filter($group('event'), static fn(array $field): bool => $field['name'] === 'recipient'))[0];
+
+    expect($recipient['type'])->toBe('email')
+        ->and(array_column($group('contact_settings'), 'name'))->toBe(['contact_recipient']);
+});

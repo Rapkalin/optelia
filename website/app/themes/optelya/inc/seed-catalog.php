@@ -22,6 +22,7 @@ const OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION = 'optelya_registration_mails_see
 const OPTELYA_VENDOR_READERS_SEEDED_OPTION = 'optelya_vendor_readers_seeded';
 const OPTELYA_SYSTEM_PAGES_SEEDED_OPTION = 'optelya_system_pages_seeded';
 const OPTELYA_EVENT_TEXTS_SEEDED_OPTION = 'optelya_event_texts_seeded';
+const OPTELYA_EVENT_RECIPIENTS_SEEDED_OPTION = 'optelya_event_recipients_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
 const OPTELYA_MOVED_SETTINGS = [
@@ -358,6 +359,42 @@ function optelya_seed_event_texts(): string
     update_option(OPTELYA_EVENT_TEXTS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Textes des fiches événement : %d champ(s) posé(s) sur %d événement(s), réglages communs retirés.', $filled, count($eventIds));
+}
+
+/**
+ * 4.1.0: the address of an event's registrations is typed on the event; the
+ * list of Contact → Configuration goes. An address chosen before but since
+ * removed from the list was ignored: it is cleared, so that nothing starts
+ * leaving for it.
+ */
+function optelya_seed_event_recipients(): string
+{
+    if (get_option(OPTELYA_EVENT_RECIPIENTS_SEEDED_OPTION)) {
+        return 'Adresses des inscriptions déjà posées sur cet environnement.';
+    }
+
+    global $wpdb;
+
+    $listed = array_column(optelya_seed_former_option('options_event_recipients', [['name' => '', 'email' => '']]), 'email');
+    $cleared = 0;
+
+    foreach (get_posts(['post_type' => OptelyaPostType::Event->value, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids']) as $eventId) {
+        $chosen = (string) get_post_meta((int) $eventId, 'recipient', true);
+
+        if ($chosen !== '' && ! in_array($chosen, $listed, true)) {
+            update_post_meta((int) $eventId, 'recipient', '');
+            $cleared++;
+        }
+    }
+
+    foreach (['options_', '_options_'] as $prefix) {
+        $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like($prefix . 'event_recipients') . '%'));
+    }
+
+    wp_cache_flush();
+    update_option(OPTELYA_EVENT_RECIPIENTS_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('Adresses des inscriptions : liste de Contact → Configuration retirée, %d adresse(s) hors liste effacée(s).', $cleared);
 }
 
 /**

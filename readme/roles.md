@@ -57,6 +57,10 @@ Contributeur : Tableau de bord | Médias | Pages | Profil | Réglages
 > il y choisirait qui reçoit les demandes, donc pourrait les détourner vers
 > sa propre adresse. Le destinataire était auparavant dans *Réglages →
 > Configuration*, ouvert à tous les rôles.
+>
+> Exception décidée le 14/12/2026 : l'adresse qui reçoit les **inscriptions**
+> d'un événement se saisit sur l'événement, donc par le contributeur ; chaque
+> changement est signalé au destinataire du contact (voir `contact.md`).
 
 Le catalogue reprend les capacités des **pages** (`capability_type: page`) :
 aucune capacité nouvelle, et un contributeur ne modifie que les fiches qu'il a

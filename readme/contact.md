@@ -146,12 +146,18 @@ protections et mêmes compteurs que le contact, traité par
 
 ### Destinataire des inscriptions
 
-Liste « Destinataires des inscriptions aux événements » (nom + adresse) dans
-**_Contact → Configuration_**, réservée aux administrateurs et éditeurs ; chaque
-événement **choisit dans cette liste** (champ « Destinataire des
-inscriptions »). Un contributeur choisit sans pouvoir saisir d'adresse : à
-l'envoi, une adresse absente de la liste est ignorée. Sans choix : le
-destinataire des demandes de contact.
+Champ « Adresse qui reçoit les inscriptions » **sur chaque événement**, saisi
+librement (décision du 14/12/2026, règle « tout par page » ; risque accepté :
+quiconque modifie l'événement peut envoyer ses inscriptions ailleurs). Une
+nouvelle fiche le reçoit pré-rempli avec le destinataire des demandes de
+contact ; vide ou invalide : ce même destinataire.
+
+**Garde-fou** : chaque changement d'adresse est gardé sur l'événement (qui,
+quand, adresse d'avant, affichés sous le champ) et signalé par e-mail au
+destinataire des demandes de contact. Jusqu'à la 4.0.0, l'adresse se
+choisissait dans une liste de *Contact → Configuration* ; la 4.1.0 l'a retirée
+et a effacé les adresses choisies puis sorties de la liste, qui étaient
+ignorées (`optelya_seed_event_recipients()`).
 
 ### Les inscrits : *Événements → Inscriptions*
 

@@ -476,8 +476,9 @@ function optelya_event_heading(OptelyaEventText $text, int $eventId, string $nam
 }
 
 /**
- * A new event starts with the texts of the page filled in (decided on
- * 14/12/2026: no shared text, every page written on its own).
+ * A new event starts with the texts of the page and the address of its
+ * registrations filled in (decided on 14/12/2026: nothing shared, every page
+ * written on its own).
  */
 function optelya_prefill_event_texts(int $postId, WP_Post $post, bool $update): void
 {
@@ -488,5 +489,8 @@ function optelya_prefill_event_texts(int $postId, WP_Post $post, bool $update): 
     foreach (optelya_event_text_defaults() as $name => $value) {
         update_field($name, $value, $postId);
     }
+
+    update_post_meta($postId, 'recipient', optelya_contact_recipient());
+    update_post_meta($postId, '_recipient', OPTELYA_EVENT_RECIPIENT_FIELD);
 }
 add_action('wp_insert_post', 'optelya_prefill_event_texts', 10, 3);

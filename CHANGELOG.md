@@ -10,6 +10,21 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 4.1.0
+
+### Modifié
+
+- **Inscription sur le site** : l'adresse qui reçoit les inscriptions se
+  saisit sur chaque événement, pré-remplie avec l'adresse des demandes de
+  contact. Chaque changement est signalé par e-mail à cette adresse et affiché
+  sous le champ (qui, quand, adresse d'avant).
+
+### Retiré
+
+- La liste « Destinataires des inscriptions aux événements » de *Contact →
+  Configuration*. Une adresse choisie puis sortie de la liste, jusqu'ici
+  ignorée, est effacée.
+
 ## 4.0.0
 
 Version majeure : la saisie change. Un texte n'est plus commun à plusieurs

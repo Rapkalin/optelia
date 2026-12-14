@@ -150,8 +150,10 @@ deux requêtes simultanées peuvent perdre une entrée — voir
 
 Aucun service tiers, aucun cookie. Champ piège, délai minimal signé, 5 envois
 par heure et par visiteur, validation serveur, en-têtes d'e-mail non
-injectables. Destinataire dans *Configuration*, modifiable par tous les rôles
-(risque accepté). Aucune demande conservée, seulement des compteurs — voir
+injectables. Destinataire du contact dans *Contact → Configuration* (éditeur et
+administrateur) ; destinataire des inscriptions saisi sur chaque événement,
+modifiable par qui modifie l'événement (risque accepté le 14/12/2026 ; chaque
+changement est signalé par e-mail au destinataire du contact). Aucune demande conservée, seulement des compteurs — voir
 [`contact.md`](contact.md).
 
 ## 9. CI
