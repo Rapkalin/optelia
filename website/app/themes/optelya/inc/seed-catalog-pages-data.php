@@ -171,19 +171,6 @@ function optelya_seed_event_settings_data(): array
             'lead' => 'Webinaires, journées techniques et formations, année par année.',
             'primary_link' => ['title' => 'Voir les prochains événements', 'url' => '{home}' . OptelyaPostType::Event->slug() . '/', 'target' => ''],
         ],
-        OptelyaCatalogSetting::EventSchedule->value => ['title' => 'Programme jour par jour', 'intro' => 'Heures de Paris. Accueil 15 minutes avant le début.'],
-        OptelyaCatalogSetting::EventRegistration->value => ['title' => 'Réservez votre place', 'intro' => 'Laissez vos coordonnées : Optelya vous confirme votre place par e-mail.'],
-        OptelyaCatalogSetting::EventExternal->value => ['title' => 'Inscription', 'intro' => 'Cet événement est organisé par {nom} : l’inscription se fait sur son site.'],
-        OptelyaCatalogSetting::EventClosed->value => [
-            'title' => 'Les inscriptions sont closes.',
-            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
-        ],
-        OptelyaCatalogSetting::EventEnded->value => [
-            'title' => 'Cet événement est terminé.',
-            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
-        ],
-        OptelyaCatalogSetting::EventOthers->value => ['title' => 'Les autres événements', 'intro' => ''],
-        OptelyaCatalogSetting::EventContactTitle->value => 'Une autre date vous conviendrait ? Parlons-en.',
     ];
 }
 
@@ -217,19 +204,14 @@ function optelya_seed_system_pages_data(): array
 }
 
 /**
- * Texts of the registration on the site, until 3.5.0: still the same on a
- * site, they become optelya_seed_registration_settings_data()'s.
+ * Text of the registration e-mail until 3.5.0: still the same on a site, it
+ * becomes optelya_seed_registration_settings_data()'s.
  *
  * @return array<string, mixed>
  */
 function optelya_seed_registration_texts_3_4(): array
 {
     return [
-        OptelyaCatalogSetting::RegistrationSteps->value => [
-            ['text' => 'Vous demandez votre place : un e-mail confirme la réception.'],
-            ['text' => 'Optelya vous confirme votre place par e-mail.'],
-        ],
-        OptelyaCatalogSetting::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
         OptelyaCatalogSetting::RegistrationMailBody->value => "Bonjour {participant},
 
 Nous avons bien reçu votre demande d’inscription à « {événement} », le {date}.
@@ -241,8 +223,8 @@ L’équipe Optelya",
 }
 
 /**
- * Texts of the registration on the site (event page, e-mails, page of the
- * personal link), mockup G12. The data rules were decided on 12/12/2026:
+ * Texts of the registration on the site (e-mails, page of the personal
+ * link), mockup G12. The data rules were decided on 12/12/2026:
  * kept three months after the event, the person says whether Optelya may
  * contact them again. To be read again by Optelya.
  *
@@ -253,21 +235,6 @@ function optelya_seed_registration_settings_data(): array
     $cancelLine = 'Annuler mon inscription ou ne plus recevoir nos invitations : {annulation}';
 
     return [
-        OptelyaCatalogSetting::EventFull->value => [
-            'title' => 'Cet événement est complet.',
-            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
-        ],
-        OptelyaCatalogSetting::RegistrationSteps->value => [
-            ['text' => 'Vous demandez votre place : un e-mail confirme la réception.'],
-            ['text' => 'Optelya vous confirme votre place par e-mail.'],
-            ['text' => 'Un rappel vous est envoyé deux jours avant.'],
-        ],
-        OptelyaCatalogSetting::RegistrationConsent->value => 'J’accepte qu’Optelya me recontacte, par exemple pour ses prochains événements',
-        OptelyaCatalogSetting::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation et un rappel. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment, depuis le lien de chaque e-mail. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
-        OptelyaCatalogSetting::EventReceived->value => [
-            'title' => 'Votre demande d’inscription est bien reçue.',
-            'intro' => 'Un e-mail vient de vous la confirmer. Optelya vous confirmera votre place par e-mail.',
-        ],
         OptelyaCatalogSetting::RegistrationMailSubject->value => 'Demande reçue – {événement}',
         OptelyaCatalogSetting::RegistrationMailBody->value => "Bonjour {participant},
 
@@ -327,6 +294,46 @@ L’équipe Optelya",
         OptelyaCatalogSetting::CancelInvalid->value => [
             'title' => 'Ce lien ne mène plus à une inscription.',
             'intro' => 'Elle a peut-être déjà été annulée, ou effacée trois mois après l’événement. Pour toute question, écrivez-nous.',
+        ],
+    ];
+}
+
+/**
+ * Texts of a new event page (mockup G12), written on each event since 4.0.0:
+ * the start of every new event, and of the events of a site seeded before.
+ *
+ * @return array<string, mixed>
+ */
+function optelya_event_text_defaults(): array
+{
+    return [
+        OptelyaEventText::Schedule->value => ['title' => 'Programme jour par jour', 'intro' => 'Heures de Paris. Accueil 15 minutes avant le début.'],
+        OptelyaEventText::Registration->value => ['title' => 'Réservez votre place', 'intro' => 'Laissez vos coordonnées : Optelya vous confirme votre place par e-mail.'],
+        OptelyaEventText::External->value => ['title' => 'Inscription', 'intro' => 'Cet événement est organisé par {nom} : l’inscription se fait sur son site.'],
+        OptelyaEventText::Closed->value => [
+            'title' => 'Les inscriptions sont closes.',
+            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
+        ],
+        OptelyaEventText::Ended->value => [
+            'title' => 'Cet événement est terminé.',
+            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
+        ],
+        OptelyaEventText::Others->value => ['title' => 'Les autres événements', 'intro' => ''],
+        OptelyaEventText::ContactTitle->value => 'Une autre date vous conviendrait ? Parlons-en.',
+        OptelyaEventText::Full->value => [
+            'title' => 'Cet événement est complet.',
+            'intro' => 'Laissez votre demande à un expert : nous vous préviendrons de la prochaine session.',
+        ],
+        OptelyaEventText::RegistrationSteps->value => [
+            ['text' => 'Vous demandez votre place : un e-mail confirme la réception.'],
+            ['text' => 'Optelya vous confirme votre place par e-mail.'],
+            ['text' => 'Un rappel vous est envoyé deux jours avant.'],
+        ],
+        OptelyaEventText::RegistrationConsent->value => 'J’accepte qu’Optelya me recontacte, par exemple pour ses prochains événements',
+        OptelyaEventText::RegistrationNotice->value => 'Vos données sont destinées à Optelya, pour gérer votre inscription et vous envoyer sa confirmation et un rappel. Elles sont effacées trois mois après l’événement. Si vous cochez la case, Optelya pourra vous recontacter ; vous pourrez le refuser à tout moment, depuis le lien de chaque e-mail. Vous pouvez accéder à vos données, les corriger ou les faire effacer en écrivant à Optelya : voir notre politique de confidentialité.',
+        OptelyaEventText::Received->value => [
+            'title' => 'Votre demande d’inscription est bien reçue.',
+            'intro' => 'Un e-mail vient de vous la confirmer. Optelya vous confirmera votre place par e-mail.',
         ],
     ];
 }

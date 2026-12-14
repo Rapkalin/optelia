@@ -66,25 +66,9 @@ enum OptelyaCatalogSetting: string
     case EventsContactTitle = 'events_contact_title';
     case AllEventsHead = 'all_events_head';
 
-    // Event page (G12).
-    case EventSchedule = 'event_schedule';
-    case EventRegistration = 'event_registration';
-    case EventExternal = 'event_external';
-    case EventClosed = 'event_closed';
-    case EventFull = 'event_full';
-    case EventEnded = 'event_ended';
-    case EventOthers = 'event_others';
-    case EventContactTitle = 'event_contact_title';
-
-    // Registration on the site (event page and e-mail).
-    case RegistrationSteps = 'registration_steps';
-    case RegistrationConsent = 'registration_consent';
-    case RegistrationNotice = 'registration_notice';
-    case EventReceived = 'event_received';
+    // E-mails to the registered (OptelyaRegistrationMail).
     case RegistrationMailSubject = 'registration_mail_subject';
     case RegistrationMailBody = 'registration_mail_body';
-
-    // E-mails to the registered (OptelyaRegistrationMail).
     case ConfirmedMailSubject = 'confirmed_mail_subject';
     case ConfirmedMailBody = 'confirmed_mail_body';
     case ReminderMailSubject = 'reminder_mail_subject';

@@ -21,6 +21,7 @@ const OPTELYA_REGISTRATION_SETTINGS_SEEDED_OPTION = 'optelya_registration_settin
 const OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION = 'optelya_registration_mails_seeded';
 const OPTELYA_VENDOR_READERS_SEEDED_OPTION = 'optelya_vendor_readers_seeded';
 const OPTELYA_SYSTEM_PAGES_SEEDED_OPTION = 'optelya_system_pages_seeded';
+const OPTELYA_EVENT_TEXTS_SEEDED_OPTION = 'optelya_event_texts_seeded';
 
 /** Settings of the vendor page until 2.2.0, now shared with the solution page. */
 const OPTELYA_MOVED_SETTINGS = [
@@ -307,6 +308,85 @@ function optelya_seed_registration_mails(): string
     update_option(OPTELYA_REGISTRATION_MAILS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('E-mails et annulation des inscriptions : %d réglage(s) posé(s), %d texte(s) de la 3.4.0 mis à jour.', $filled, $updated);
+}
+
+/**
+ * 4.0.0: the texts of the event page leave Événements → Réglages for each
+ * event. Every event gets what the settings said (the start texts where they
+ * were empty), never over what it has; then the settings are deleted.
+ */
+function optelya_seed_event_texts(): string
+{
+    if (get_option(OPTELYA_EVENT_TEXTS_SEEDED_OPTION)) {
+        return 'Textes des fiches événement déjà posés sur cet environnement.';
+    }
+
+    if (! function_exists('update_field')) {
+        return 'ACF absent : textes des fiches événement non posés, ils seront rejoués.';
+    }
+
+    global $wpdb;
+
+    $shared = [];
+
+    foreach (optelya_event_text_defaults() as $name => $default) {
+        $setting = optelya_seed_former_option('options_' . $name, $default);
+        $shared[$name] = optelya_seed_is_empty($setting) ? $default : $setting;
+    }
+
+    $eventIds = get_posts([
+        'post_type' => OptelyaPostType::Event->value,
+        'post_status' => ['publish', 'future', 'draft', 'pending', 'private'],
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+    ]);
+    $filled = 0;
+
+    foreach ($eventIds as $eventId) {
+        foreach ($shared as $name => $value) {
+            $filled += (int) optelya_seed_fill($name, $value, (int) $eventId);
+        }
+    }
+
+    foreach (array_keys($shared) as $name) {
+        foreach (['options_', '_options_'] as $prefix) {
+            $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like($prefix . $name) . '%'));
+        }
+    }
+
+    wp_cache_flush();
+    update_option(OPTELYA_EVENT_TEXTS_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('Textes des fiches événement : %d champ(s) posé(s) sur %d événement(s), réglages communs retirés.', $filled, count($eventIds));
+}
+
+/**
+ * A setting whose field is gone from the settings, read from its options in
+ * the shape of $like: ACF no longer knows its field. Rows, a group (title,
+ * intro…) or a text.
+ */
+function optelya_seed_former_option(string $option, mixed $like): mixed
+{
+    if (! is_array($like)) {
+        return (string) get_option($option, '');
+    }
+
+    if (array_is_list($like)) {
+        $row = (array) ($like[0] ?? []);
+
+        return array_map(
+            static fn(int $index): array => optelya_seed_former_option("{$option}_{$index}", $row),
+            range(0, max(-1, (int) get_option($option, 0) - 1)),
+        );
+    }
+
+    $group = [];
+
+    foreach ($like as $key => $value) {
+        $group[$key] = optelya_seed_former_option("{$option}_{$key}", $value);
+    }
+
+    return $group;
 }
 
 function optelya_seed_unix_lines(mixed $value): mixed

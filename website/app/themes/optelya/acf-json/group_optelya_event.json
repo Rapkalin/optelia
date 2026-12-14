@@ -771,6 +771,387 @@
             "min": "",
             "max": "",
             "button_label": "Ajouter un bloc"
+        },
+        {
+            "key": "field_optelya_event_texts",
+            "label": "Textes de la page",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 0,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_event_text_about",
+            "label": "Propres à cet événement",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les titres et messages de cette page. Ils sont pré-remplis à la création : adaptez-les à l’événement. Seuls ceux du mode d’inscription choisi s’affichent.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_event_text_event_schedule",
+            "label": "Programme jour par jour",
+            "name": "event_schedule",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Quand l’événement dure plusieurs jours.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_registration",
+            "label": "Inscription sur le site Optelya",
+            "name": "event_registration",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Au-dessus du formulaire, après les places restantes et la date limite.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_registration_steps",
+            "label": "Étapes",
+            "name": "registration_steps",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "À côté du formulaire, numérotées automatiquement.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_optelya_event_text_registration_step_text",
+            "button_label": "Ajouter une étape",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_optelya_event_text_registration_step_text",
+                    "label": "Étape",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_optelya_event_settings_registration_steps"
+                }
+            ]
+        },
+        {
+            "key": "field_optelya_event_text_registration_consent",
+            "label": "Case « être recontacté »",
+            "name": "registration_consent",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Facultative, jamais cochée d’avance. La réponse figure dans l’e-mail d’inscription et dans la liste des inscrits. Vide : pas de case.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_optelya_event_text_registration_notice",
+            "label": "Mention sous le formulaire",
+            "name": "registration_notice",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Obligatoire au sens du RGPD : à quoi servent les données, qui les reçoit, combien de temps elles sont gardées (trois mois après l’événement, effacement automatique), comment exercer ses droits.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 6,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_optelya_event_text_event_received",
+            "label": "Demande reçue",
+            "name": "event_received",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "À la place du formulaire, après l’envoi.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_full",
+            "label": "Événement complet",
+            "name": "event_full",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Quand il n’y a plus de place. Suivi du bouton vers un expert.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_closed",
+            "label": "Inscriptions closes",
+            "name": "event_closed",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Une fois la date limite passée. Suivi du bouton vers un expert.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "site"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_external",
+            "label": "Inscription chez l’organisateur",
+            "name": "event_external",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "« {nom} » est remplacé par l’organisateur.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_optelya_event_registration",
+                        "operator": "==",
+                        "value": "external"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_ended",
+            "label": "Événement terminé",
+            "name": "event_ended",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Une fois le dernier jour passé. Suivi du bouton vers un expert.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_others",
+            "label": "Section des autres événements",
+            "name": "event_others",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "En bas de page, s’il y a d’autres événements.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_event_text_event_contact_title",
+            "label": "Titre du bloc contact",
+            "name": "event_contact_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Quand on ne peut plus s’inscrire. Introduction, étapes et mention viennent de la section contact de l’accueil.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 80,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -803,5 +1184,5 @@
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
     "show_in_rest": 0,
-    "modified": 1797102213
+    "modified": 1797300000
 }

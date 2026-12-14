@@ -24,6 +24,7 @@ require_once __DIR__ . '/inc/enums/OptelyaTaxonomy.php';
 require_once __DIR__ . '/inc/enums/OptelyaCatalog.php';
 require_once __DIR__ . '/inc/enums/OptelyaEventState.php';
 require_once __DIR__ . '/inc/enums/OptelyaEvent.php';
+require_once __DIR__ . '/inc/enums/OptelyaEventText.php';
 require_once __DIR__ . '/inc/enums/OptelyaRegistration.php';
 require_once __DIR__ . '/inc/enums/OptelyaRegistrationStatus.php';
 require_once __DIR__ . '/inc/enums/OptelyaRegistrationMail.php';

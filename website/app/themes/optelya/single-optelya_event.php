@@ -5,8 +5,7 @@
  * event on several days, the blocks in the order chosen in the admin
  * (layouts/event/), then how to register — the site's form (inc/registrations.php),
  * the organiser's site, or a request once registration is over or full — and
- * the next events. The
- * section titles are written once in Événements → Réglages.
+ * the next events. Every title and message is written on the event.
  *
  * @package optelya
  */
@@ -25,11 +24,7 @@ $registers = $state === OptelyaEventState::Open;
 $external = $state === OptelyaEventState::External ? optelya_event_external_link($event) : null;
 $others = optelya_other_events($eventId);
 $schedule = optelya_event_schedule($event);
-$closed = optelya_heading(match ($state) {
-    OptelyaEventState::Ended => OptelyaCatalogSetting::EventEnded,
-    OptelyaEventState::Full => OptelyaCatalogSetting::EventFull,
-    default => OptelyaCatalogSetting::EventClosed,
-});
+$closed = optelya_event_heading(OptelyaEventText::closed($state), $eventId);
 // Back from a registration: its acknowledgement replaces the form, even if it took the last place.
 $received = optelya_contact_state()['outcome'] === OptelyaContactOutcome::Registered;
 // The closing contact block too: after taking the last place, one #expert, one status.
@@ -60,7 +55,7 @@ $primary = match (true) {
     </section>
 
     <?php if ($schedule !== []) : ?>
-        <?php $scheduleHeading = optelya_heading(OptelyaCatalogSetting::EventSchedule); ?>
+        <?php $scheduleHeading = optelya_event_heading(OptelyaEventText::Schedule, $eventId); ?>
         <section class="<?php echo esc_attr($sectionClass()); ?>">
             <div class="section__inner">
                 <?php get_template_part('components/section-heading', null, $scheduleHeading); ?>
@@ -76,7 +71,7 @@ $primary = match (true) {
     ]); ?>
 
     <?php if ($received) : ?>
-        <?php $receivedHeading = optelya_heading(OptelyaCatalogSetting::EventReceived); ?>
+        <?php $receivedHeading = optelya_event_heading(OptelyaEventText::Received, $eventId); ?>
         <section id="<?php echo esc_attr(OptelyaSection::Contact->value); ?>" class="<?php echo esc_attr($sectionClass()); ?>">
             <div class="section__inner" id="<?php echo esc_attr(OptelyaContactForm::STATUS_ANCHOR); ?>" tabindex="-1" role="status">
                 <?php get_template_part('components/empty-state', null, ['title' => $receivedHeading['title'], 'text' => $receivedHeading['intro']]); ?>
@@ -89,19 +84,19 @@ $primary = match (true) {
             </div>
         </section>
     <?php elseif ($registers) : ?>
-        <?php $registration = optelya_heading(OptelyaCatalogSetting::EventRegistration); ?>
+        <?php $registration = optelya_event_heading(OptelyaEventText::Registration, $eventId); ?>
         <?php get_template_part('components/contact-block', null, [
             'form' => OptelyaForm::Registration,
             'title' => $registration['title'],
             'lead' => trim(optelya_event_availability($event) . ' ' . $registration['intro']),
-            'steps' => optelya_registration_steps(),
-            'notice' => optelya_catalog_text(OptelyaCatalogSetting::RegistrationNotice),
-            'consent' => optelya_catalog_text(OptelyaCatalogSetting::RegistrationConsent),
+            'steps' => optelya_registration_steps($eventId),
+            'notice' => optelya_event_text(OptelyaEventText::RegistrationNotice, $eventId),
+            'consent' => optelya_event_text(OptelyaEventText::RegistrationConsent, $eventId),
         ]); ?>
     <?php elseif ($external !== null) : ?>
         <section class="<?php echo esc_attr($sectionClass()); ?>">
             <div class="section__inner">
-                <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::EventExternal, optelya_event_organizer($event))); ?>
+                <?php get_template_part('components/section-heading', null, optelya_event_heading(OptelyaEventText::External, $eventId, optelya_event_organizer($event))); ?>
                 <p><?php get_template_part('components/link', null, ['link' => $external, 'class' => 'button button--large']); ?></p>
             </div>
         </section>
@@ -120,7 +115,7 @@ $primary = match (true) {
         <section class="<?php echo esc_attr($sectionClass()); ?>">
             <div class="section__inner">
                 <div class="section__header">
-                    <?php get_template_part('components/section-heading', null, optelya_heading(OptelyaCatalogSetting::EventOthers)); ?>
+                    <?php get_template_part('components/section-heading', null, optelya_event_heading(OptelyaEventText::Others, $eventId)); ?>
                     <?php get_template_part('components/link', null, [
                         'link' => ['label' => __('Tous les événements', 'optelya'), 'url' => optelya_list_url(OptelyaPostType::Event), 'target' => ''],
                         'class' => 'text-link',
@@ -132,7 +127,7 @@ $primary = match (true) {
     <?php endif; ?>
 
     <?php if ($asksExpert) : ?>
-        <?php get_template_part('components/contact-block', null, optelya_contact_args(optelya_catalog_text(OptelyaCatalogSetting::EventContactTitle), '')); ?>
+        <?php get_template_part('components/contact-block', null, optelya_contact_args(optelya_event_text(OptelyaEventText::ContactTitle, $eventId), '')); ?>
     <?php endif; ?>
 </main>
 

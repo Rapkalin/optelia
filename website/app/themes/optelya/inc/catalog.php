@@ -728,7 +728,18 @@ function optelya_catalog_text_for(OptelyaCatalogSetting $setting, string $name, 
  */
 function optelya_heading(OptelyaCatalogSetting $setting, string $name = '', string $vendor = ''): array
 {
-    $heading = (array) optelya_catalog_option($setting);
+    return optelya_heading_of(optelya_catalog_option($setting), $name, $vendor);
+}
+
+/**
+ * Title and intro of a section from its stored value (part « titre de
+ * section »), « {nom} » and « {éditeur} » replaced.
+ *
+ * @return array{title: string, intro: string}
+ */
+function optelya_heading_of(mixed $value, string $name = '', string $vendor = ''): array
+{
+    $heading = (array) $value;
 
     return [
         'title' => OptelyaCatalog::withName(optelya_text($heading['title'] ?? ''), $name, $vendor),

@@ -10,6 +10,23 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 4.0.0
+
+Version majeure : la saisie change. Un texte n'est plus commun à plusieurs
+fiches, chaque page se saisit sur elle-même.
+
+### Modifié
+
+- **Fiche événement** : ses titres et messages (programme, inscription,
+  étapes, case « être recontacté », mention RGPD, demande reçue, complet,
+  inscriptions closes, inscription chez l'organisateur, événement terminé,
+  autres événements, titre du bloc contact) se saisissent sur chaque
+  événement, dans « Textes de la page » en bas de la fiche. Une nouvelle fiche
+  arrive pré-remplie ; chaque fiche existante a reçu les textes des réglages.
+- **Événements → Réglages** : les onglets « Fiche événement » et « Inscription
+  sur le site » disparaissent. Restent l'agenda, tous les événements, les
+  e-mails et la page d'annulation.
+
 ## 3.7.0
 
 ### Ajouté

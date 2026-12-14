@@ -456,3 +456,37 @@ function optelya_other_events(int $eventId): array
 {
     return array_slice(array_values(array_filter(optelya_upcoming_events(), static fn(array $event): bool => $event['id'] !== $eventId)), 0, OPTELYA_ROW_OF_CARDS);
 }
+
+/**
+ * A text of the event page, written on the event.
+ */
+function optelya_event_text(OptelyaEventText $text, int $eventId): string
+{
+    return optelya_text(optelya_field($text->value, $eventId));
+}
+
+/**
+ * Title and intro of a section of the event page, written on the event.
+ *
+ * @return array{title: string, intro: string}
+ */
+function optelya_event_heading(OptelyaEventText $text, int $eventId, string $name = ''): array
+{
+    return optelya_heading_of(optelya_field($text->value, $eventId), $name);
+}
+
+/**
+ * A new event starts with the texts of the page filled in (decided on
+ * 14/12/2026: no shared text, every page written on its own).
+ */
+function optelya_prefill_event_texts(int $postId, WP_Post $post, bool $update): void
+{
+    if ($update || $post->post_type !== OptelyaPostType::Event->value || ! function_exists('update_field')) {
+        return;
+    }
+
+    foreach (optelya_event_text_defaults() as $name => $value) {
+        update_field($name, $value, $postId);
+    }
+}
+add_action('wp_insert_post', 'optelya_prefill_event_texts', 10, 3);

@@ -405,11 +405,11 @@ function optelya_send_registration_mail(OptelyaRegistrationMail $mail, string $t
  *
  * @return list<string>
  */
-function optelya_registration_steps(): array
+function optelya_registration_steps(int $eventId): array
 {
     return array_values(array_filter(array_map(
         static fn(array $step): string => optelya_text($step['text'] ?? ''),
-        optelya_rows(optelya_catalog_option(OptelyaCatalogSetting::RegistrationSteps)),
+        optelya_rows(optelya_field(OptelyaEventText::RegistrationSteps->value, $eventId)),
     )));
 }
 

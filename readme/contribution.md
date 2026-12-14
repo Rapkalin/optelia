@@ -143,7 +143,7 @@ saisit **une fois**, dans le menu du type :
 | --- | --- |
 | **Solutions → Réglages** | *Fiches solution et éditeur* (titre par défaut de « Ce qu'Optelya ajoute », sections des études et de la démonstration) · *Fiche solution* (lien vers les preuves, titres des sections bénéfices, autres solutions et détails techniques, libellé des industries, lien vers la fiche produit, titre du bloc contact par défaut) · *Liste des solutions* (en-tête, bandeau d'aide, libellé du filtre, section de toutes les solutions, section des éditeurs, titre du bloc contact) · *Fiche éditeur* (lien vers les outils, section des outils, titre du bloc contact par défaut) |
 | **Industries → Réglages** | *Liste des industries* (en-tête, section des secteurs, bandeau, titre du bloc contact) · *Fiche industrie* (liens de l'en-tête, titres des sections, titre du bloc contact par défaut) |
-| **Événements → Réglages** | *Agenda* (en-tête, sections « à venir » et « passés », message sans événement, bouton vers tous les événements, titre du bloc contact) · *Tous les événements* (en-tête) · *Fiche événement* (programme jour par jour, inscription sur le site, inscription chez l'organisateur, inscriptions closes, complet, événement terminé, autres événements, titre du bloc contact) · *Inscription sur le site* (étapes, case « être recontacté », mention RGPD, message « demande reçue ») · *E-mails* (« demande reçue », « place confirmée », rappel, « inscription annulée », pied commun) · *Annulation* (page du lien personnel : en-tête, deux cases, messages « c'est fait » et lien sans effet) |
+| **Événements → Réglages** | *Agenda* (en-tête, sections « à venir » et « passés », message sans événement, bouton vers tous les événements, titre du bloc contact) · *Tous les événements* (en-tête) · *E-mails* (« demande reçue », « place confirmée », rappel, « inscription annulée », pied commun) · *Annulation* (page du lien personnel : en-tête, deux cases, messages « c'est fait » et lien sans effet) |
 
 Dans un texte commun, **« {nom} »** est remplacé par le nom de la fiche :
 « {nom} en situation » devient « Sigmetrix en situation » ; **« {éditeur} »**,
@@ -159,6 +159,27 @@ vidéo d'une fiche sont des **composants de champs** définis une seule fois
 servent. Changer un libellé ou une consigne dans le composant le change sur
 tous les écrans. Le visuel et la vidéo de l'éditeur et de l'industrie
 reprennent les noms de champs de la solution.
+
+### Une fiche se saisit sur elle-même (4.0.0)
+
+**Règle décidée le 14/12/2026 : pas de texte commun à plusieurs fiches.** Tout
+ce qu'une page affiche se saisit sur cette page. Seuls les e-mails des inscrits
+et la page d'annulation (le lien personnel de chaque e-mail) restent communs,
+dans *Événements → Réglages*.
+
+- **Fiche événement** : ses titres et messages (programme, inscription, étapes,
+  case « être recontacté », mention RGPD, demande reçue, complet, inscriptions
+  closes, inscription chez l'organisateur, événement terminé, autres
+  événements, titre du bloc contact) sont dans l'accordéon **« Textes de la
+  page »**, en bas de la fiche. Seuls ceux du mode d'inscription choisi
+  s'affichent.
+- **Pré-remplis** : une nouvelle fiche arrive avec les textes de départ
+  (`optelya_event_text_defaults()`, `inc/seed-catalog-pages-data.php`), à
+  adapter. Champs : `OptelyaEventText`, testés par
+  `tests/Unit/EventTextTest.php`.
+- **Migration** : au déploiement de la 4.0.0, chaque fiche existante a reçu ce
+  que disaient les réglages, puis ces réglages ont été supprimés
+  (`optelya_seed_event_texts()`, une fois par environnement).
 
 ### Une fiche : un en-tête fixe, puis des blocs (3.0.0)
 
