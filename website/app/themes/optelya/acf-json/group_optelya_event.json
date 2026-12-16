@@ -17,7 +17,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 40,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -37,7 +37,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 160,
+            "maxlength": "",
             "rows": 2,
             "placeholder": "",
             "new_lines": ""
@@ -184,7 +184,7 @@
                         "id": ""
                     },
                     "default_value": "",
-                    "maxlength": 120,
+                    "maxlength": "",
                     "placeholder": "",
                     "prepend": "",
                     "append": ""
@@ -206,7 +206,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 40,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -226,7 +226,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 120,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -326,7 +326,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 60,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -1914,5 +1914,5 @@
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
     "show_in_rest": 0,
-    "modified": 1797422000
+    "modified": 1797500000
 }

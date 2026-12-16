@@ -140,7 +140,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 60,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -550,5 +550,5 @@
     "active": true,
     "description": "Textes de la page de la liste « Événements », saisis sur sa page (5.0.0).",
     "show_in_rest": 0,
-    "modified": 1797400000
+    "modified": 1797500000
 }

@@ -36,7 +36,7 @@
             "name": "promise",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Une à deux phrases sous le nom du logiciel : à quoi il sert, pour qui. 160 caractères au plus.",
+            "instructions": "Une à deux phrases sous le nom du logiciel : à quoi il sert, pour qui. Sert aussi de description pour les moteurs de recherche (160 caractères conseillés pour y paraître en entier).",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -45,7 +45,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 160,
+            "maxlength": "",
             "rows": 2,
             "placeholder": "",
             "new_lines": ""
@@ -56,7 +56,7 @@
             "name": "card_text",
             "aria-label": "",
             "type": "text",
-            "instructions": "Une phrase sur la carte de la solution : liste des solutions, autres solutions de l'éditeur. 90 caractères au plus.",
+            "instructions": "Une phrase sur la carte de la solution : liste des solutions, autres solutions de l'éditeur.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -65,7 +65,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 90,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -266,7 +266,7 @@
                                         "id": ""
                                     },
                                     "default_value": "",
-                                    "maxlength": 400,
+                                    "maxlength": "",
                                     "rows": 4,
                                     "placeholder": "",
                                     "new_lines": ""
@@ -1076,5 +1076,5 @@
     "active": true,
     "description": "Page d'un logiciel (gabarit G4b).",
     "show_in_rest": 0,
-    "modified": 1797422000
+    "modified": 1797500000
 }

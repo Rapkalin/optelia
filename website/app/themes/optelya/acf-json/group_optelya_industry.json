@@ -17,7 +17,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 90,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -37,7 +37,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 160,
+            "maxlength": "",
             "rows": 2,
             "placeholder": "",
             "new_lines": ""
@@ -119,7 +119,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 90,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""
@@ -292,7 +292,7 @@
                                         "id": ""
                                     },
                                     "default_value": "",
-                                    "maxlength": 140,
+                                    "maxlength": "",
                                     "rows": 2,
                                     "placeholder": "",
                                     "new_lines": ""
@@ -868,5 +868,5 @@
     "active": true,
     "description": "Secteur (fiche G5, carte de la liste G2).",
     "show_in_rest": 0,
-    "modified": 1797422000
+    "modified": 1797500000
 }

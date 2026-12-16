@@ -909,7 +909,7 @@
                                         "id": ""
                                     },
                                     "default_value": "",
-                                    "maxlength": 80,
+                                    "maxlength": "",
                                     "placeholder": "",
                                     "prepend": "",
                                     "append": "",
@@ -1005,5 +1005,5 @@
     "active": true,
     "description": "Sections de la page d’accueil. Le contenu de l’éditeur est masqué : tout se saisit ici.",
     "show_in_rest": 0,
-    "modified": 1797400000
+    "modified": 1797500000
 }

@@ -57,7 +57,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 160,
+            "maxlength": "",
             "rows": 2,
             "placeholder": "",
             "new_lines": ""

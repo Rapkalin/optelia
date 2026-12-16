@@ -127,22 +127,20 @@ function optelya_test_block_field(OptelyaPostType $type, string $layout, string 
     return $fields[0] ?? [];
 }
 
-it('lets a solution page show as many benefits as written, or none, with room to write them', function () {
+it('lets a solution page show as many benefits as written, or none', function () {
     $benefits = optelya_test_block_field(OptelyaPostType::Solution, 'benefits', 'benefits');
-    $lengths = array_column($benefits['sub_fields'], 'maxlength', 'name');
 
     expect($benefits['type'])->toBe('repeater')
         ->and((int) $benefits['min'])->toBe(0)
-        ->and((int) $benefits['max'])->toBe(0)
-        ->and($lengths['text'])->toBeGreaterThanOrEqual(400);
+        ->and((int) $benefits['max'])->toBe(0);
 });
 
-it('never limits the length of a title', function () {
+it('never limits the length of a text', function () {
     $limited = [];
-    $titles = 0;
-    $walk = static function (array $node) use (&$walk, &$limited, &$titles): void {
-        if (isset($node['key'], $node['type']) && str_ends_with((string) ($node['name'] ?? ''), 'title')) {
-            $titles++;
+    $texts = 0;
+    $walk = static function (array $node) use (&$walk, &$limited, &$texts): void {
+        if (isset($node['key']) && in_array($node['type'] ?? '', ['text', 'textarea'], true)) {
+            $texts++;
             $limited = ($node['maxlength'] ?? '') === '' ? $limited : [...$limited, $node['key']];
         }
 
@@ -153,7 +151,7 @@ it('never limits the length of a title', function () {
         $walk(json_decode((string) file_get_contents((string) $file), true));
     }
 
-    expect($titles)->toBeGreaterThan(0)
+    expect($texts)->toBeGreaterThan(0)
         ->and($limited)->toBe([]);
 });
 

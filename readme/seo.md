@@ -12,7 +12,7 @@ GEO (moteurs de réponse IA) du 08/11/2026 : corrections du code en 0.25.0.
 | Champ | Où il sort | Conseil |
 | --- | --- | --- |
 | Titre pour les moteurs de recherche (accueil) | `<title>` de l'accueil, onglet, `og:title` | 50 à 60 caractères, avec les mots que les clients cherchent. Vide : le nom du site |
-| Description pour les moteurs de recherche | `<meta name="description">` et `og:description` **de l'accueil**, description de l'organisation dans les données structurées | 160 caractères au plus. Vide : l'accroche. Une fiche solution prend sa **promesse** ; son titre est « Produit – Éditeur – Optelya ». Les autres pages n'ont pas de description tant que leur type n'en prévoit pas : mieux vaut rien que celle de l'accueil répétée |
+| Description pour les moteurs de recherche | `<meta name="description">` et `og:description` **de l'accueil**, description de l'organisation dans les données structurées | 160 caractères conseillés, sans limite à la saisie. Vide : l'accroche. Une fiche solution prend sa **promesse** ; son titre est « Produit – Éditeur – Optelya ». Les autres pages n'ont pas de description tant que leur type n'en prévoit pas : mieux vaut rien que celle de l'accueil répétée |
 | Image de partage | `og:image` (aperçu LinkedIn, Teams, messageries) | Recadrée automatiquement en **1200 × 630 px** (format `optelya-share`) : garder l'essentiel au centre. Texte alternatif renseigné dans la médiathèque. Une fiche solution montre son **visuel** à la place, s'il en a un. Vide : aperçu sans image |
 | Profils de l'entreprise | `sameAs` des données structurées | Une adresse par ligne (LinkedIn, YouTube…). Dit aux moteurs et aux assistants IA qui est l'entreprise ; rien ne s'affiche |
 | Logo de l'en-tête | `logo` des données structurées | — |
@@ -23,7 +23,7 @@ page sauf l'accueil, boîte « Référencement et partage »* (3.0.0) :
 | Champ | Où il sort | Vide |
 | --- | --- | --- |
 | Titre | `<title>`, `og:title`, nom de la page dans les données structurées. Repris **tel quel**, sans « – Optelya » ajouté. 50 à 60 caractères conseillés, sans limite à la saisie : au-delà, Google coupe le titre | Titre automatique : « Optimus – Noesis Solutions – Optelya », « Sigmetrix : CETOL 6σ, EZtol… » |
-| Description | `<meta name="description">`, `og:description`. 160 caractères au plus | Promesse (solution), texte d'introduction (industrie), positionnement (éditeur) ; rien sur une page |
+| Description | `<meta name="description">`, `og:description`. 160 caractères conseillés, sans limite à la saisie | Promesse (solution), texte d'introduction (industrie), positionnement (éditeur) ; rien sur une page |
 | Image | `og:image`, recadrée en 1200 × 630 px | Visuel de la fiche, sinon l'image de partage du site |
 
 Deux solutions se distinguent donc déjà au partage par leur nom, leur promesse

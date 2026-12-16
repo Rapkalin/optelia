@@ -8,7 +8,7 @@
             "name": "share_title",
             "aria-label": "",
             "type": "text",
-            "instructions": "Titre dans Google et dans l’aperçu d’un lien partagé (LinkedIn, Teams, messageries). 50 à 60 caractères. Vide : le titre automatique de la page, ex. « Optimus – Noesis Solutions – Optelya ».",
+            "instructions": "Titre dans Google et dans l’aperçu d’un lien partagé (LinkedIn, Teams, messageries). 50 à 60 caractères conseillés : au-delà, Google le coupe. Vide : le titre automatique de la page, ex. « Optimus – Noesis Solutions – Optelya ».",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -28,7 +28,7 @@
             "name": "share_description",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Texte sous le titre, dans Google et dans l’aperçu. 160 caractères au plus. Vide : la promesse d’une solution, l’introduction d’une industrie, le positionnement d’un éditeur.",
+            "instructions": "Texte sous le titre, dans Google et dans l’aperçu. 160 caractères conseillés : au-delà, Google coupe le texte. Vide : la promesse d’une solution, l’introduction d’une industrie, le positionnement d’un éditeur.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -37,7 +37,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 160,
+            "maxlength": "",
             "rows": 3,
             "placeholder": "",
             "new_lines": ""

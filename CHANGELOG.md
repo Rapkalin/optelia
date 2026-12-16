@@ -10,6 +10,16 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.0.2
+
+### Modifié
+
+- **Plus aucune limite de caractères à la saisie**, sur aucun champ : promesse,
+  phrase de carte et bénéfices d'une solution, accroche, introduction et enjeux
+  d'une industrie, textes d'un événement, introductions des listes, descriptions
+  pour les moteurs de recherche. Pour ces dernières, 160 caractères restent
+  conseillés : au-delà, Google coupe le texte.
+
 ## 5.0.1
 
 ### Modifié

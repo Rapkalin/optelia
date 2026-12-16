@@ -8,7 +8,7 @@
             "name": "tagline",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Sous le nom de l’éditeur, et texte de sa carte dans la liste des solutions. Sert aussi de description pour les moteurs de recherche (160 caractères au plus pour y paraître en entier).",
+            "instructions": "Sous le nom de l’éditeur, et texte de sa carte dans la liste des solutions. Sert aussi de description pour les moteurs de recherche (160 caractères conseillés pour y paraître en entier).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -647,5 +647,5 @@
     "active": true,
     "description": "Éditeur d’un logiciel (fiche pôle G4, carte de la liste des solutions).",
     "show_in_rest": 0,
-    "modified": 1797400000
+    "modified": 1797500000
 }

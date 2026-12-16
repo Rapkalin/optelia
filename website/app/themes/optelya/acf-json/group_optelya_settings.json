@@ -98,7 +98,7 @@
             "label": "Titre pour les moteurs de recherche (accueil)",
             "name": "seo_title",
             "type": "text",
-            "instructions": "Le titre bleu affiché par Google et dans l’onglet du navigateur : 50 à 60 caractères, avec les mots que vos clients cherchent. Vide : le nom du site.",
+            "instructions": "Le titre bleu affiché par Google et dans l’onglet du navigateur : 50 à 60 caractères conseillés, avec les mots que vos clients cherchent. Vide : le nom du site.",
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
@@ -111,7 +111,7 @@
             "name": "meta_description",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Le texte affiché sous le titre du site dans Google : une ou deux phrases, 160 caractères au plus. Vide : l’accroche ci-dessus est utilisée.",
+            "instructions": "Le texte affiché sous le titre du site dans Google : une ou deux phrases, 160 caractères conseillés : au-delà, Google coupe le texte. Vide : l’accroche ci-dessus est utilisée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -120,7 +120,7 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 160,
+            "maxlength": "",
             "placeholder": "",
             "rows": 2,
             "new_lines": ""
