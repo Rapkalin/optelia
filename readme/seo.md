@@ -22,7 +22,7 @@ page sauf l'accueil, boîte « Référencement et partage »* (3.0.0) :
 
 | Champ | Où il sort | Vide |
 | --- | --- | --- |
-| Titre | `<title>`, `og:title`, nom de la page dans les données structurées. Repris **tel quel**, sans « – Optelya » ajouté. 50 à 60 caractères (70 au plus) | Titre automatique : « Optimus – Noesis Solutions – Optelya », « Sigmetrix : CETOL 6σ, EZtol… » |
+| Titre | `<title>`, `og:title`, nom de la page dans les données structurées. Repris **tel quel**, sans « – Optelya » ajouté. 50 à 60 caractères conseillés, sans limite à la saisie : au-delà, Google coupe le titre | Titre automatique : « Optimus – Noesis Solutions – Optelya », « Sigmetrix : CETOL 6σ, EZtol… » |
 | Description | `<meta name="description">`, `og:description`. 160 caractères au plus | Promesse (solution), texte d'introduction (industrie), positionnement (éditeur) ; rien sur une page |
 | Image | `og:image`, recadrée en 1200 × 630 px | Visuel de la fiche, sinon l'image de partage du site |
 

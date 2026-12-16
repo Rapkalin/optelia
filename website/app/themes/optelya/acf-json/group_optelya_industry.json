@@ -272,7 +272,7 @@
                                         "id": ""
                                     },
                                     "default_value": "",
-                                    "maxlength": 60,
+                                    "maxlength": "",
                                     "placeholder": "",
                                     "prepend": "",
                                     "append": ""
@@ -868,5 +868,5 @@
     "active": true,
     "description": "Secteur (fiche G5, carte de la liste G2).",
     "show_in_rest": 0,
-    "modified": 1797400000
+    "modified": 1797422000
 }

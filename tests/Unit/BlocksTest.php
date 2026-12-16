@@ -134,8 +134,27 @@ it('lets a solution page show as many benefits as written, or none, with room to
     expect($benefits['type'])->toBe('repeater')
         ->and((int) $benefits['min'])->toBe(0)
         ->and((int) $benefits['max'])->toBe(0)
-        ->and($lengths['title'])->toBeGreaterThanOrEqual(80)
         ->and($lengths['text'])->toBeGreaterThanOrEqual(400);
+});
+
+it('never limits the length of a title', function () {
+    $limited = [];
+    $titles = 0;
+    $walk = static function (array $node) use (&$walk, &$limited, &$titles): void {
+        if (isset($node['key'], $node['type']) && str_ends_with((string) ($node['name'] ?? ''), 'title')) {
+            $titles++;
+            $limited = ($node['maxlength'] ?? '') === '' ? $limited : [...$limited, $node['key']];
+        }
+
+        array_map($walk, array_filter($node, 'is_array'));
+    };
+
+    foreach ((array) glob(OPTELYA_THEME_DIR . 'acf-json/*.json') as $file) {
+        $walk(json_decode((string) file_get_contents((string) $file), true));
+    }
+
+    expect($titles)->toBeGreaterThan(0)
+        ->and($limited)->toBe([]);
 });
 
 it('lets each sector page choose its other studies, as many as wanted', function () {

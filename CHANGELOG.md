@@ -10,6 +10,15 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.0.1
+
+### Modifié
+
+- **Champs « Titre »** : plus aucune limite de caractères à la saisie (bénéfices
+  d'une solution, enjeux d'une industrie, blocs et vidéos d'un événement, titres
+  pour les moteurs de recherche). Pour ces derniers, 50 à 60 caractères restent
+  conseillés : au-delà, Google coupe le titre.
+
 ## 5.0.0
 
 Version majeure : la contribution change d'écran. Tout ce qu'une page affiche

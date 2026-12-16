@@ -100,7 +100,7 @@
             "type": "text",
             "instructions": "Le titre bleu affiché par Google et dans l’onglet du navigateur : 50 à 60 caractères, avec les mots que vos clients cherchent. Vide : le nom du site.",
             "default_value": "",
-            "maxlength": 70,
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
             "append": ""

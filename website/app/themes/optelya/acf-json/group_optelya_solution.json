@@ -246,7 +246,7 @@
                                         "id": ""
                                     },
                                     "default_value": "",
-                                    "maxlength": 80,
+                                    "maxlength": "",
                                     "placeholder": "",
                                     "prepend": "",
                                     "append": ""
@@ -1076,5 +1076,5 @@
     "active": true,
     "description": "Page d'un logiciel (gabarit G4b).",
     "show_in_rest": 0,
-    "modified": 1797400000
+    "modified": 1797422000
 }
