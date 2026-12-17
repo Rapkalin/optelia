@@ -56,6 +56,15 @@ enum OptelyaPageText: string
     case IndustryStudies = 'industry_studies';
     case IndustryContactTitle = 'industry_contact_title';
 
+    // Study page.
+    case StudyStory = 'study_story';
+    case StudyInsight = 'study_insight';
+    case StudyDetails = 'study_details';
+    case StudyDocumentHelp = 'study_document_help';
+    case StudyDocumentLabel = 'study_document_label';
+    case StudyOthers = 'study_others';
+    case StudyContactTitle = 'study_contact_title';
+
     // Agenda and all events.
     case EventsHead = 'events_head';
     case EventsUpcoming = 'events_upcoming';
@@ -104,12 +113,21 @@ enum OptelyaPageText: string
                 $at('studies', 'heading', self::IndustryStudies),
                 $at('contact', 'contact', self::IndustryContactTitle),
             ],
+            OptelyaPostType::Study => [
+                $at('story', 'heading', self::StudyStory),
+                $at('insight', 'heading', self::StudyInsight),
+                $at('details', 'heading', self::StudyDetails),
+                $at('document', 'help_text', self::StudyDocumentHelp),
+                $at('document', 'pdf_label', self::StudyDocumentLabel),
+                $at('others', 'heading', self::StudyOthers),
+                $at('contact', 'contact', self::StudyContactTitle),
+            ],
             default => [],
         };
     }
 
     /**
-     * The texts of the solution, vendor and industry pages.
+     * The texts of the solution, vendor, industry and study pages.
      *
      * @return list<self>
      */
@@ -117,7 +135,7 @@ enum OptelyaPageText: string
     {
         $texts = [];
 
-        foreach ([OptelyaPostType::Solution, OptelyaPostType::Vendor, OptelyaPostType::Industry] as $type) {
+        foreach ([OptelyaPostType::Solution, OptelyaPostType::Vendor, OptelyaPostType::Industry, OptelyaPostType::Study] as $type) {
             $texts = [...$texts, ...array_column(self::targets($type), 'text')];
         }
 

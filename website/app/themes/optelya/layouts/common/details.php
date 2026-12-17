@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Technical details as disclosures, with the product sheet; nothing without
- * a detail.
+ * Technical details as disclosures, with a solution's product sheet; nothing
+ * without a detail.
  *
  * @package optelya
  */
@@ -24,10 +24,9 @@ $sectionClass = $context['section_class'];
             <div class="section__header">
                 <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
                 <?php if ($datasheetId > 0) : ?>
-                    <?php $datasheetPath = (string) get_attached_file($datasheetId); ?>
                     <?php get_template_part('components/link', null, ['link' => [
                         /* translators: 1: link text, 2: file size */
-                        'label' => sprintf(__('%1$s (PDF, %2$s)', 'optelya'), OptelyaCatalog::withName(optelya_text($context['block']['datasheet_label'] ?? ''), $context['name']), is_file($datasheetPath) ? size_format((int) filesize($datasheetPath)) : ''),
+                        'label' => sprintf(__('%1$s (PDF, %2$s)', 'optelya'), OptelyaCatalog::withName(optelya_text($context['block']['datasheet_label'] ?? ''), $context['name']), optelya_file_size($datasheetId)),
                         'url' => (string) wp_get_attachment_url($datasheetId),
                         'target' => '',
                     ], 'class' => 'text-link']); ?>

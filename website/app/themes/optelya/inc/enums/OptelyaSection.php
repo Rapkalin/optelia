@@ -28,6 +28,7 @@ enum OptelyaSection: string
     case Tools = 'outils';
     case Studies = 'etudes';
     case Applications = 'applications';
+    case Document = 'pdf';
     case OtherSolutions = 'autres-solutions';
 
     /**

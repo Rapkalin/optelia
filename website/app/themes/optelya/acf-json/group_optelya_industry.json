@@ -8,7 +8,7 @@
             "name": "claim",
             "aria-label": "",
             "type": "text",
-            "instructions": "Sous le nom du secteur (le titre de la page).",
+            "instructions": "Sous le nom de l’industrie (le titre de la page).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -48,7 +48,7 @@
             "name": "studies_link",
             "aria-label": "",
             "type": "text",
-            "instructions": "Lien secondaire de l’en-tête, quand le secteur a des études.",
+            "instructions": "Lien secondaire de l’en-tête, quand l’industrie a des études.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -68,7 +68,7 @@
             "name": "near_link",
             "aria-label": "",
             "type": "text",
-            "instructions": "Le même lien, tant que le secteur n’a pas d’étude.",
+            "instructions": "Le même lien, tant que l’industrie n’a pas d’étude.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -110,7 +110,7 @@
             "name": "card_text",
             "aria-label": "",
             "type": "text",
-            "instructions": "Texte de la carte du secteur dans la liste des industries.",
+            "instructions": "Texte de la carte de l’industrie dans la liste des industries.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -178,7 +178,7 @@
             "name": "summary",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Texte de référence du secteur, non affiché.",
+            "instructions": "Texte de référence de l’industrie, non affiché.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -241,7 +241,7 @@
                             "name": "answers",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Une carte par enjeu du secteur.",
+                            "instructions": "Une carte par enjeu de l’industrie.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -365,7 +365,7 @@
                 {
                     "key": "layout_optelya_industry_figures",
                     "name": "figures",
-                    "label": "Chiffres du secteur",
+                    "label": "Chiffres de l’industrie",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -404,7 +404,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "message": "Ce bloc se remplit seul : les études chiffrées du secteur, 3 au plus. Il n’apparaît pas sans étude chiffrée.",
+                            "message": "Ce bloc se remplit seul : les études chiffrées de l’industrie, 3 au plus. Il n’apparaît pas sans étude chiffrée.",
                             "new_lines": "wpautop",
                             "esc_html": 0
                         }
@@ -454,17 +454,17 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "message": "Sans choix ci-dessous, ce bloc se remplit seul : les autres études du secteur, 3 au plus. Tant que le secteur n’a aucune étude publiée, il montre à la place le titre, le texte et les cas proches ci-dessous.",
+                            "message": "Sans choix ci-dessous, ce bloc se remplit seul : les autres études de l’industrie, 3 au plus. Tant que l’industrie n’a aucune étude publiée, il montre à la place le titre, le texte et les cas proches ci-dessous.",
                             "new_lines": "wpautop",
                             "esc_html": 0
                         },
                         {
                             "key": "field_optelya_industry_other_studies",
-                            "label": "Autres études du secteur",
+                            "label": "Autres études de l’industrie",
                             "name": "other_studies",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Les études montrées dans ce bloc, dans cet ordre. Vide : choisies automatiquement parmi celles du secteur.",
+                            "instructions": "Les études montrées dans ce bloc, dans cet ordre. Vide : choisies automatiquement parmi celles de l’industrie.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -495,7 +495,7 @@
                             "name": "no_study_title",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Affiché tant qu’aucune étude publiée n’est rattachée au secteur.",
+                            "instructions": "Affiché tant qu’aucune étude publiée n’est rattachée à l’industrie.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -535,7 +535,7 @@
                             "name": "near_studies",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Montrés tant que le secteur n’a pas d’étude.",
+                            "instructions": "Montrés tant que l’industrie n’a pas d’étude.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -737,7 +737,7 @@
                 },
                 {
                     "key": "field_optelya_industry_label_view",
-                    "label": "Lien d’une carte de solution ou de secteur",
+                    "label": "Lien d’une carte de solution ou d’industrie",
                     "name": "view",
                     "aria-label": "",
                     "type": "text",
@@ -866,7 +866,7 @@
         "send-trackbacks"
     ],
     "active": true,
-    "description": "Secteur (fiche G5, carte de la liste G2).",
+    "description": "Industrie (fiche G5, carte de la liste G2).",
     "show_in_rest": 0,
-    "modified": 1797500000
+    "modified": 1797700000
 }

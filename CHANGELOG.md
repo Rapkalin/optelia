@@ -10,6 +10,26 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.2.0
+
+### Ajouté
+
+- **Page d'une étude de cas** (gabarit G6) : en-tête avec l'industrie et le
+  téléchargement direct du PDF, informations clés (logiciel, industrie, source,
+  document), puis des blocs à ordonner : *Problème, solution, résultat* · *Le
+  regard d'Optelya* (texte et signature obligatoires) · *Détails techniques* ·
+  *Étude complète (PDF)* · *À lire aussi* · *Contact*. Un bloc vide ne s'affiche
+  pas. « Prévisualiser » montre désormais la page.
+- Les cartes d'études du site mènent à leur page (« Lire l'étude »).
+- Les études existantes reçoivent leurs blocs et leurs textes de départ au
+  déploiement. **Une étude déjà publiée est visible dès cette version**, dans le
+  plan du site aussi.
+
+### Modifié
+
+- **Administration** : « Secteur » devient « Industrie » dans les champs et
+  leurs consignes, comme le menu.
+
 ## 5.1.0
 
 ### Ajouté

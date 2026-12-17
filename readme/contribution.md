@@ -141,7 +141,7 @@ Cinq types de contenu, liés entre eux par des **relations** (on choisit un
 | **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, bénéfices (facultatifs, autant que voulu), vidéo, études de preuve **ou** applications + industries, détails techniques, fiche PDF, bloc contact, libellés |
 | **Éditeur** | `/editeurs/<nom>/` | positionnement (sous son nom, texte de sa carte), ancienneté (« développe ses logiciels depuis 1996 »), visuel, introduction du tableau des outils, vidéo, bloc contact, libellés |
 | **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; **autres études du secteur** (choisies, sinon automatiques) ; sans étude : titre, texte et cas proches ; vidéo ; bloc contact ; libellés |
-| **Étude de cas** | `/etudes-de-cas/` | fiche minimale : chiffre, libellé, source, solutions liées, PDF |
+| **Étude de cas** | `/etudes-de-cas/<nom>/` | résumé (sous le titre, sur les cartes), chiffre clé et ce qu'il mesure, client, source, solutions et industrie liées (publiées), PDF en téléchargement direct, visuel ; puis ses blocs, libellés (5.2.0) |
 | **Événement** | `/evenements/<nom>/` | type (webinaire, formation…), introduction, éditeur, **étiquettes**, **jours** (une ligne par journée : date, début, fin, programme du jour), lieu et précision, visuel, inscription (sur le site **ou** lien chez l'organisateur), date limite, **nombre de places**, **adresse qui reçoit les inscriptions** (saisie libre, pré-remplie) et **lien de connexion ou adresse précise**, envoyé aux seuls inscrits confirmés (inscription sur le site) ; puis ses blocs |
 
 La taxonomie **Étiquettes** (*Événements → Étiquettes* : « Gratuit », « En
@@ -262,7 +262,8 @@ Comme l'accueil, une fiche se saisit dans **un seul formulaire, sans onglets** :
 | --- | --- |
 | Solution | Bénéfices · Démonstration · Preuves (applications et industries ; les études viennent du champ fixe) · Autres solutions de l'éditeur · Ce qu'Optelya ajoute · Détails techniques · Contact |
 | Éditeur | Outils · Études chiffrées · Démonstration · Ce qu'Optelya ajoute · Contact |
-| Industrie | Vos enjeux, nos réponses · Chiffres du secteur · Études et vidéo · Contact |
+| Industrie | Vos enjeux, nos réponses · Chiffres de l'industrie · Études et vidéo · Contact |
+| Étude de cas | Problème, solution, résultat · Le regard d'Optelya · Détails techniques · Étude complète (PDF) · À lire aussi · Contact |
 | Événement | Aucun au départ, au choix : Texte · Image et texte · Vidéos (une ou deux) · Carrousel d'images — **chacun peut revenir plusieurs fois** |
 
 - **Chaque bloc ne figure qu'une fois** : certains portent l'ancre que vise un
@@ -290,7 +291,7 @@ nombre de places est atteint.
 *Tous les événements* (`/evenements/tous/`) les classe par année
 (`?annee=2025`) ; une année sans événement répond « page introuvable ».
 
-**Les prochains types de contenu suivent la même règle** (étude…) :
+**Les prochains types de contenu suivent la même règle** (service…) :
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à
 blocs](#ajouter-un-type-à-blocs).
 
@@ -313,7 +314,7 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
   solutions d'un enjeu viennent du même éditeur ;
 - sur une **fiche industrie** : ses chiffres (études chiffrées du secteur, 3 au
   plus), puis ses autres études : celles choisies dans le bloc « Études et
-  vidéo » (champ *Autres études du secteur*, dans l'ordre, sans limite),
+  vidéo » (champ *Autres études de l'industrie*, dans l'ordre, sans limite),
   sinon les études non chiffrées du secteur (3 au plus) ; sans étude publiée ni
   étude choisie, l'état « pas encore d'étude » et les cas proches choisis ;
 - sur une **fiche événement** et ses cartes : la pastille de l'éditeur mène à
@@ -321,7 +322,11 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
   (son titre porte le lien, étendu à toute la carte) ;
 - sur une **fiche éditeur** : le tableau de ses outils (ses solutions publiées,
   avec leur phrase de carte) et ses chiffres (études de ses logiciels) ;
-- une carte d'étude ne mène à l'étude qu'une fois la page étude construite (G6) ;
+- sur une **étude de cas** : « À lire aussi » montre les études choisies dans le
+  bloc, sinon 3 études, de la même industrie d'abord, puis des mêmes solutions
+  (`OptelyaCatalog::closestStudies()`). « Le regard d'Optelya » est obligatoire
+  et signé (décision 15) : sans texte, le bloc ne s'affiche pas. Le client n'est
+  affiché que sur les cartes chiffrées ;
 
 - le fil d'Ariane (Accueil › Solutions › éditeur › produit) — une étape dont la
   page n'est pas encore construite s'affiche sans lien ;
@@ -350,7 +355,7 @@ Gabarits : `single-optelya_solution.php`, `single-optelya_industry.php`,
 `single-optelya_vendor.php`, `archive-optelya_solution.php` (`/solutions/`) et
 `archive-optelya_industry.php` (`/industries/`). Pas de liste des éditeurs :
 `/editeurs/` répond 404 ; on les atteint par la liste des solutions et les
-fiches. La bibliothèque et la page des études ne sont pas encore faites (G3, G6).
+fiches. La bibliothèque des études n'est pas encore faite (G3).
 
 ## Le contenu initial
 

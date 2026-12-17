@@ -141,7 +141,7 @@
             "name": "proofs",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "3 études au plus, de secteurs différents de préférence, avec un chiffre clé : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel.",
+            "instructions": "3 études au plus, d’industries différentes de préférence, avec un chiffre clé : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -925,7 +925,7 @@
                 },
                 {
                     "key": "field_optelya_solution_label_view",
-                    "label": "Lien d’une carte de solution ou de secteur",
+                    "label": "Lien d’une carte de solution ou d’industrie",
                     "name": "view",
                     "aria-label": "",
                     "type": "text",
@@ -1076,5 +1076,5 @@
     "active": true,
     "description": "Page d'un logiciel (gabarit G4b).",
     "show_in_rest": 0,
-    "modified": 1797500000
+    "modified": 1797700000
 }

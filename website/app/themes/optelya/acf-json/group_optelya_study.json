@@ -8,7 +8,7 @@
             "name": "summary",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "",
+            "instructions": "Sous le titre de la page et sur les cartes. Sert aussi de description pour les moteurs de recherche (160 caractères conseillés pour y paraître en entier).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -108,7 +108,7 @@
             "name": "solutions",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "",
+            "instructions": "Seules les solutions publiées sont proposées.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -135,11 +135,11 @@
         },
         {
             "key": "field_optelya_study_industry",
-            "label": "Secteur",
+            "label": "Industrie",
             "name": "industry",
             "aria-label": "",
             "type": "post_object",
-            "instructions": "",
+            "instructions": "Au-dessus du titre et dans les informations clés. Seules les industries publiées sont proposées.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -167,7 +167,7 @@
             "name": "pdf",
             "aria-label": "",
             "type": "file",
-            "instructions": "",
+            "instructions": "Téléchargé directement, sans formulaire. Vide : aucun lien de téléchargement sur la page.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -180,6 +180,725 @@
             "min_size": "",
             "max_size": "",
             "mime_types": "pdf"
+        },
+        {
+            "key": "field_optelya_study_visual",
+            "label": "Visuel",
+            "name": "visual_part",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_visual"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_optelya_study_sections",
+            "label": "Blocs de la page",
+            "name": "sections",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "Glissez un bloc pour changer sa place sur la page. Chaque bloc ne figure qu’une fois ; un bloc retiré disparaît de la page. Le fond des blocs alterne seul, selon leur position.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Ajouter un bloc",
+            "layouts": [
+                {
+                    "key": "layout_optelya_study_story",
+                    "name": "story",
+                    "label": "Problème, solution, résultat",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_study_story_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
+                        {
+                            "key": "field_optelya_study_problem",
+                            "label": "Le problème",
+                            "name": "problem",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_optelya_study_solution",
+                            "label": "La solution",
+                            "name": "solution",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_optelya_study_result_text",
+                            "label": "Le résultat",
+                            "name": "result_text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Sous le chiffre clé et ce qu’il mesure, saisis en haut de la fiche.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_study_insight",
+                    "name": "insight",
+                    "label": "Le regard d’Optelya",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_study_insight_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
+                        {
+                            "key": "field_optelya_study_insight_quote",
+                            "label": "Le regard",
+                            "name": "quote",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Ce qu’un expert d’Optelya retient de cette étude. Les guillemets s’ajoutent seuls.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_optelya_study_insight_author",
+                            "label": "Signature",
+                            "name": "author",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Nom et fonction de l’expert, ex. « Prénom Nom, ingénieur calcul ».",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_study_details",
+                    "name": "details",
+                    "label": "Détails techniques",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_study_details_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
+                        {
+                            "key": "field_optelya_study_details",
+                            "label": "Dépliants",
+                            "name": "details",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Vide : la zone n'apparaît pas.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Ajouter",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_optelya_study_details_title",
+                                    "label": "Titre",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": ""
+                                },
+                                {
+                                    "key": "field_optelya_study_details_text",
+                                    "label": "Texte",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "rows": 4,
+                                    "placeholder": "",
+                                    "new_lines": ""
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_study_document",
+                    "name": "document",
+                    "label": "Étude complète (PDF)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_study_document_message",
+                            "label": "Contenu automatique",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Le lien vers un expert et le PDF saisi en haut de la fiche se placent seuls. Sans PDF, seul le lien vers un expert s’affiche.",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_optelya_study_document_help",
+                            "label": "Phrase avant le lien vers un expert",
+                            "name": "help_text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_optelya_study_document_label",
+                            "label": "Phrase avant le PDF",
+                            "name": "pdf_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_study_others",
+                    "name": "others",
+                    "label": "À lire aussi",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_study_others_heading",
+                            "label": "Titre de la section",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_heading"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        },
+                        {
+                            "key": "field_optelya_study_other_studies",
+                            "label": "Études à lire aussi",
+                            "name": "other_studies",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Dans cet ordre. Vide : 3 études choisies seules, celles de la même industrie d’abord, puis celles des mêmes solutions.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "optelya_study"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search"
+                            ],
+                            "return_format": "id",
+                            "min": "",
+                            "max": "",
+                            "elements": "",
+                            "bidirectional": 0,
+                            "bidirectional_target": []
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                },
+                {
+                    "key": "layout_optelya_study_contact",
+                    "name": "contact",
+                    "label": "Contact",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_optelya_study_contact",
+                            "label": "Bloc contact",
+                            "name": "contact",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_optelya_part_contact"
+                            ],
+                            "display": "group",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 1
+                        }
+                    ],
+                    "min": "",
+                    "max": "1"
+                }
+            ]
+        },
+        {
+            "key": "field_optelya_study_labels_accordion",
+            "label": "Libellés",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_study_labels_about",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les mots des boutons, des liens et des faits clés de cette page. Un libellé vidé reprend celui affiché en gris. Entre accolades, ce que le site remplace : {taille} le poids du PDF.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_study_labels",
+            "label": "",
+            "name": "labels",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_optelya_study_label_study_read",
+                    "label": "Lien d’une carte d’étude",
+                    "name": "study_read",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire l’étude",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_fact_solutions",
+                    "label": "Faits clés : solutions",
+                    "name": "fact_solutions",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Logiciel",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_fact_industry",
+                    "label": "Faits clés : industrie",
+                    "name": "fact_industry",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Industrie",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_fact_source",
+                    "label": "Faits clés : source",
+                    "name": "fact_source",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Source",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_fact_document",
+                    "label": "Faits clés : PDF",
+                    "name": "fact_document",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Document",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_study_pdf",
+                    "label": "Lien de téléchargement du PDF",
+                    "name": "study_pdf",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Télécharger l’étude (PDF, {taille})",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_story_problem",
+                    "label": "Titre de la carte du problème",
+                    "name": "story_problem",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Le problème",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_story_solution",
+                    "label": "Titre de la carte de la solution",
+                    "name": "story_solution",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "La solution",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_story_result",
+                    "label": "Titre de la carte du résultat",
+                    "name": "story_result",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Le résultat",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_study_label_all_studies",
+                    "label": "Lien vers toutes les études (dès que leur liste existe)",
+                    "name": "all_studies",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Toutes les études",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
         }
     ],
     "location": [
@@ -210,7 +929,7 @@
         "send-trackbacks"
     ],
     "active": true,
-    "description": "Fiche minimale, utilisée par les preuves (gabarit G6 complet à venir).",
+    "description": "Étude de cas (fiche G6, cartes et preuves).",
     "show_in_rest": 0,
-    "modified": 1797330000
+    "modified": 1797700000
 }

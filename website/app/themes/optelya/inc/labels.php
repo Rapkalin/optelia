@@ -15,7 +15,7 @@ const OPTELYA_LABELS_SEEDED_OPTION = 'optelya_labels_seeded';
 
 /**
  * The page whose labels the current request shows: a solution, vendor,
- * industry or event, or the page of the list shown. 0 elsewhere (homepage,
+ * industry, study or event, or the page of the list shown. 0 elsewhere (homepage,
  * 404): the defaults.
  */
 function optelya_label_page_id(): int
@@ -93,7 +93,7 @@ function optelya_fill_labels(int $postId): int
 }
 
 /**
- * A new solution, vendor, industry or event arrives with its labels.
+ * A new solution, vendor, industry, study or event arrives with its labels.
  */
 function optelya_prefill_labels(int $postId, WP_Post $post, bool $update): void
 {

@@ -456,7 +456,7 @@
                 },
                 {
                     "key": "field_optelya_vendor_label_view",
-                    "label": "Lien d’une carte de solution ou de secteur",
+                    "label": "Lien d’une carte de solution ou d’industrie",
                     "name": "view",
                     "aria-label": "",
                     "type": "text",
@@ -647,5 +647,5 @@
     "active": true,
     "description": "Éditeur d’un logiciel (fiche pôle G4, carte de la liste des solutions).",
     "show_in_rest": 0,
-    "modified": 1797500000
+    "modified": 1797700000
 }

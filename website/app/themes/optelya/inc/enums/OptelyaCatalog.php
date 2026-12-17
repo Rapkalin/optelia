@@ -30,6 +30,24 @@ final class OptelyaCatalog
     }
 
     /**
+     * The studies closest to one: those of its industry first, then those of
+     * its solutions, each in catalogue order; never itself.
+     *
+     * @template TStudy of array{id: int, industry: int, solutions: list<int>}
+     * @param array<int, TStudy> $studies
+     * @param list<int>          $solutionIds
+     * @return list<TStudy>
+     */
+    public static function closestStudies(array $studies, int $studyId, int $industryId, array $solutionIds, int $limit): array
+    {
+        $others = array_filter($studies, static fn(array $study): bool => $study['id'] !== $studyId);
+        $sameIndustry = array_filter($others, static fn(array $study): bool => $industryId > 0 && $study['industry'] === $industryId);
+        $sameSolutions = array_filter($others, static fn(array $study): bool => array_intersect($study['solutions'], $solutionIds) !== []);
+
+        return array_slice(array_values($sameIndustry + $sameSolutions), 0, $limit);
+    }
+
+    /**
      * The proof line of a product card: the figure of its first figured study,
      * otherwise its number of studies when it says something (3 or more).
      *

@@ -44,7 +44,7 @@
         },
         {
             "key": "field_optelya_list_industries_choose",
-            "label": "Section des secteurs",
+            "label": "Section des industries",
             "name": "industries_choose",
             "aria-label": "",
             "type": "clone",
@@ -66,7 +66,7 @@
         },
         {
             "key": "field_optelya_list_industries_band",
-            "label": "Bandeau sous les secteurs",
+            "label": "Bandeau sous les industries",
             "name": "industries_band",
             "aria-label": "",
             "type": "clone",
@@ -162,7 +162,7 @@
             "sub_fields": [
                 {
                     "key": "field_optelya_list_industry_label_view",
-                    "label": "Lien d’une carte de solution ou de secteur",
+                    "label": "Lien d’une carte de solution ou d’industrie",
                     "name": "view",
                     "aria-label": "",
                     "type": "text",
@@ -212,5 +212,5 @@
     "active": true,
     "description": "Textes de la page de la liste « Industries », saisis sur sa page (5.0.0).",
     "show_in_rest": 0,
-    "modified": 1797400000
+    "modified": 1797700000
 }

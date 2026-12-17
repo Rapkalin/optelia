@@ -43,6 +43,7 @@ dataset('block types', [
     'solution' => [OptelyaPostType::Solution],
     'vendor' => [OptelyaPostType::Vendor],
     'industry' => [OptelyaPostType::Industry],
+    'study' => [OptelyaPostType::Study],
     'event' => [OptelyaPostType::Event],
 ]);
 
@@ -50,6 +51,7 @@ dataset('catalogue types', [
     'solution' => [OptelyaPostType::Solution],
     'vendor' => [OptelyaPostType::Vendor],
     'industry' => [OptelyaPostType::Industry],
+    'study' => [OptelyaPostType::Study],
 ]);
 
 it('gives each type a flexible content field named sections', function (OptelyaPostType $type) {
@@ -167,5 +169,11 @@ it('lets each sector page choose its other studies, as many as wanted', function
 it('names the products of a study « Solutions », as the menu does', function () {
     $fields = array_column(optelya_test_group('study')['fields'], 'label', 'name');
 
-    expect($fields['solutions'])->toBe('Solutions');
+    expect($fields['solutions'])->toBe('Solutions')
+        ->and($fields['industry'])->toBe('Industrie');
+});
+
+it('requires an Optelya view on a study to be written and signed', function () {
+    expect(optelya_test_block_field(OptelyaPostType::Study, 'insight', 'quote')['required'] ?? 0)->toBe(1)
+        ->and(optelya_test_block_field(OptelyaPostType::Study, 'insight', 'author')['required'] ?? 0)->toBe(1);
 });

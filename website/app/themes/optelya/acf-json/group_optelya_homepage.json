@@ -190,7 +190,7 @@
                 {
                     "key": "layout_optelya_issues",
                     "name": "issues",
-                    "label": "Enjeux et secteurs",
+                    "label": "Enjeux et industries",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -394,7 +394,7 @@
                         },
                         {
                             "key": "field_optelya_issues_sectors_label",
-                            "label": "Libellé des secteurs",
+                            "label": "Libellé des industries",
                             "name": "sectors_label",
                             "aria-label": "",
                             "type": "text",
@@ -414,11 +414,11 @@
                         },
                         {
                             "key": "field_optelya_issues_sectors",
-                            "label": "Secteurs",
+                            "label": "Industries",
                             "name": "sectors",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Une pastille par secteur.",
+                            "instructions": "Une pastille par industrie.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -431,12 +431,12 @@
                             "min": 0,
                             "max": 0,
                             "collapsed": "",
-                            "button_label": "Ajouter un secteur",
+                            "button_label": "Ajouter une industrie",
                             "rows_per_page": 20,
                             "sub_fields": [
                                 {
                                     "key": "field_optelya_issues_sector_link",
-                                    "label": "Secteur",
+                                    "label": "Industrie",
                                     "name": "link",
                                     "aria-label": "",
                                     "type": "link",
@@ -1005,5 +1005,5 @@
     "active": true,
     "description": "Sections de la page d’accueil. Le contenu de l’éditeur est masqué : tout se saisit ici.",
     "show_in_rest": 0,
-    "modified": 1797500000
+    "modified": 1797700000
 }

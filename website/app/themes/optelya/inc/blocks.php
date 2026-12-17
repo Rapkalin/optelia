@@ -24,7 +24,7 @@ const OPTELYA_BLOCKS_FIELD = 'sections';
  */
 function optelya_block_types(): array
 {
-    return [OptelyaPostType::Solution, OptelyaPostType::Vendor, OptelyaPostType::Industry];
+    return [OptelyaPostType::Solution, OptelyaPostType::Vendor, OptelyaPostType::Industry, OptelyaPostType::Study];
 }
 
 /**

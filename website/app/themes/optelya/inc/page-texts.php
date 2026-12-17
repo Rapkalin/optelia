@@ -15,6 +15,7 @@ if (! defined('ABSPATH')) {
 }
 
 const OPTELYA_PAGE_TEXTS_SEEDED_OPTION = 'optelya_page_texts_seeded';
+const OPTELYA_STUDIES_SEEDED_OPTION = 'optelya_studies_seeded';
 const OPTELYA_HEADING_PART = 'group_optelya_part_heading';
 const OPTELYA_CONTACT_PART = 'group_optelya_part_contact';
 
@@ -28,6 +29,7 @@ function optelya_page_text_defaults(): array
     return optelya_seed_page_headings_data()
         + optelya_seed_catalog_pages_data()['options']
         + optelya_seed_event_settings_data()
+        + optelya_seed_study_texts_data()
         + [OptelyaPageText::ReadersTitle->value => optelya_seed_catalog_data()['readers']['title']];
 }
 
@@ -167,25 +169,32 @@ function optelya_fill_page_texts(int $postId, OptelyaPostType $type, callable $v
 }
 
 /**
- * A new solution, vendor or industry page: every block of its type, in the
- * default order, and every text filled with its default.
+ * A page without blocks gets every block of its type, in the default order,
+ * and every text its default.
+ *
+ * @param array<string, mixed> $contact Intro, steps and notice of its contact block.
  */
-function optelya_prefill_page_texts(int $postId, WP_Post $post, bool $update): void
+function optelya_start_page(int $postId, OptelyaPostType $type, array $contact): void
 {
-    $type = OptelyaPostType::tryFrom($post->post_type);
-
-    if ($update || $type === null || OptelyaPageText::targets($type) === [] || ! function_exists('acf_get_value')) {
-        return;
-    }
-
     $sections = optelya_blocks_field($type);
 
     if ($sections !== null && ! metadata_exists('post', $postId, OPTELYA_BLOCKS_FIELD)) {
         acf_update_value(array_map(static fn(array $layout): array => ['acf_fc_layout' => $layout['name']], $sections['layouts'] ?? []), $postId, $sections);
     }
 
-    $contact = optelya_seed_contact_texts();
     optelya_fill_page_texts($postId, $type, static fn(array $target): mixed => optelya_page_text_value($target['text'], null, $contact));
+}
+
+/**
+ * A new solution, vendor, industry or study page starts filled.
+ */
+function optelya_prefill_page_texts(int $postId, WP_Post $post, bool $update): void
+{
+    $type = OptelyaPostType::tryFrom($post->post_type);
+
+    if (! $update && $type !== null && OptelyaPageText::targets($type) !== [] && function_exists('acf_get_value')) {
+        optelya_start_page($postId, $type, optelya_seed_contact_texts());
+    }
 }
 add_action('wp_insert_post', 'optelya_prefill_page_texts', 10, 3);
 
@@ -238,6 +247,34 @@ function optelya_seed_page_texts(): string
     update_option(OPTELYA_PAGE_TEXTS_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Textes des fiches posés sur chaque fiche (%d champs), réglages partagés supprimés.', $filled);
+}
+
+/**
+ * Migration to 5.2.0, once per environment: the studies written before their
+ * page existed (template G6) get its blocks, its texts, the contact block of
+ * the homepage and its labels.
+ */
+function optelya_seed_studies(): string
+{
+    if (get_option(OPTELYA_STUDIES_SEEDED_OPTION)) {
+        return 'Pages des études déjà posées sur cet environnement.';
+    }
+
+    if (! function_exists('acf_get_value')) {
+        return 'ACF absent : pages des études non posées, elles seront rejouées.';
+    }
+
+    $studyIds = optelya_seed_post_ids(OptelyaPostType::Study);
+    $contact = optelya_home_contact();
+
+    foreach ($studyIds as $studyId) {
+        optelya_start_page($studyId, OptelyaPostType::Study, $contact);
+        optelya_fill_labels($studyId);
+    }
+
+    update_option(OPTELYA_STUDIES_SEEDED_OPTION, optelya_site_version(), false);
+
+    return sprintf('Pages des études posées : %d.', count($studyIds));
 }
 
 /**

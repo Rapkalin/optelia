@@ -356,3 +356,21 @@ function optelya_event_text_defaults(): array
         ],
     ];
 }
+
+/**
+ * Default texts of a study page (template G6).
+ *
+ * @return array<string, array{title: string, intro: string}|string>
+ */
+function optelya_seed_study_texts_data(): array
+{
+    return [
+        OptelyaPageText::StudyStory->value => ['title' => 'Problème, solution, résultat', 'intro' => ''],
+        OptelyaPageText::StudyInsight->value => ['title' => 'Le regard d’Optelya', 'intro' => ''],
+        OptelyaPageText::StudyDetails->value => ['title' => 'Détails techniques', 'intro' => 'Pour l’ingénieur qui veut vérifier.'],
+        OptelyaPageText::StudyDocumentHelp->value => 'Un cas similaire chez vous ?',
+        OptelyaPageText::StudyDocumentLabel->value => 'Ou lisez l’étude complète :',
+        OptelyaPageText::StudyOthers->value => ['title' => 'À lire aussi', 'intro' => ''],
+        OptelyaPageText::StudyContactTitle->value => 'Un projet comparable ? Parlons-en.',
+    ];
+}

@@ -1,0 +1,18 @@
+@use '../basics/variables' as *;
+
+// What an expert keeps from a study (layouts/study/insight.php), in the frame of a card.
+.insight {
+  max-width: 54em;
+  margin: 0;
+
+  &__quote {
+    margin: 0;
+    font-size: $font-size-2xl;
+    line-height: 1.55;
+  }
+
+  &__author {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}

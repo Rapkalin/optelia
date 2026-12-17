@@ -2,7 +2,7 @@
 
 /**
  * Collapsed details, native <details>: keyboard and screen reader work
- * without script. Technical details of a solution, of a study to come.
+ * without script. Technical details of a solution or of a study.
  *
  * @param list<array{title: string, text: string}> $args['items']
  *

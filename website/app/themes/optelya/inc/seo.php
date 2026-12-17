@@ -203,6 +203,7 @@ function optelya_meta_description(): string
         is_singular(OptelyaPostType::Solution->value) => optelya_field('promise', $postId),
         is_singular([OptelyaPostType::Industry->value, OptelyaPostType::Event->value]) => optelya_field('lead', $postId),
         is_singular(OptelyaPostType::Vendor->value) => optelya_field('tagline', $postId),
+        is_singular(OptelyaPostType::Study->value) => optelya_field('summary', $postId),
         $listHead !== null => optelya_page_head($listHead)['lead'],
         default => '',
     });
@@ -210,7 +211,7 @@ function optelya_meta_description(): string
 
 /**
  * The image of the page's box, else the visual of a solution, industry,
- * vendor or event on its page, else the site's sharing image, cropped to the size of
+ * vendor, study or event on its page, else the site's sharing image, cropped to the size of
  * the previews.
  *
  * @return array{url: string, width: int, height: int, alt: string}|null
@@ -218,7 +219,7 @@ function optelya_meta_description(): string
 function optelya_share_image(): ?array
 {
     $id = optelya_attachment_id(optelya_share_field('share_image'));
-    $id = $id > 0 || ! is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value, OptelyaPostType::Event->value]) ? $id : optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id()));
+    $id = $id > 0 || ! is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value, OptelyaPostType::Study->value, OptelyaPostType::Event->value]) ? $id : optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id()));
     $id = $id > 0 ? $id : optelya_attachment_id(optelya_option(OptelyaSetting::ShareImage));
     $source = $id > 0 ? wp_get_attachment_image_src($id, OPTELYA_SHARE_IMAGE_SIZE) : false;
 
@@ -322,7 +323,7 @@ add_filter('wp_sitemaps_taxonomies', '__return_empty_array');
  * (SEO audit, 08/11/2026): a list shows all its content on one page. A list
  * not shown (no template yet, nothing published) answers 404 too, and so does
  * the page of a content type without template: WordPress showed a bare page
- * with its title alone (a case study, 12/12/2026).
+ * with its title alone.
  */
 function optelya_refuse_unused_pages(): void
 {

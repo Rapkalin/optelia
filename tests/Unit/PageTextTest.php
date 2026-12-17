@@ -40,6 +40,7 @@ dataset('fiche types', [
     'solution' => [OptelyaPostType::Solution],
     'vendor' => [OptelyaPostType::Vendor],
     'industry' => [OptelyaPostType::Industry],
+    'study' => [OptelyaPostType::Study],
 ]);
 
 it('writes each text of a page in a field of its block or of the page', function (OptelyaPostType $type): void {
@@ -88,7 +89,7 @@ it('knows the lists that have a page, and the head of each', function (): void {
 });
 
 it('starts every text of a new page with a default', function (): void {
-    $defaults = optelya_seed_page_headings_data() + optelya_seed_catalog_pages_data()['options'] + optelya_seed_event_settings_data()
+    $defaults = optelya_seed_page_headings_data() + optelya_seed_catalog_pages_data()['options'] + optelya_seed_event_settings_data() + optelya_seed_study_texts_data()
         + [OptelyaPageText::ReadersTitle->value => optelya_seed_catalog_data()['readers']['title']];
 
     foreach (OptelyaPageText::cases() as $text) {
@@ -100,6 +101,6 @@ it('reads the title of a contact block with its intro, steps and notice', functi
     $titles = array_filter(OptelyaPageText::cases(), static fn(OptelyaPageText $text): bool => $text->isContactTitle());
 
     expect(array_map(static fn(OptelyaPageText $text): string => $text->value, array_values($titles)))->toEqualCanonicalizing([
-        'solution_contact_title', 'solutions_contact_title', 'vendor_contact_title', 'industries_contact_title', 'industry_contact_title', 'events_contact_title',
+        'solution_contact_title', 'solutions_contact_title', 'vendor_contact_title', 'industries_contact_title', 'industry_contact_title', 'study_contact_title', 'events_contact_title',
     ])->and(array_keys(optelya_seed_contact_texts()))->toBe(['lead', 'steps', 'notice']);
 });

@@ -28,7 +28,7 @@
             "name": "share_description",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Texte sous le titre, dans Google et dans l’aperçu. 160 caractères conseillés : au-delà, Google coupe le texte. Vide : la promesse d’une solution, l’introduction d’une industrie, le positionnement d’un éditeur.",
+            "instructions": "Texte sous le titre, dans Google et dans l’aperçu. 160 caractères conseillés : au-delà, Google coupe le texte. Vide : la promesse d’une solution, l’introduction d’une industrie, le positionnement d’un éditeur, le résumé d’une étude.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -88,6 +88,13 @@
                 "param": "post_type",
                 "operator": "==",
                 "value": "optelya_industry"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "optelya_study"
             }
         ],
         [

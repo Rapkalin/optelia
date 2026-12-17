@@ -106,3 +106,14 @@ it('shows only the filled parts of the reader panels, every field being optional
         ['reader' => '', 'is_dark' => false, 'items' => [['title' => 'Sans lecteur', 'text' => '']]],
     ]);
 });
+
+it('suggests the studies of the same industry, then of the same solutions, never the study itself', function () {
+    $study = static fn(int $id, int $industry, array $solutions): array => ['id' => $id, 'industry' => $industry, 'solutions' => $solutions];
+    $studies = [1 => $study(1, 7, [10]), 2 => $study(2, 0, [10]), 3 => $study(3, 7, [20]), 4 => $study(4, 8, [30]), 5 => $study(5, 7, [10])];
+    $ids = static fn(array $found): array => array_column($found, 'id');
+
+    expect($ids(OptelyaCatalog::closestStudies($studies, 1, 7, [10], 3)))->toBe([3, 5, 2])
+        ->and($ids(OptelyaCatalog::closestStudies($studies, 1, 7, [10], 2)))->toBe([3, 5])
+        ->and($ids(OptelyaCatalog::closestStudies($studies, 4, 8, [30], 3)))->toBe([])
+        ->and($ids(OptelyaCatalog::closestStudies($studies, 99, 0, [], 3)))->toBe([]);
+});

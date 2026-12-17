@@ -69,6 +69,15 @@ enum OptelyaLabel: string
     case YearCountOne = 'year_count_one';
     case YearCountMany = 'year_count_many';
     case Year = 'year';
+    case FactSolutions = 'fact_solutions';
+    case FactIndustry = 'fact_industry';
+    case FactSource = 'fact_source';
+    case FactDocument = 'fact_document';
+    case StudyPdf = 'study_pdf';
+    case StoryProblem = 'story_problem';
+    case StorySolution = 'story_solution';
+    case StoryResult = 'story_result';
+    case AllStudies = 'all_studies';
 
     public function default(): string
     {
@@ -125,6 +134,15 @@ enum OptelyaLabel: string
             self::YearCountOne => '{n} événement en {année}',
             self::YearCountMany => '{n} événements en {année}',
             self::Year => 'Année',
+            self::FactSolutions => 'Logiciel',
+            self::FactIndustry => 'Industrie',
+            self::FactSource => 'Source',
+            self::FactDocument => 'Document',
+            self::StudyPdf => 'Télécharger l’étude (PDF, {taille})',
+            self::StoryProblem => 'Le problème',
+            self::StorySolution => 'La solution',
+            self::StoryResult => 'Le résultat',
+            self::AllStudies => 'Toutes les études',
         };
     }
 
@@ -138,7 +156,7 @@ enum OptelyaLabel: string
             self::StudiesOne => 'Lien vers la seule étude',
             self::StudiesMany => 'Lien vers toutes les études',
             self::OthersAll => 'Lien vers toutes les solutions de l’éditeur',
-            self::View => 'Lien d’une carte de solution ou de secteur',
+            self::View => 'Lien d’une carte de solution ou d’industrie',
             self::Established => 'Titre de l’ancienneté de l’éditeur (« Ce qu’Optelya ajoute »)',
             self::ToolsSolution => 'Colonne des outils : solution',
             self::ToolsNeed => 'Colonne des outils : besoin',
@@ -186,6 +204,15 @@ enum OptelyaLabel: string
             self::YearCountOne => 'Tous les événements : un',
             self::YearCountMany => 'Tous les événements : plusieurs',
             self::Year => 'Tous les événements : filtre',
+            self::FactSolutions => 'Faits clés : solutions',
+            self::FactIndustry => 'Faits clés : industrie',
+            self::FactSource => 'Faits clés : source',
+            self::FactDocument => 'Faits clés : PDF',
+            self::StudyPdf => 'Lien de téléchargement du PDF',
+            self::StoryProblem => 'Titre de la carte du problème',
+            self::StorySolution => 'Titre de la carte de la solution',
+            self::StoryResult => 'Titre de la carte du résultat',
+            self::AllStudies => 'Lien vers toutes les études (dès que leur liste existe)',
         };
     }
 
@@ -197,7 +224,7 @@ enum OptelyaLabel: string
     public function pages(): array
     {
         return match ($this) {
-            self::StudyRead => ['solution', 'vendor', 'industry'],
+            self::StudyRead => ['solution', 'vendor', 'industry', 'study'],
             self::StudiesOne => ['solution', 'vendor', 'industry'],
             self::StudiesMany => ['solution', 'vendor', 'industry'],
             self::OthersAll => ['solution'],
@@ -249,6 +276,15 @@ enum OptelyaLabel: string
             self::YearCountOne => ['list_event'],
             self::YearCountMany => ['list_event'],
             self::Year => ['list_event'],
+            self::FactSolutions => ['study'],
+            self::FactIndustry => ['study'],
+            self::FactSource => ['study'],
+            self::FactDocument => ['study'],
+            self::StudyPdf => ['study'],
+            self::StoryProblem => ['study'],
+            self::StorySolution => ['study'],
+            self::StoryResult => ['study'],
+            self::AllStudies => ['study'],
         };
     }
 

@@ -181,7 +181,8 @@ function optelya_solution_breadcrumb(int $solutionId): array
 
 /**
  * Breadcrumb of the current page of the catalogue: list (Home › Industries),
- * vendor (Home › Solutions › vendor) or industry (Home › Industries › sector).
+ * vendor (Home › Solutions › vendor), industry (Home › Industries › sector),
+ * study or event.
  * Empty elsewhere.
  *
  * @return list<array{label: string, url: string}>
@@ -205,6 +206,7 @@ function optelya_catalog_breadcrumb(): array
         is_singular(OptelyaPostType::Solution->value) => optelya_solution_breadcrumb($postId),
         is_singular(OptelyaPostType::Vendor->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Solution), $current],
         is_singular(OptelyaPostType::Industry->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Industry), $current],
+        is_singular(OptelyaPostType::Study->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Study), $current],
         is_singular(OptelyaPostType::Event->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Event), $current],
         default => [],
     };
@@ -617,6 +619,30 @@ function optelya_study_summary_card(array $study, bool $namesSector = true): arr
         'products' => $products,
         'link' => optelya_card_link(optelya_label(OptelyaLabel::StudyRead), OptelyaPostType::Study, $study['url']),
     ];
+}
+
+/**
+ * A study under another: its title, with its figure when it has one, else its
+ * summary.
+ *
+ * @param array<string, mixed> $study
+ * @return array<string, mixed>
+ */
+function optelya_study_reading_card(array $study): array
+{
+    $card = optelya_study_summary_card($study);
+
+    return $study['figure'] === '' ? $card : ['text' => '', 'figure' => $study['figure'], 'figure_label' => $study['result']] + $card;
+}
+
+/**
+ * Size of a file of the media library, « 503 Ko »; '' when it is missing.
+ */
+function optelya_file_size(int $attachmentId): string
+{
+    $path = $attachmentId > 0 ? (string) get_attached_file($attachmentId) : '';
+
+    return is_file($path) ? (string) size_format((int) filesize($path)) : '';
 }
 
 /**
