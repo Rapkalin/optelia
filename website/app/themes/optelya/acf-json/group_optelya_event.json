@@ -232,6 +232,26 @@
             "append": ""
         },
         {
+            "key": "field_optelya_event_hide_facts",
+            "label": "Masquer les informations clés",
+            "name": "hide_facts",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Le bandeau sous le titre de la page : éditeur, étiquettes, Date, Horaires, Lieu, Places, Inscriptions. Masqué, la date et le lieu ne se lisent plus sur la page : les écrire dans l’introduction ou dans un bloc. Les cartes et l’agenda les montrent toujours.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_optelya_event_visual",
             "label": "Visuel",
             "name": "visual_part",
@@ -1914,5 +1934,5 @@
     "active": true,
     "description": "Événement (fiche G12, cartes de l’agenda G11 et de la page G13).",
     "show_in_rest": 0,
-    "modified": 1797500000
+    "modified": 1797600000
 }

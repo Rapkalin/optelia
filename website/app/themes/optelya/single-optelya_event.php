@@ -47,12 +47,14 @@ $primary = match (true) {
         'media' => optelya_head_media($eventId, __('Visuel de l’événement', 'optelya'), sprintf(__('%s — image à fournir', 'optelya'), $event['title'])),
     ]); ?>
 
-    <section class="<?php echo esc_attr($sectionClass()); ?>">
-        <div class="section__inner">
-            <?php get_template_part('components/vendor-chips', null, ['vendors' => [optelya_event_vendor_chip($event)], 'tags' => $event['tags'], 'class' => 'event-tags vendor-chips']); ?>
-            <?php get_template_part('components/key-facts', null, ['facts' => optelya_event_facts($event)]); ?>
-        </div>
-    </section>
+    <?php if (! optelya_field('hide_facts', $eventId)) : ?>
+        <section class="<?php echo esc_attr($sectionClass()); ?>">
+            <div class="section__inner">
+                <?php get_template_part('components/vendor-chips', null, ['vendors' => [optelya_event_vendor_chip($event)], 'tags' => $event['tags'], 'class' => 'event-tags vendor-chips']); ?>
+                <?php get_template_part('components/key-facts', null, ['facts' => optelya_event_facts($event)]); ?>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <?php if ($schedule !== []) : ?>
         <?php $scheduleHeading = optelya_event_heading(OptelyaEventText::Schedule, $eventId); ?>

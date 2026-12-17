@@ -10,6 +10,15 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.1.0
+
+### Ajouté
+
+- **Fiche événement** : l'option *Masquer les informations clés* retire de la
+  page le bandeau Date, Horaires, Lieu, Places, Inscriptions, avec l'éditeur et
+  les étiquettes. Désactivée par défaut. Les cartes et l'agenda montrent
+  toujours ces informations.
+
 ## 5.0.2
 
 ### Modifié

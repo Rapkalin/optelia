@@ -188,6 +188,9 @@ dans *Événements → Réglages*.
   événements, titre du bloc contact) sont dans l'accordéon **« Textes de la
   page »**, en bas de la fiche. Seuls ceux du mode d'inscription choisi
   s'affichent.
+- **Informations clés** (Date, Horaires, Lieu, Places, Inscriptions) : calculées
+  par le site ; l'option *Masquer les informations clés* retire le bandeau de la
+  page (avec l'éditeur et les étiquettes), pas des cartes ni de l'agenda (5.1.0).
 - **Pré-remplis** : une nouvelle fiche arrive avec les textes de départ
   (`optelya_event_text_defaults()`, `inc/seed-catalog-pages-data.php`), à
   adapter. Champs : `OptelyaEventText`, testés par
