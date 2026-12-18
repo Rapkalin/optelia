@@ -108,7 +108,7 @@
             "name": "solutions",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "Seules les solutions publiées sont proposées.",
+            "instructions": "Seules les solutions publiées ou en attente de relecture sont proposées. Une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -120,7 +120,8 @@
                 "optelya_solution"
             ],
             "post_status": [
-                "publish"
+                "publish",
+                "pending"
             ],
             "taxonomy": "",
             "filters": [
@@ -139,7 +140,7 @@
             "name": "industry",
             "aria-label": "",
             "type": "post_object",
-            "instructions": "Au-dessus du titre et dans les informations clés. Seules les industries publiées sont proposées.",
+            "instructions": "Au-dessus du titre et dans les informations clés. Seules les industries publiées ou en attente de relecture sont proposées. Une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -151,7 +152,8 @@
                 "optelya_industry"
             ],
             "post_status": [
-                "publish"
+                "publish",
+                "pending"
             ],
             "taxonomy": "",
             "return_format": "id",
@@ -931,5 +933,5 @@
     "active": true,
     "description": "Étude de cas (fiche G6, cartes et preuves).",
     "show_in_rest": 0,
-    "modified": 1797700000
+    "modified": 1797800000
 }

@@ -10,6 +10,15 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.2.1
+
+### Modifié
+
+- **Étude de cas** : les listes *Solutions* et *Industrie* proposent aussi les
+  fiches **en attente de relecture** (pas les brouillons). Une étude peut ainsi
+  être préparée et publiée avant ses solutions ; une fiche en relecture
+  n'apparaît sur la page de l'étude qu'une fois publiée.
+
 ## 5.2.0
 
 ### Ajouté

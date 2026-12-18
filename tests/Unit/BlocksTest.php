@@ -173,6 +173,13 @@ it('names the products of a study « Solutions », as the menu does', function (
         ->and($fields['industry'])->toBe('Industrie');
 });
 
+it('offers a study the solutions and industries published or pending review, never drafts', function () {
+    $fields = array_column(optelya_test_group('study')['fields'], 'post_status', 'name');
+
+    expect($fields['solutions'])->toBe(['publish', 'pending'])
+        ->and($fields['industry'])->toBe(['publish', 'pending']);
+});
+
 it('requires an Optelya view on a study to be written and signed', function () {
     expect(optelya_test_block_field(OptelyaPostType::Study, 'insight', 'quote')['required'] ?? 0)->toBe(1)
         ->and(optelya_test_block_field(OptelyaPostType::Study, 'insight', 'author')['required'] ?? 0)->toBe(1);
