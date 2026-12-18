@@ -6,6 +6,7 @@ import '../styles/fonts.css';
 import '../styles/app.scss';
 
 import { initComingSoon } from './coming-soon';
+import { initFilterBar } from './filter-bar';
 import { initHeroVideo } from './hero-video';
 import { initIssueFilter } from './issue-filter';
 import { initNavToggle } from './nav-toggle';
@@ -19,4 +20,5 @@ initComingSoon();
 initVideoCards();
 initHeroVideo();
 initIssueFilter();
+initFilterBar();
 initScrollers();

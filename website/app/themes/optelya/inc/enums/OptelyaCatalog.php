@@ -29,6 +29,60 @@ final class OptelyaCatalog
         return str_replace([self::NAME_TOKEN, self::VENDOR_TOKEN], [$name, $vendor], $text);
     }
 
+    public const STUDIES_PER_PAGE = 12;
+
+    /**
+     * The studies that pass every filter (0 or '': not filtered), figured
+     * ones first. A search keeps the studies holding each of its words.
+     *
+     * @template TStudy of array{figure: string, industry: int, solutions: list<int>, issues: list<string>, search: string}
+     * @param array<int, TStudy> $studies
+     * @return list<TStudy>
+     */
+    public static function matchingStudies(array $studies, int $industryId, int $solutionId, string $issue, string $search): array
+    {
+        $words = preg_split('/\s+/u', $search, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $matches = array_filter($studies, static fn(array $study): bool => ($industryId === 0 || $study['industry'] === $industryId)
+            && ($solutionId === 0 || in_array($solutionId, $study['solutions'], true))
+            && ($issue === '' || in_array($issue, $study['issues'], true))
+            && array_filter($words, static fn(string $word): bool => ! str_contains($study['search'], $word)) === []);
+
+        return [
+            ...array_filter($matches, static fn(array $study): bool => $study['figure'] !== ''),
+            ...array_filter($matches, static fn(array $study): bool => $study['figure'] === ''),
+        ];
+    }
+
+    /**
+     * How many studies cite each value of a field (an industry, a solution),
+     * the most cited first.
+     *
+     * @param array<array-key, array<string, mixed>> $studies
+     * @return array<int|string, int>
+     */
+    public static function citations(array $studies, string $field): array
+    {
+        $counts = [];
+
+        foreach ($studies as $study) {
+            foreach (array_filter((array) $study[$field]) as $value) {
+                $counts[$value] = ($counts[$value] ?? 0) + 1;
+            }
+        }
+
+        arsort($counts);
+
+        return $counts;
+    }
+
+    /**
+     * Number of pages of a list of $count studies: 1 at least.
+     */
+    public static function studyPages(int $count): int
+    {
+        return max(1, (int) ceil($count / self::STUDIES_PER_PAGE));
+    }
+
     /**
      * The studies closest to one: those of its industry first, then those of
      * its solutions, each in catalogue order; never itself.

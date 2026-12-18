@@ -77,15 +77,17 @@ it('writes each text of a list on its page, the contact title in its contact blo
 })->with([
     'solutions' => [OptelyaPostType::Solution],
     'industries' => [OptelyaPostType::Industry],
+    'studies' => [OptelyaPostType::Study],
     'events' => [OptelyaPostType::Event],
 ]);
 
 it('knows the lists that have a page, and the head of each', function (): void {
-    expect(OptelyaPageText::lists())->toBe([OptelyaPostType::Solution, OptelyaPostType::Industry, OptelyaPostType::Event])
+    expect(OptelyaPageText::lists())->toBe([OptelyaPostType::Solution, OptelyaPostType::Industry, OptelyaPostType::Study, OptelyaPostType::Event])
         ->and(OptelyaPageText::listHead(OptelyaPostType::Solution))->toBe(OptelyaPageText::SolutionsHead)
         ->and(OptelyaPageText::listHead(OptelyaPostType::Industry))->toBe(OptelyaPageText::IndustriesHead)
         ->and(OptelyaPageText::listHead(OptelyaPostType::Event))->toBe(OptelyaPageText::EventsHead)
-        ->and(OptelyaPageText::listHead(OptelyaPostType::Study))->toBeNull();
+        ->and(OptelyaPageText::listHead(OptelyaPostType::Study))->toBe(OptelyaPageText::StudiesHead)
+        ->and(OptelyaPageText::listHead(OptelyaPostType::Vendor))->toBeNull();
 });
 
 it('starts every text of a new page with a default', function (): void {
@@ -101,6 +103,6 @@ it('reads the title of a contact block with its intro, steps and notice', functi
     $titles = array_filter(OptelyaPageText::cases(), static fn(OptelyaPageText $text): bool => $text->isContactTitle());
 
     expect(array_map(static fn(OptelyaPageText $text): string => $text->value, array_values($titles)))->toEqualCanonicalizing([
-        'solution_contact_title', 'solutions_contact_title', 'vendor_contact_title', 'industries_contact_title', 'industry_contact_title', 'study_contact_title', 'events_contact_title',
+        'solution_contact_title', 'solutions_contact_title', 'vendor_contact_title', 'industries_contact_title', 'industry_contact_title', 'study_contact_title', 'studies_contact_title', 'events_contact_title',
     ])->and(array_keys(optelya_seed_contact_texts()))->toBe(['lead', 'steps', 'notice']);
 });

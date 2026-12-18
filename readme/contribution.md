@@ -13,7 +13,7 @@ dans le code les chaînes d'interface et le formulaire (voir
 | Liens de l'en-tête et du pied de page, et lesquels sont « bientôt disponibles » | *Apparence → Menus* — voir [Une section pas encore construite](#une-section-pas-encore-construite) |
 | Logiciels, éditeurs, industries, études de cas, enjeux | *Solutions*, *Éditeurs*, *Industries*, *Études de cas* — voir [Le catalogue](#le-catalogue) |
 | Panneaux « Ce qu'Optelya ajoute » | **Sur chaque fiche**, solution ou éditeur, dans son bloc « Ce qu'Optelya ajoute » (titre et panneaux). Depuis la 5.0.0, une solution ne reprend plus ceux de son éditeur : elle a reçu sa copie. **Tout est facultatif** (lecteur, titre ou texte d'un apport) : seul ce qui est rempli s'affiche, un bloc vide ne s'affiche pas |
-| Textes des listes (solutions, industries, agenda, tous les événements) | *Solutions*, *Industries* ou *Événements* → **Textes de la liste** — voir [Une liste se saisit sur sa page](#une-liste-se-saisit-sur-sa-page-500) |
+| Textes des listes (solutions, industries, études de cas, agenda, tous les événements) | *Solutions*, *Industries*, *Études de cas* ou *Événements* → **Textes de la liste** — voir [Une liste se saisit sur sa page](#une-liste-se-saisit-sur-sa-page-500) |
 
 Ces trois écrans sont ouverts au rôle **Éditeur Optelya**. Le **Contributeur
 Optelya** gère ses propres pages et médias et *Réglages → Configuration* : ni
@@ -229,7 +229,7 @@ La règle du 14/12/2026 vaut pour toutes les fiches :
 ### Une liste se saisit sur sa page (5.0.0)
 
 Chaque liste a sa page dans *Pages* : « Solutions », « Industries »,
-« Événements » (agenda et tous les événements). On l'ouvre par **Textes de la
+« Études de cas » (5.3.0), « Événements » (agenda et tous les événements). On l'ouvre par **Textes de la
 liste**, dans le menu du type. Elle porte l'en-tête, les titres de section, le
 bandeau d'aide, le bloc contact, les libellés de la liste et son
 « Référencement et partage ».
@@ -312,6 +312,12 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
 - le **filtre par enjeu** de la liste des solutions : un bouton par enjeu qui a
   des solutions publiées ; « Comparer les N outils <éditeur> » quand toutes les
   solutions d'un enjeu viennent du même éditeur ;
+- les **filtres de la liste des études** : une liste par industrie, logiciel et
+  enjeu cités par une étude publiée (avec leur nombre d'études, les plus cités
+  d'abord ; un filtre sans choix n'apparaît pas), et une recherche dans le
+  titre, le résumé, le chiffre, le client et la source. 12 études par page, les
+  chiffrées d'abord ; sans résultat, 3 études proposées. Le titre de l'en-tête
+  remplace {n} par le nombre d'études publiées ;
 - sur une **fiche industrie** : ses chiffres (études chiffrées du secteur, 3 au
   plus), puis ses autres études : celles choisies dans le bloc « Études et
   vidéo » (champ *Autres études de l'industrie*, dans l'ordre, sans limite),
@@ -353,9 +359,10 @@ Optelya », et la promesse comme description (sinon celle du site).
 
 Gabarits : `single-optelya_solution.php`, `single-optelya_industry.php`,
 `single-optelya_vendor.php`, `archive-optelya_solution.php` (`/solutions/`) et
-`archive-optelya_industry.php` (`/industries/`). Pas de liste des éditeurs :
+`archive-optelya_industry.php` (`/industries/`), `single-optelya_study.php`,
+`archive-optelya_study.php` (`/etudes-de-cas/`). Pas de liste des éditeurs :
 `/editeurs/` répond 404 ; on les atteint par la liste des solutions et les
-fiches. La bibliothèque des études n'est pas encore faite (G3).
+fiches.
 
 ## Le contenu initial
 

@@ -358,9 +358,9 @@ function optelya_event_text_defaults(): array
 }
 
 /**
- * Default texts of a study page (template G6).
+ * Default texts of a study page (template G6) and of the list of studies (G3).
  *
- * @return array<string, array{title: string, intro: string}|string>
+ * @return array<string, array<string, mixed>|string>
  */
 function optelya_seed_study_texts_data(): array
 {
@@ -372,5 +372,13 @@ function optelya_seed_study_texts_data(): array
         OptelyaPageText::StudyDocumentLabel->value => 'Ou lisez l’étude complète :',
         OptelyaPageText::StudyOthers->value => ['title' => 'À lire aussi', 'intro' => ''],
         OptelyaPageText::StudyContactTitle->value => 'Un projet comparable ? Parlons-en.',
+        OptelyaPageText::StudiesHead->value => [
+            'eyebrow' => 'Études de cas',
+            'title' => '{n} études de cas, filtrées par votre contexte.',
+            'lead' => 'Des projets réels, publiés par les éditeurs. Filtrez par industrie, logiciel ou enjeu.',
+            'primary_link' => ['title' => 'Parler à un expert', 'url' => '{home}#expert', 'target' => ''],
+        ],
+        OptelyaPageText::StudiesEmpty->value => ['title' => 'Aucune étude ne correspond encore à votre recherche.', 'intro' => 'Voici des cas proches, ou un expert peut vous montrer la simulation sur votre propre cas.'],
+        OptelyaPageText::StudiesContactTitle->value => 'Un cas proche du vôtre ? Parlons-en.',
     ];
 }

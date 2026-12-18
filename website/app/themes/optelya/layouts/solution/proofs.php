@@ -26,7 +26,7 @@ $sectionClass = $context['section_class'];
         <div class="section__inner">
             <div class="section__header">
                 <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
-                <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($studiesLabel), 'class' => 'text-link']); ?>
+                <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($studiesLabel, OptelyaStudyFilter::Solution, $context['post_id']), 'class' => 'text-link']); ?>
             </div>
             <?php get_template_part('components/card-grid', null, ['cards' => $proofs]); ?>
         </div>

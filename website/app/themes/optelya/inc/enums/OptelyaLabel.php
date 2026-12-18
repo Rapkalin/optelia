@@ -78,6 +78,18 @@ enum OptelyaLabel: string
     case StorySolution = 'story_solution';
     case StoryResult = 'story_result';
     case AllStudies = 'all_studies';
+    case FilterIndustry = 'filter_industry';
+    case FilterSolution = 'filter_solution';
+    case FilterIssue = 'filter_issue';
+    case FilterSearch = 'filter_search';
+    case SearchHint = 'search_hint';
+    case FilterSubmit = 'filter_submit';
+    case StudyCountOne = 'study_count_one';
+    case StudyCountMany = 'study_count_many';
+    case StudyCountNone = 'study_count_none';
+    case FilterReset = 'filter_reset';
+    case PagePrevious = 'page_previous';
+    case PageNext = 'page_next';
 
     public function default(): string
     {
@@ -143,6 +155,18 @@ enum OptelyaLabel: string
             self::StorySolution => 'La solution',
             self::StoryResult => 'Le résultat',
             self::AllStudies => 'Toutes les études',
+            self::FilterIndustry => 'Industrie',
+            self::FilterSolution => 'Logiciel',
+            self::FilterIssue => 'Enjeu',
+            self::FilterSearch => 'Rechercher',
+            self::SearchHint => 'moteur, suspension, cloud…',
+            self::FilterSubmit => 'Filtrer',
+            self::StudyCountOne => '1 étude',
+            self::StudyCountMany => '{n} études',
+            self::StudyCountNone => 'Aucune étude ne correspond',
+            self::FilterReset => 'Réinitialiser les filtres',
+            self::PagePrevious => 'Précédente',
+            self::PageNext => 'Suivante',
         };
     }
 
@@ -194,7 +218,7 @@ enum OptelyaLabel: string
             self::FactEnded => 'Faits clés : événement terminé',
             self::ScheduleDay => 'Programme : colonne du jour',
             self::ScheduleProgram => 'Programme : colonne du contenu',
-            self::FilterAll => 'Filtre : toutes les solutions',
+            self::FilterAll => 'Filtre : tout afficher',
             self::CountOne => 'Nombre de solutions : une',
             self::CountMany => 'Nombre de solutions : plusieurs',
             self::Compare => 'Lien vers les outils d’un éditeur',
@@ -213,6 +237,18 @@ enum OptelyaLabel: string
             self::StorySolution => 'Titre de la carte de la solution',
             self::StoryResult => 'Titre de la carte du résultat',
             self::AllStudies => 'Lien vers toutes les études (dès que leur liste existe)',
+            self::FilterIndustry => 'Filtre : industrie',
+            self::FilterSolution => 'Filtre : logiciel',
+            self::FilterIssue => 'Filtre : enjeu',
+            self::FilterSearch => 'Filtre : recherche',
+            self::SearchHint => 'Filtre : exemple dans la recherche',
+            self::FilterSubmit => 'Bouton des filtres (navigateur sans JavaScript)',
+            self::StudyCountOne => 'Nombre d’études : une',
+            self::StudyCountMany => 'Nombre d’études : plusieurs',
+            self::StudyCountNone => 'Nombre d’études : aucune',
+            self::FilterReset => 'Lien qui retire les filtres',
+            self::PagePrevious => 'Pagination : page précédente',
+            self::PageNext => 'Pagination : page suivante',
         };
     }
 
@@ -224,7 +260,7 @@ enum OptelyaLabel: string
     public function pages(): array
     {
         return match ($this) {
-            self::StudyRead => ['solution', 'vendor', 'industry', 'study'],
+            self::StudyRead => ['solution', 'vendor', 'industry', 'study', 'list_study'],
             self::StudiesOne => ['solution', 'vendor', 'industry'],
             self::StudiesMany => ['solution', 'vendor', 'industry'],
             self::OthersAll => ['solution'],
@@ -266,7 +302,7 @@ enum OptelyaLabel: string
             self::FactEnded => ['event'],
             self::ScheduleDay => ['event'],
             self::ScheduleProgram => ['event'],
-            self::FilterAll => ['list_solution'],
+            self::FilterAll => ['list_solution', 'list_study'],
             self::CountOne => ['list_solution'],
             self::CountMany => ['list_solution'],
             self::Compare => ['list_solution'],
@@ -285,6 +321,18 @@ enum OptelyaLabel: string
             self::StorySolution => ['study'],
             self::StoryResult => ['study'],
             self::AllStudies => ['study'],
+            self::FilterIndustry => ['list_study'],
+            self::FilterSolution => ['list_study'],
+            self::FilterIssue => ['list_study'],
+            self::FilterSearch => ['list_study'],
+            self::SearchHint => ['list_study'],
+            self::FilterSubmit => ['list_study'],
+            self::StudyCountOne => ['list_study'],
+            self::StudyCountMany => ['list_study'],
+            self::StudyCountNone => ['list_study'],
+            self::FilterReset => ['list_study'],
+            self::PagePrevious => ['list_study'],
+            self::PageNext => ['list_study'],
         };
     }
 

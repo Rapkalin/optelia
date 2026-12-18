@@ -26,9 +26,13 @@ function optelya_indexed_post_types(): array
     return ['page', ...optelya_built_types()];
 }
 
+/**
+ * A list, at its address: the pages of the studies' each have theirs, a
+ * filtered list has none.
+ */
 function optelya_is_indexed_archive(): bool
 {
-    return optelya_current_list() !== null && ! is_paged();
+    return optelya_current_list() !== null && (! is_paged() || optelya_is_study_list()) && ! optelya_is_filtered_study_list();
 }
 
 /**
@@ -68,6 +72,7 @@ function optelya_current_url(): string
         is_front_page() => home_url('/'),
         // Each year its page: ?annee=… is part of its address.
         optelya_is_all_events() => optelya_all_events_url(optelya_all_events_year()),
+        optelya_is_study_list() => optelya_study_page_url(optelya_study_page()),
         optelya_is_indexed_archive() => (string) get_post_type_archive_link((string) optelya_current_list()?->value),
         default => (string) wp_get_canonical_url(),
     };
@@ -94,7 +99,12 @@ add_action('wp_head', 'optelya_print_archive_canonical', 1);
  */
 function optelya_noindex_unbuilt_pages(array $robots): array
 {
-    return optelya_is_indexable() || is_404() || is_search() ? $robots : wp_robots_no_robots($robots);
+    return match (true) {
+        optelya_is_indexable() || is_404() || is_search() => $robots,
+        // Its studies are worth following, not its copy of the list.
+        optelya_is_filtered_study_list() => ['noindex' => true] + $robots,
+        default => wp_robots_no_robots($robots),
+    };
 }
 add_filter('wp_robots', 'optelya_noindex_unbuilt_pages');
 
@@ -320,7 +330,8 @@ add_filter('wp_sitemaps_taxonomies', '__return_empty_array');
  * Archives, feeds and attachment pages answer 404: the site has no blog, and
  * they only duplicate or thin out its content (SEO audit, 05/11/2026). So do
  * the « pages » of the homepage (/page/2/) and of the lists, copies of them
- * (SEO audit, 08/11/2026): a list shows all its content on one page. A list
+ * (SEO audit, 08/11/2026): a list shows all its content on one page, but the
+ * studies', 12 a page, up to the last of its results. A list
  * not shown (no template yet, nothing published) answers 404 too, and so does
  * the page of a content type without template: WordPress showed a bare page
  * with its title alone.
@@ -331,7 +342,7 @@ function optelya_refuse_unused_pages(): void
     $type = is_singular() ? OptelyaPostType::tryFrom((string) get_post_type()) : null;
     $unbuiltPage = $type !== null && ! optelya_is_built($type);
 
-    if (! ($hiddenList || $unbuiltPage || is_date() || is_category() || is_tag() || is_attachment() || is_feed() || ((is_front_page() || is_post_type_archive()) && is_paged()))) {
+    if (! ($hiddenList || $unbuiltPage || is_date() || is_category() || is_tag() || is_attachment() || is_feed() || ((is_front_page() || is_post_type_archive()) && is_paged() && ! optelya_is_study_list()) || (optelya_is_study_list() && optelya_is_study_page_out_of_range()))) {
         return;
     }
 

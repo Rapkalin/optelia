@@ -22,7 +22,7 @@ it('gives each page exactly the labels it shows', function (string $page): void 
 
     expect($names)->not->toBe([])
         ->and(optelya_test_label_fields($page))->toBe($names);
-})->with(['solution', 'vendor', 'industry', 'study', 'event', 'list_solution', 'list_industry', 'list_event']);
+})->with(['solution', 'vendor', 'industry', 'study', 'event', 'list_solution', 'list_industry', 'list_study', 'list_event']);
 
 it('shows every label on some page, with a default', function (): void {
     foreach (OptelyaLabel::cases() as $label) {

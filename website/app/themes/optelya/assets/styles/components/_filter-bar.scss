@@ -1,0 +1,61 @@
+@use '../basics/variables' as *;
+
+// Filters of a list (components/filter-bar.php), in the frame of a card.
+.filter-bar {
+  display: grid;
+  gap: 16px;
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 16px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+
+    label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+    }
+
+    select,
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: $touch-target;
+      padding: 0 12px;
+      border: 1px solid $color-input-border;
+      border-radius: $radius-control;
+      font: inherit;
+      color: $color-ink;
+      background: $color-white;
+    }
+  }
+
+  &__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 14px;
+    border-top: 1px solid $color-card-divider;
+  }
+
+  &__count {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+// The results under the filters: empty state, cards, pages.
+.study-results {
+  display: grid;
+  gap: $grid-gap;
+  margin-top: $grid-gap;
+}

@@ -14,6 +14,7 @@ if (! defined('ABSPATH')) {
 
 const OPTELYA_LIST_PAGES_OPTION = 'optelya_list_pages';
 const OPTELYA_LIST_PAGES_SEEDED_OPTION = 'optelya_list_pages_seeded';
+const OPTELYA_STUDY_LIST_SEEDED_OPTION = 'optelya_study_list_seeded';
 const OPTELYA_LIST_PAGE_TYPE = 'optelya_list_';
 
 /**
@@ -171,42 +172,56 @@ function optelya_seed_list_pages(): string
         return 'ACF absent : pages des listes non créées, elles seront rejouées.';
     }
 
-    $pages = (array) get_option(OPTELYA_LIST_PAGES_OPTION, []);
     $homeContact = optelya_home_contact();
-    $author = (int) get_post_field('post_author', (int) get_option('page_on_front'));
     $moved = [];
 
     foreach (OptelyaPageText::lists() as $type) {
-        $pageId = (int) ($pages[$type->value] ?? 0);
-
-        if (get_post($pageId) === null) {
-            $pageId = (int) wp_insert_post([
-                'post_type' => 'page',
-                'post_status' => 'publish',
-                'post_title' => $type->plural(),
-                'post_name' => 'textes-liste-' . $type->fieldPrefix(),
-                'post_author' => $author,
-            ]);
-            $pages[$type->value] = $pageId;
-            update_option(OPTELYA_LIST_PAGES_OPTION, $pages, false);
-        }
-
-        foreach (OptelyaPageText::ofList($type) as $text) {
-            $default = optelya_seed_resolve_home(optelya_page_text_defaults()[$text->value] ?? '', home_url('/'));
-            $field = $text->isContactTitle() ? 'contact' : $text->value;
-            $current = optelya_field($field, $pageId);
-            $value = optelya_fill_empty($current, optelya_page_text_value($text, optelya_seed_former_option('options_' . $text->value, $default), $homeContact));
-
-            if ($value !== $current) {
-                update_field('field_optelya_list_' . ($text->isContactTitle() ? $type->fieldPrefix() . '_contact' : $text->value), $value, $pageId);
-            }
-
-            $moved[] = $text->value;
-        }
+        $moved = [...$moved, ...optelya_seed_list_page($type, $homeContact)];
     }
 
     optelya_delete_former_options($moved);
     update_option(OPTELYA_LIST_PAGES_SEEDED_OPTION, optelya_site_version(), false);
 
     return sprintf('Textes des listes posés sur leur page (%d textes), réglages partagés supprimés.', count($moved));
+}
+
+/**
+ * The page of a list's texts, created if missing, each empty text given its
+ * former setting, else its default. The names of the texts written.
+ *
+ * @param array<string, mixed> $homeContact
+ * @return list<string>
+ */
+function optelya_seed_list_page(OptelyaPostType $type, array $homeContact): array
+{
+    $pages = (array) get_option(OPTELYA_LIST_PAGES_OPTION, []);
+    $pageId = (int) ($pages[$type->value] ?? 0);
+    $moved = [];
+
+    if (get_post($pageId) === null) {
+        $pageId = (int) wp_insert_post([
+            'post_type' => 'page',
+            'post_status' => 'publish',
+            'post_title' => $type->plural(),
+            'post_name' => 'textes-liste-' . $type->fieldPrefix(),
+            'post_author' => (int) get_post_field('post_author', (int) get_option('page_on_front')),
+        ]);
+        $pages[$type->value] = $pageId;
+        update_option(OPTELYA_LIST_PAGES_OPTION, $pages, false);
+    }
+
+    foreach (OptelyaPageText::ofList($type) as $text) {
+        $default = optelya_seed_resolve_home(optelya_page_text_defaults()[$text->value] ?? '', home_url('/'));
+        $field = $text->isContactTitle() ? 'contact' : $text->value;
+        $current = optelya_field($field, $pageId);
+        $value = optelya_fill_empty($current, optelya_page_text_value($text, optelya_seed_former_option('options_' . $text->value, $default), $homeContact));
+
+        if ($value !== $current) {
+            update_field('field_optelya_list_' . ($text->isContactTitle() ? $type->fieldPrefix() . '_contact' : $text->value), $value, $pageId);
+        }
+
+        $moved[] = $text->value;
+    }
+
+    return $moved;
 }

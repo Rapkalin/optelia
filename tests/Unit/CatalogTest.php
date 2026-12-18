@@ -117,3 +117,46 @@ it('suggests the studies of the same industry, then of the same solutions, never
         ->and($ids(OptelyaCatalog::closestStudies($studies, 4, 8, [30], 3)))->toBe([])
         ->and($ids(OptelyaCatalog::closestStudies($studies, 99, 0, [], 3)))->toBe([]);
 });
+
+/**
+ * @return array<int, array{id: int, figure: string, industry: int, solutions: list<int>, issues: list<string>, search: string}>
+ */
+function optelya_test_studies(): array
+{
+    $study = static fn(int $id, string $figure, int $industry, array $solutions, array $issues, string $search): array => compact('id', 'figure', 'industry', 'solutions', 'issues', 'search');
+
+    return [
+        1 => $study(1, '', 7, [10], ['optimiser'], 'chassis de bus en acier'),
+        2 => $study(2, '−8 %', 8, [10, 20], ['simuler'], 'structure offshore'),
+        3 => $study(3, '+4 %', 7, [20], [], 'moteur electrique de vehicule'),
+        4 => $study(4, '', 0, [30], ['optimiser'], 'moteur thermique'),
+    ];
+}
+
+it('keeps the studies that pass every filter, figured ones first', function () {
+    $ids = static fn(array $found): array => array_column($found, 'id');
+    $studies = optelya_test_studies();
+
+    expect($ids(OptelyaCatalog::matchingStudies($studies, 0, 0, '', '')))->toBe([2, 3, 1, 4])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 7, 0, '', '')))->toBe([3, 1])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 0, 10, '', '')))->toBe([2, 1])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 0, 0, 'optimiser', '')))->toBe([1, 4])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 0, 0, '', 'moteur')))->toBe([3, 4])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 0, 0, '', '  moteur   electrique ')))->toBe([3])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 7, 20, 'optimiser', '')))->toBe([])
+        ->and($ids(OptelyaCatalog::matchingStudies($studies, 0, 0, '', 'cobot')))->toBe([]);
+});
+
+it('counts the studies citing each industry or solution, the most cited first', function () {
+    expect(OptelyaCatalog::citations(optelya_test_studies(), 'industry'))->toBe([7 => 2, 8 => 1])
+        ->and(OptelyaCatalog::citations(optelya_test_studies(), 'solutions'))->toBe([10 => 2, 20 => 2, 30 => 1])
+        ->and(OptelyaCatalog::citations(optelya_test_studies(), 'issues'))->toBe(['optimiser' => 2, 'simuler' => 1])
+        ->and(OptelyaCatalog::citations([['industry' => 8], ['industry' => 7], ['industry' => 7]], 'industry'))->toBe([7 => 2, 8 => 1]);
+});
+
+it('splits the studies 12 a page, one page at least', function () {
+    expect(OptelyaCatalog::studyPages(0))->toBe(1)
+        ->and(OptelyaCatalog::studyPages(12))->toBe(1)
+        ->and(OptelyaCatalog::studyPages(13))->toBe(2)
+        ->and(OptelyaCatalog::studyPages(39))->toBe(4);
+});

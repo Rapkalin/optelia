@@ -338,11 +338,11 @@ function optelya_ids(mixed $value): array
  *
  * @return array{
  *     issues: list<array{slug: string, name: string, description: string, order: int}>,
- *     vendors: array<int, array{id: int, title: string, url: string, tagline: string, since: string}>,
- *     solutions: array<int, array{id: int, title: string, url: string, vendor: int, issue: string, card_text: string, proofs: list<int>}>,
- *     industries: array<int, array{id: int, title: string, url: string, card_text: string, card_examples: string, card_proof: int}>,
- *     studies: array<int, array{id: int, title: string, url: string, summary: string, figure: string, result: string, client: string, source: string, solutions: list<int>, industry: int}>,
- *     events: array<int, array{id: int, title: string, url: string, type: string, lead: string, vendor: int, tags: list<string>, days: list<array{date: string, start: string, end: string, label: string}>, place: string, place_details: string, registration: string, registration_url: string, organizer: string, deadline: string}>
+ *     vendors: array<int, array{id: int, title: string, url: string, slug: string, tagline: string, since: string}>,
+ *     solutions: array<int, array{id: int, title: string, url: string, slug: string, vendor: int, issue: string, card_text: string, proofs: list<int>}>,
+ *     industries: array<int, array{id: int, title: string, url: string, slug: string, card_text: string, card_examples: string, card_proof: int}>,
+ *     studies: array<int, array{id: int, title: string, url: string, slug: string, summary: string, figure: string, result: string, client: string, source: string, solutions: list<int>, industry: int, issues: list<string>, search: string}>,
+ *     events: array<int, array{id: int, title: string, url: string, slug: string, type: string, lead: string, vendor: int, tags: list<string>, days: list<array{date: string, start: string, end: string, label: string}>, place: string, place_details: string, registration: string, registration_url: string, organizer: string, deadline: string}>
  * }
  */
 function optelya_catalog(): array
@@ -377,7 +377,7 @@ function optelya_build_catalog(): array
     $text = static fn(int $id, string $name): string => optelya_text(optelya_field($name, $id));
     // Every entry: its ID, title and address, then the fields of its type; keyed by ID.
     $entries = static fn(string $kind, callable $fields): array => array_combine($ids[$kind], array_map(
-        static fn(int $id): array => ['id' => $id, 'title' => get_the_title($id), 'url' => (string) get_permalink($id)] + $fields($id),
+        static fn(int $id): array => ['id' => $id, 'title' => get_the_title($id), 'url' => (string) get_permalink($id), 'slug' => (string) get_post_field('post_name', $id)] + $fields($id),
         $ids[$kind],
     ));
 
@@ -406,15 +406,20 @@ function optelya_build_catalog(): array
             'card_examples' => $text($id, 'card_examples'),
             'card_proof' => (int) optelya_field('card_proof', $id),
         ]),
-        'studies' => $entries('studies', static fn(int $id): array => [
-            'summary' => $text($id, 'summary'),
-            'figure' => $text($id, 'figure'),
-            'result' => $text($id, 'result'),
-            'client' => $text($id, 'client'),
-            'source' => $text($id, 'source'),
-            'solutions' => optelya_ids(optelya_field('solutions', $id)),
-            'industry' => (int) optelya_field('industry', $id),
-        ]),
+        'studies' => $entries('studies', static function (int $id) use ($text): array {
+            $study = [
+                'summary' => $text($id, 'summary'),
+                'figure' => $text($id, 'figure'),
+                'result' => $text($id, 'result'),
+                'client' => $text($id, 'client'),
+                'source' => $text($id, 'source'),
+                'solutions' => optelya_ids(optelya_field('solutions', $id)),
+                'industry' => (int) optelya_field('industry', $id),
+                'issues' => wp_list_pluck(get_the_terms($id, OptelyaTaxonomy::Issue->value) ?: [], 'slug'),
+            ];
+
+            return $study + ['search' => optelya_search_key(implode(' ', [get_the_title($id), $study['summary'], $study['figure'], $study['result'], $study['client'], $study['source']]))];
+        }),
         // An event without a valid day has no place on the agenda.
         'events' => array_filter($entries('events', 'optelya_event_fields'), static fn(array $event): bool => $event['days'] !== []),
     ];
@@ -520,13 +525,18 @@ function optelya_view_link(array $entry, OptelyaPostType $type): array
 }
 
 /**
- * « See every study » link: to the studies library, once it is built.
+ * « See every study » link: to the studies library, once it is built,
+ * filtered on the page it starts from ($filter: its solution or industry).
  *
  * @return array{label: string, url: string, target: string}
  */
-function optelya_all_studies_link(string $label): array
+function optelya_all_studies_link(string $label, ?OptelyaStudyFilter $filter = null, int $postId = 0): array
 {
-    return ['label' => $label, 'url' => optelya_list_url(OptelyaPostType::Study), 'target' => ''];
+    $url = optelya_list_url(OptelyaPostType::Study);
+    // A fiche gets its slug when published: a preview links to the whole list.
+    $slug = $filter !== null ? (string) get_post_field('post_name', $postId) : '';
+
+    return ['label' => $label, 'url' => $url !== '' && $slug !== '' ? add_query_arg($filter->value, $slug, $url) : $url, 'target' => ''];
 }
 
 /**
@@ -633,6 +643,14 @@ function optelya_study_reading_card(array $study): array
     $card = optelya_study_summary_card($study);
 
     return $study['figure'] === '' ? $card : ['text' => '', 'figure' => $study['figure'], 'figure_label' => $study['result']] + $card;
+}
+
+/**
+ * A text as a search compares it: lower case, without accents.
+ */
+function optelya_search_key(string $text): string
+{
+    return mb_strtolower(remove_accents($text));
 }
 
 /**
@@ -816,7 +834,12 @@ function optelya_local_link(mixed $value): array
  */
 function optelya_page_head(OptelyaCatalogSetting|OptelyaPageText $setting): array
 {
-    return optelya_hero_head((array) optelya_catalog_option($setting), 'optelya_local_link');
+    $head = optelya_hero_head((array) optelya_catalog_option($setting), 'optelya_local_link');
+    $list = $setting instanceof OptelyaPageText ? $setting->list() : null;
+    // « {n} études de cas » on the page and in its title alike.
+    $head['title'] = $list === null ? $head['title'] : OptelyaLabel::fill($head['title'], ['n' => count(optelya_catalog()[$list->catalogKey()])]);
+
+    return $head;
 }
 
 /**

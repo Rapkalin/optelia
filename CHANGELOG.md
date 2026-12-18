@@ -10,6 +10,23 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.3.0
+
+### Ajouté
+
+- **Liste des études de cas** (gabarit G3, `/etudes-de-cas/`) : 12 études par
+  page, les chiffrées d'abord, filtres **Industrie**, **Logiciel** et **Enjeu**
+  avec le nombre d'études, et une **recherche** par mots (sans tenir compte des
+  accents). La liste se met à jour sur place à chaque choix ; l'adresse garde
+  les filtres et peut se partager. Sans résultat : un message et 3 études
+  proposées.
+- Ses textes et libellés se saisissent dans *Études de cas → Textes de la
+  liste* ; ils sont posés au déploiement.
+- Le lien « Toutes les études », le lien « Études de cas » du fil d'Ariane et
+  le plan du site mènent à cette liste dès qu'une étude est publiée.
+- « Voir les N études Optimus » et « Voir les N études » d'une industrie mènent à
+  la liste déjà filtrée sur ce logiciel ou cette industrie.
+
 ## 5.2.1
 
 ### Modifié

@@ -1,0 +1,454 @@
+{
+    "key": "group_optelya_list_study",
+    "title": "Page de la liste : « Études de cas »",
+    "fields": [
+        {
+            "key": "field_optelya_list_study_about",
+            "label": "Ce que règle cette page",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les textes de la page « Études de cas ». Les cartes, elles, viennent des études publiées ; les filtres, de leurs industries, solutions et enjeux. Cette page ne s’affiche pas à son adresse : « Voir la page » ouvre la liste.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_list_studies_head",
+            "label": "En-tête",
+            "name": "studies_head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Dans le titre, {n} devient le nombre d’études publiées.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_studies_empty",
+            "label": "Aucune étude trouvée",
+            "name": "studies_empty",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Quand les filtres ne trouvent aucune étude, au-dessus de 3 études proposées.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_study_contact",
+            "label": "Bloc contact",
+            "name": "contact",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_contact"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_list_study_labels_accordion",
+            "label": "Libellés",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_optelya_list_study_labels_about",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les mots des filtres, du compteur, des cartes et de la pagination de cette page. Un libellé vidé reprend celui affiché en gris. Entre accolades, ce que le site remplace : {n} un nombre.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_list_study_labels",
+            "label": "",
+            "name": "labels",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_optelya_list_study_label_study_read",
+                    "label": "Lien d’une carte d’étude",
+                    "name": "study_read",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Lire l’étude",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_all",
+                    "label": "Filtre : tout afficher",
+                    "name": "filter_all",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Tous",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_industry",
+                    "label": "Filtre : industrie",
+                    "name": "filter_industry",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Industrie",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_solution",
+                    "label": "Filtre : logiciel",
+                    "name": "filter_solution",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Logiciel",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_issue",
+                    "label": "Filtre : enjeu",
+                    "name": "filter_issue",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Enjeu",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_search",
+                    "label": "Filtre : recherche",
+                    "name": "filter_search",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Rechercher",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_search_hint",
+                    "label": "Filtre : exemple dans la recherche",
+                    "name": "search_hint",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "moteur, suspension, cloud…",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_submit",
+                    "label": "Bouton des filtres (navigateur sans JavaScript)",
+                    "name": "filter_submit",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Filtrer",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_study_count_one",
+                    "label": "Nombre d’études : une",
+                    "name": "study_count_one",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "1 étude",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_study_count_many",
+                    "label": "Nombre d’études : plusieurs",
+                    "name": "study_count_many",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "{n} études",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_study_count_none",
+                    "label": "Nombre d’études : aucune",
+                    "name": "study_count_none",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Aucune étude ne correspond",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_filter_reset",
+                    "label": "Lien qui retire les filtres",
+                    "name": "filter_reset",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Réinitialiser les filtres",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_page_previous",
+                    "label": "Pagination : page précédente",
+                    "name": "page_previous",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Précédente",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_optelya_list_study_label_page_next",
+                    "label": "Pagination : page suivante",
+                    "name": "page_next",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Suivante",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "optelya_list_optelya_study"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Textes de la page de la liste « Études de cas », saisis sur sa page (5.3.0).",
+    "show_in_rest": 0,
+    "modified": 1797900000
+}

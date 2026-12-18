@@ -53,6 +53,7 @@ function optelya_seed(): array
     $log[] = optelya_seed_list_pages();
     $log[] = optelya_seed_labels();
     $log[] = optelya_seed_studies();
+    $log[] = optelya_seed_study_list();
     $log[] = optelya_seed_system_pages();
 
     return $log;

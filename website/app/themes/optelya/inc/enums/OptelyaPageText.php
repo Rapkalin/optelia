@@ -65,6 +65,11 @@ enum OptelyaPageText: string
     case StudyOthers = 'study_others';
     case StudyContactTitle = 'study_contact_title';
 
+    // Case studies list.
+    case StudiesHead = 'studies_head';
+    case StudiesEmpty = 'studies_empty';
+    case StudiesContactTitle = 'studies_contact_title';
+
     // Agenda and all events.
     case EventsHead = 'events_head';
     case EventsUpcoming = 'events_upcoming';
@@ -150,6 +155,7 @@ enum OptelyaPageText: string
         return match (true) {
             str_starts_with($this->value, 'solutions_') => OptelyaPostType::Solution,
             str_starts_with($this->value, 'industries_') => OptelyaPostType::Industry,
+            str_starts_with($this->value, 'studies_') => OptelyaPostType::Study,
             str_starts_with($this->value, 'events_'), $this === self::AllEventsHead => OptelyaPostType::Event,
             default => null,
         };
@@ -191,6 +197,7 @@ enum OptelyaPageText: string
         return match ($type) {
             OptelyaPostType::Solution => self::SolutionsHead,
             OptelyaPostType::Industry => self::IndustriesHead,
+            OptelyaPostType::Study => self::StudiesHead,
             OptelyaPostType::Event => self::EventsHead,
             default => null,
         };
