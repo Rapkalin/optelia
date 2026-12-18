@@ -8,7 +8,7 @@
             "name": "vendor",
             "aria-label": "",
             "type": "post_object",
-            "instructions": "Donne le surtitre, le fil d'Ariane et l'aide au choix.",
+            "instructions": "Donne le surtitre, le fil d'Ariane et l'aide au choix. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -20,7 +20,8 @@
                 "optelya_vendor"
             ],
             "post_status": [
-                "publish"
+                "publish",
+                "pending"
             ],
             "taxonomy": "",
             "return_format": "id",
@@ -141,7 +142,7 @@
             "name": "proofs",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "3 études au plus, d’industries différentes de préférence, avec un chiffre clé : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel.",
+            "instructions": "3 études au plus, d’industries différentes de préférence, avec un chiffre clé : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -153,7 +154,8 @@
                 "optelya_study"
             ],
             "post_status": [
-                "publish"
+                "publish",
+                "pending"
             ],
             "taxonomy": "",
             "filters": [
@@ -487,7 +489,7 @@
                             "name": "industries",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Pastilles sous les applications.",
+                            "instructions": "Pastilles sous les applications. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -499,7 +501,8 @@
                                 "optelya_industry"
                             ],
                             "post_status": [
-                                "publish"
+                                "publish",
+                                "pending"
                             ],
                             "taxonomy": "",
                             "filters": [

@@ -101,7 +101,7 @@ function optelya_flexible_layout(OptelyaFlexibleBlock $block): ?array
                 'name' => OptelyaFlexibleBlock::SOURCE_FIELD,
                 'type' => 'post_object',
                 'post_type' => [$source->value],
-                'post_status' => ['publish'],
+                'post_status' => OptelyaPostType::LINKABLE_STATUSES,
                 'return_format' => 'id',
                 'required' => 1,
                 'allow_null' => 0,

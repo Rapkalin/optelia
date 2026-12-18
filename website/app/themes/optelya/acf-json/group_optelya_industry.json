@@ -150,7 +150,7 @@
             "name": "card_proof",
             "aria-label": "",
             "type": "post_object",
-            "instructions": "Son chiffre clé s’affiche sur la carte. Vide : pas de preuve.",
+            "instructions": "Son chiffre clé s’affiche sur la carte. Vide : pas de preuve. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -162,7 +162,8 @@
                 "optelya_study"
             ],
             "post_status": [
-                "publish"
+                "publish",
+                "pending"
             ],
             "taxonomy": "",
             "return_format": "id",
@@ -303,7 +304,7 @@
                                     "name": "solutions",
                                     "aria-label": "",
                                     "type": "relationship",
-                                    "instructions": "Le premier reçoit le lien de la carte.",
+                                    "instructions": "Le premier reçoit le lien de la carte. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -315,7 +316,8 @@
                                         "optelya_solution"
                                     ],
                                     "post_status": [
-                                        "publish"
+                                        "publish",
+                                        "pending"
                                     ],
                                     "taxonomy": "",
                                     "filters": [
@@ -334,7 +336,7 @@
                                     "name": "proof",
                                     "aria-label": "",
                                     "type": "post_object",
-                                    "instructions": "Son chiffre clé s’affiche sur la carte. Sans étude, la réponse doit être validée par un expert Optelya avant publication.",
+                                    "instructions": "Son chiffre clé s’affiche sur la carte. Sans étude, la réponse doit être validée par un expert Optelya avant publication. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -346,7 +348,8 @@
                                         "optelya_study"
                                     ],
                                     "post_status": [
-                                        "publish"
+                                        "publish",
+                                        "pending"
                                     ],
                                     "taxonomy": "",
                                     "return_format": "id",
@@ -464,7 +467,7 @@
                             "name": "other_studies",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Les études montrées dans ce bloc, dans cet ordre. Vide : choisies automatiquement parmi celles de l’industrie.",
+                            "instructions": "Les études montrées dans ce bloc, dans cet ordre. Vide : choisies automatiquement parmi celles de l’industrie. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -476,7 +479,8 @@
                                 "optelya_study"
                             ],
                             "post_status": [
-                                "publish"
+                                "publish",
+                                "pending"
                             ],
                             "taxonomy": "",
                             "filters": [
@@ -535,7 +539,7 @@
                             "name": "near_studies",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Montrés tant que l’industrie n’a pas d’étude.",
+                            "instructions": "Montrés tant que l’industrie n’a pas d’étude. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -547,7 +551,8 @@
                                 "optelya_study"
                             ],
                             "post_status": [
-                                "publish"
+                                "publish",
+                                "pending"
                             ],
                             "taxonomy": "",
                             "filters": [

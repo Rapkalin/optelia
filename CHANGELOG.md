@@ -10,6 +10,21 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.1
+
+### Corrigé
+
+- **Tous les champs qui relient des fiches** (études mises en avant d'une
+  solution, son éditeur, ses industries, études et cas proches d'une
+  industrie, éditeur d'un événement, fiche d'un bloc de page flexible…)
+  proposent désormais les fiches publiées **et en attente de relecture**,
+  jamais les brouillons. Jusqu'ici, seule la fiche étude le faisait : avec un
+  catalogue encore en relecture, les autres champs restaient vides.
+- Chaque fiche proposée est suivie de son statut : « Publié » ou « En attente
+  de relecture ».
+- Sur le site, une fiche liée n'apparaît qu'une fois publiée, l'éditeur d'une
+  solution compris.
+
 ## 5.6.0
 
 ### Ajouté

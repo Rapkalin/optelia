@@ -48,7 +48,7 @@
             "name": "vendor",
             "aria-label": "",
             "type": "post_object",
-            "instructions": "Facultatif : son nom s’affiche en étiquette.",
+            "instructions": "Facultatif : son nom s’affiche en étiquette. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -60,7 +60,8 @@
                 "optelya_vendor"
             ],
             "post_status": [
-                "publish"
+                "publish",
+                "pending"
             ],
             "taxonomy": "",
             "return_format": "id",

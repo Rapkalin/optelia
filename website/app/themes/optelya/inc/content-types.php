@@ -52,3 +52,41 @@ function optelya_register_content_types(): void
     }
 }
 add_action('init', 'optelya_register_content_types');
+
+/**
+ * Every field linking contents (relationship, post object) offers those
+ * published and pending review, whatever its group says: one rule for the
+ * whole site, new fields included.
+ *
+ * @param array<string, mixed> $field
+ * @return array<string, mixed>
+ */
+function optelya_linkable_statuses(array $field): array
+{
+    if (OptelyaPostType::areAll((array) ($field['post_type'] ?? []))) {
+        $field['post_status'] = OptelyaPostType::LINKABLE_STATUSES;
+    }
+
+    return $field;
+}
+add_filter('acf/load_field/type=relationship', 'optelya_linkable_statuses');
+add_filter('acf/load_field/type=post_object', 'optelya_linkable_statuses');
+
+/**
+ * Each content offered by a linking field, with its status: « Publié » or
+ * « En attente de relecture » (ACF's own « (pending) » replaced).
+ *
+ * @param array<string, mixed> $field
+ */
+function optelya_linkable_title(string $title, WP_Post $post, array $field): string
+{
+    if (! OptelyaPostType::areAll((array) ($field['post_type'] ?? []))) {
+        return $title;
+    }
+
+    $name = get_the_title($post);
+
+    return ($name !== '' ? $name : __('(sans titre)', 'optelya')) . ' — ' . OptelyaPostType::statusLabel($post->post_status);
+}
+add_filter('acf/fields/relationship/result', 'optelya_linkable_title', 10, 3);
+add_filter('acf/fields/post_object/result', 'optelya_linkable_title', 10, 3);

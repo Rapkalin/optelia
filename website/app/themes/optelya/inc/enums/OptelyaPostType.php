@@ -23,6 +23,13 @@ enum OptelyaPostType: string
     case Event = 'optelya_event';
 
     /**
+     * Statuses a field linking contents offers: published, and pending review
+     * so a fiche can be linked before it is published. Never drafts. On the
+     * site, a linked content shows once published.
+     */
+    public const array LINKABLE_STATUSES = ['publish', 'pending'];
+
+    /**
      * Address of the content: /solutions/optimus/.
      */
     public function slug(): string
@@ -103,5 +110,23 @@ enum OptelyaPostType: string
             self::Study => 'dashicons-chart-line',
             self::Event => 'dashicons-calendar-alt',
         };
+    }
+
+    /**
+     * Whether every type a linking field offers is one of these.
+     *
+     * @param array<mixed> $postTypes
+     */
+    public static function areAll(array $postTypes): bool
+    {
+        return $postTypes !== [] && array_diff($postTypes, array_column(self::cases(), 'value')) === [];
+    }
+
+    /**
+     * Status of a content, beside its name in a linking field.
+     */
+    public static function statusLabel(string $status): string
+    {
+        return $status === 'publish' ? __('Publié', 'optelya') : __('En attente de relecture', 'optelya');
     }
 }

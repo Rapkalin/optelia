@@ -173,11 +173,40 @@ it('names the products of a study « Solutions », as the menu does', function (
         ->and($fields['industry'])->toBe('Industrie');
 });
 
-it('offers a study the solutions and industries published or pending review, never drafts', function () {
-    $fields = array_column(optelya_test_group('study')['fields'], 'post_status', 'name');
+it('offers in every field linking contents those published or pending review, never drafts', function () {
+    $linking = [];
+    $walk = static function (array $fields) use (&$walk, &$linking): void {
+        foreach ($fields as $field) {
+            if (in_array($field['type'] ?? '', ['relationship', 'post_object'], true)) {
+                $linking[$field['key']] = $field;
+            }
 
-    expect($fields['solutions'])->toBe(['publish', 'pending'])
-        ->and($fields['industry'])->toBe(['publish', 'pending']);
+            $walk($field['sub_fields'] ?? []);
+
+            foreach ($field['layouts'] ?? [] as $layout) {
+                $walk($layout['sub_fields'] ?? []);
+            }
+        }
+    };
+
+    foreach (glob(OPTELYA_THEME_DIR . 'acf-json/*.json') as $path) {
+        $walk(json_decode((string) file_get_contents($path), true)['fields']);
+    }
+
+    expect($linking)->not->toBeEmpty();
+
+    foreach ($linking as $key => $field) {
+        expect(OptelyaPostType::areAll($field['post_type']))->toBeTrue($key)
+            ->and($field['post_status'])->toBe(OptelyaPostType::LINKABLE_STATUSES, $key);
+    }
+});
+
+it('links only contents of the site, and names the status of each', function () {
+    expect(OptelyaPostType::areAll(['optelya_study', 'optelya_solution']))->toBeTrue()
+        ->and(OptelyaPostType::areAll(['optelya_study', 'page']))->toBeFalse()
+        ->and(OptelyaPostType::areAll([]))->toBeFalse()
+        ->and(OptelyaPostType::statusLabel('publish'))->toBe('Publié')
+        ->and(OptelyaPostType::statusLabel('pending'))->toBe('En attente de relecture');
 });
 
 it('requires an Optelya view on a study to be written and signed', function () {

@@ -146,6 +146,15 @@ Cinq types de contenu, liés entre eux par des **relations** (on choisit un
 | **Étude de cas** | `/etudes-de-cas/<nom>/` | résumé (sous le titre, sur les cartes), chiffre clé et ce qu'il mesure, client, source, solutions et industrie liées (publiées ou en attente de relecture, affichées une fois publiées), PDF en téléchargement direct, visuel ; puis ses blocs, libellés (5.2.0) |
 | **Événement** | `/evenements/<nom>/` | type (webinaire, formation…), introduction, éditeur, **étiquettes**, **jours** (une ligne par journée : date, début, fin, programme du jour), lieu et précision, visuel, inscription (sur le site **ou** lien chez l'organisateur), date limite, **nombre de places**, **adresse qui reçoit les inscriptions** (saisie libre, pré-remplie) et **lien de connexion ou adresse précise**, envoyé aux seuls inscrits confirmés (inscription sur le site) ; puis ses blocs |
 
+**Relier des fiches entre elles** (études mises en avant, éditeur d'une
+solution, industrie d'une étude, cas proches, fiche d'un bloc de page
+flexible…) : tout champ de liaison propose les fiches **publiées et en attente
+de relecture**, jamais les brouillons, chacune suivie de son statut
+(« — Publié » ou « — En attente de relecture »). On peut ainsi tout relier
+avant de publier ; sur le site, une fiche liée n'apparaît qu'une fois publiée.
+La règle s'applique à tout le site, y compris aux champs ajoutés plus tard
+(`optelya_linkable_statuses()`, `inc/content-types.php`) (5.6.1).
+
 La taxonomie **Étiquettes** (*Événements → Étiquettes* : « Gratuit », « En
 anglais »…) est une liste tenue par l'administrateur et l'éditeur ; on les
 coche sur l'événement, sans pouvoir en créer depuis la fiche.

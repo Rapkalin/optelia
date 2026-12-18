@@ -108,7 +108,7 @@
             "name": "solutions",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "Seules les solutions publiées ou en attente de relecture sont proposées. Une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
+            "instructions": "Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -140,7 +140,7 @@
             "name": "industry",
             "aria-label": "",
             "type": "post_object",
-            "instructions": "Au-dessus du titre et dans les informations clés. Seules les industries publiées ou en attente de relecture sont proposées. Une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
+            "instructions": "Au-dessus du titre et dans les informations clés. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -585,7 +585,7 @@
                             "name": "other_studies",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Dans cet ordre. Vide : 3 études choisies seules, celles de la même industrie d’abord, puis celles des mêmes solutions.",
+                            "instructions": "Dans cet ordre. Vide : 3 études choisies seules, celles de la même industrie d’abord, puis celles des mêmes solutions. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -597,7 +597,8 @@
                                 "optelya_study"
                             ],
                             "post_status": [
-                                "publish"
+                                "publish",
+                                "pending"
                             ],
                             "taxonomy": "",
                             "filters": [
