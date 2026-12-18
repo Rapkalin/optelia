@@ -139,22 +139,6 @@ function optelya_confirmation_out_of_sitemap(array $args, string $postType): arr
 add_filter('wp_sitemaps_posts_query_args', 'optelya_confirmation_out_of_sitemap', 10, 2);
 
 /**
- * Home › Contact › page: the trail of a contact page.
- *
- * @return list<array{label: string, url: string}>
- */
-function optelya_contact_breadcrumb(OptelyaContactPage $page): array
-{
-    $parent = $page->parent();
-
-    return [
-        optelya_breadcrumb_home(),
-        ...($parent !== null ? [['label' => get_the_title(optelya_contact_page_id($parent)), 'url' => (string) get_permalink(optelya_contact_page_id($parent))]] : []),
-        ['label' => get_the_title(optelya_contact_page_id($page)), 'url' => ''],
-    ];
-}
-
-/**
  * Migration to 5.4.0, once per environment: both pages, published, given
  * their default texts and the steps of the homepage's contact block.
  */

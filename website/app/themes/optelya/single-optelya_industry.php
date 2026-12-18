@@ -17,37 +17,9 @@ if (! defined('ABSPATH')) {
 get_header();
 
 $industryId = (int) get_the_ID();
-$sector = get_the_title($industryId);
 $blocks = optelya_blocks($industryId);
-$studiesBlock = optelya_block($blocks, 'studies') ?? [];
-
-$studies = optelya_studies_where(static fn(array $study): bool => $study['industry'] === $industryId);
-['figured' => $figured, 'others' => $others] = optelya_split_studies($studies);
-// The studies chosen on the page, else the sector's own without a figure.
-$chosen = array_values(array_filter(array_map('optelya_study', optelya_ids($studiesBlock['other_studies'] ?? []))));
-$others = $chosen !== [] ? $chosen : $others;
-// Studies to list: the sector's, or those chosen on the page even before the sector has one.
-$hasStudies = $studies !== [] || $chosen !== [];
-$near = array_values(array_filter(array_map('optelya_study', optelya_ids($studiesBlock['near_studies'] ?? []))));
-$video = optelya_video($studiesBlock, $sector);
-$noStudy = [
-    'title' => optelya_text($studiesBlock['no_study_title'] ?? ''),
-    'text' => optelya_text($studiesBlock['no_study_text'] ?? ''),
-];
-
-// Studies of the sector, or what stands in for them: the head links to the first of these blocks shown.
-$shown = [
-    'figures' => optelya_block($blocks, 'figures') !== null && $figured !== [],
-    'studies' => $studiesBlock !== [] && ($hasStudies ? $others !== [] || $video !== null : $near !== [] || $video !== null || $noStudy['title'] !== ''),
-];
-$anchored = '';
-
-foreach ($blocks as $block) {
-    if ($shown[$block['acf_fc_layout']] ?? false) {
-        $anchored = $block['acf_fc_layout'];
-        break;
-    }
-}
+$context = optelya_industry_context($industryId, $blocks);
+$sector = $context['name'];
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
@@ -58,30 +30,15 @@ foreach ($blocks as $block) {
         'lead' => optelya_text(optelya_field('lead', $industryId)),
         'primary' => optelya_contact_link(),
         'secondary' => [
-            'label' => optelya_text(optelya_field($hasStudies ? 'studies_link' : 'near_link', $industryId)),
-            'url' => $anchored !== '' ? OptelyaSection::Studies->anchor() : '',
+            'label' => optelya_text(optelya_field($context['has_studies'] ? 'studies_link' : 'near_link', $industryId)),
+            'url' => $context['anchored'] !== '' ? OptelyaSection::Studies->anchor() : '',
             'target' => '',
         ],
         /* translators: %s: sector name */
         'media' => optelya_head_media($industryId, __('Visuel secteur', 'optelya'), sprintf(__('%s — image à fournir', 'optelya'), $sector)),
     ]); ?>
 
-    <?php optelya_render_blocks(OptelyaPostType::Industry, $blocks, [
-        'post_id' => $industryId,
-        'name' => $sector,
-        'figured' => $shown['figures'] ? $figured : [],
-        'others' => $others,
-        'has_studies' => $hasStudies,
-        'shows_studies' => $shown['studies'],
-        'near' => $near,
-        'video' => $video,
-        'no_study' => $noStudy,
-        'anchored' => $anchored,
-        // « See every study » once per page: under the other studies when they are shown, under the figures otherwise.
-        'studies_label' => OptelyaCatalog::studiesLabel(count($studies), $sector, count($figured) + count($others), optelya_label_text(OptelyaLabel::StudiesOne), optelya_label_text(OptelyaLabel::StudiesMany)),
-        'figures_link' => ! ($shown['studies'] && $hasStudies && $others !== []),
-        'section_class' => optelya_section_classes(),
-    ]); ?>
+    <?php optelya_render_blocks(OptelyaPostType::Industry, $blocks, $context + ['section_class' => optelya_section_classes()]); ?>
 </main>
 
 <?php

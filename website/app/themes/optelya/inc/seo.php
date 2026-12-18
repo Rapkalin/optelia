@@ -214,7 +214,7 @@ function optelya_meta_description(): string
         is_singular([OptelyaPostType::Industry->value, OptelyaPostType::Event->value]) => optelya_field('lead', $postId),
         is_singular(OptelyaPostType::Vendor->value) => optelya_field('tagline', $postId),
         is_singular(OptelyaPostType::Study->value) => optelya_field('summary', $postId),
-        optelya_current_contact_page() !== null => ((array) optelya_field('head', $postId))['lead'] ?? '',
+        optelya_current_contact_page() !== null, is_page() && optelya_is_flexible_page($postId) => ((array) optelya_field('head', $postId))['lead'] ?? '',
         $listHead !== null => optelya_page_head($listHead)['lead'],
         default => '',
     });
@@ -222,7 +222,7 @@ function optelya_meta_description(): string
 
 /**
  * The image of the page's box, else the visual of a solution, industry,
- * vendor, study or event on its page, else the site's sharing image, cropped to the size of
+ * vendor, study, event or flexible page on its page, else the site's sharing image, cropped to the size of
  * the previews.
  *
  * @return array{url: string, width: int, height: int, alt: string}|null
@@ -230,7 +230,9 @@ function optelya_meta_description(): string
 function optelya_share_image(): ?array
 {
     $id = optelya_attachment_id(optelya_share_field('share_image'));
-    $id = $id > 0 || ! is_singular([OptelyaPostType::Solution->value, OptelyaPostType::Industry->value, OptelyaPostType::Vendor->value, OptelyaPostType::Study->value, OptelyaPostType::Event->value]) ? $id : optelya_attachment_id(optelya_field('visual', (int) get_queried_object_id()));
+    $postId = (int) get_queried_object_id();
+    $hasVisual = is_singular(array_map(static fn(OptelyaPostType $type): string => $type->value, OptelyaPostType::cases())) || (is_page() && optelya_is_flexible_page($postId));
+    $id = $id > 0 || ! $hasVisual ? $id : optelya_attachment_id(optelya_field('visual', $postId));
     $id = $id > 0 ? $id : optelya_attachment_id(optelya_option(OptelyaSetting::ShareImage));
     $source = $id > 0 ? wp_get_attachment_image_src($id, OPTELYA_SHARE_IMAGE_SIZE) : false;
 

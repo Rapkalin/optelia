@@ -15,17 +15,13 @@ if (! defined('ABSPATH')) {
 get_header();
 
 $studyId = (int) get_the_ID();
-$title = get_the_title($studyId);
-$industryId = (int) optelya_field('industry', $studyId);
-$industry = optelya_study_sector(['industry' => $industryId]);
-$solutionIds = optelya_ids(optelya_field('solutions', $studyId));
-$pdfId = optelya_attachment_id(optelya_field('pdf', $studyId));
-$pdfSize = optelya_file_size($pdfId);
-// A PDF deleted from the server gives no link, not a broken one.
-$pdf = $pdfSize === '' ? [] : ['label' => optelya_label(OptelyaLabel::StudyPdf, ['taille' => $pdfSize]), 'url' => (string) wp_get_attachment_url($pdfId), 'target' => ''];
+$context = optelya_study_context($studyId);
+$title = $context['name'];
+$industry = optelya_study_sector(['industry' => $context['industry_id']]);
+$pdfSize = $context['pdf_size'];
 $sectionClass = optelya_section_classes(true);
 $facts = array_values(array_filter([
-    ['term' => optelya_label(OptelyaLabel::FactSolutions), 'detail' => optelya_products($solutionIds)],
+    ['term' => optelya_label(OptelyaLabel::FactSolutions), 'detail' => optelya_products($context['solution_ids'])],
     ['term' => optelya_label(OptelyaLabel::FactIndustry), 'detail' => $industry],
     ['term' => optelya_label(OptelyaLabel::FactSource), 'detail' => mb_ucfirst(optelya_text(optelya_field('source', $studyId)))],
     /* translators: %s: file size */
@@ -40,7 +36,7 @@ $facts = array_values(array_filter([
         'title' => $title,
         'lead' => optelya_text(optelya_field('summary', $studyId)),
         'primary' => optelya_contact_link(),
-        'secondary' => $pdf,
+        'secondary' => $context['pdf'],
         /* translators: %s: study title */
         'media' => optelya_head_media($studyId, __('Visuel de l’étude', 'optelya'), sprintf(__('%s — image à fournir', 'optelya'), $title)),
     ]); ?>
@@ -53,16 +49,7 @@ $facts = array_values(array_filter([
         </section>
     <?php endif; ?>
 
-    <?php optelya_render_blocks(OptelyaPostType::Study, optelya_blocks($studyId), [
-        'post_id' => $studyId,
-        'name' => $title,
-        'industry_id' => $industryId,
-        'solution_ids' => $solutionIds,
-        'figure' => optelya_text(optelya_field('figure', $studyId)),
-        'result' => optelya_text(optelya_field('result', $studyId)),
-        'pdf' => $pdf,
-        'section_class' => $sectionClass,
-    ]); ?>
+    <?php optelya_render_blocks(OptelyaPostType::Study, optelya_blocks($studyId), $context + ['section_class' => $sectionClass]); ?>
 </main>
 
 <?php

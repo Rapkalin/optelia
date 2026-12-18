@@ -1,0 +1,117 @@
+{
+    "key": "group_optelya_page_flexible",
+    "title": "Page flexible",
+    "fields": [
+        {
+            "key": "field_optelya_page_flexible_about",
+            "label": "Ce que règle cette page",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Une page libre (Services, Formation…) : son en-tête, un visuel si vous le souhaitez, puis les blocs de votre choix, dans l’ordre voulu. Tous les blocs des autres pages sont proposés, rangés par catégorie (Textes et médias, Arguments, Preuves, Catalogue, Contact). Un bloc qui montre les données d’une fiche (les preuves d’une solution, les outils d’un éditeur…) demande laquelle ; il disparaît si la fiche n’est plus publiée.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_page_flexible_head",
+            "label": "En-tête",
+            "name": "head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Sans titre, l’en-tête reprend le titre de la page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_page_flexible_visual",
+            "label": "Visuel de l’en-tête",
+            "name": "visual_part",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Facultatif : sans visuel, l’en-tête occupe toute la largeur. L’image remplit son cadre sans être déformée ; ce qui dépasse est rogné.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_visual"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_optelya_page_flexible_sections",
+            "label": "Blocs de la page",
+            "name": "sections",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "Ajoutez, glissez ou retirez les blocs ; aucun n’est imposé. Le fond des blocs alterne seul, selon leur position.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {},
+            "min": "",
+            "max": "",
+            "button_label": "Ajouter un bloc"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "optelya_page_flexible"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Page flexible (gabarit G7, 5.5.0).",
+    "show_in_rest": 0,
+    "modified": 1798100000
+}

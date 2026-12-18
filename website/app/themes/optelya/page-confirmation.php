@@ -18,7 +18,7 @@ $studies = array_slice(OptelyaCatalog::matchingStudies(optelya_catalog()['studie
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
-    <?php get_template_part('components/hero', null, optelya_hero_head((array) optelya_field('head', $pageId), 'optelya_local_link') + ['breadcrumb' => optelya_contact_breadcrumb(OptelyaContactPage::Confirmation)]); ?>
+    <?php get_template_part('components/hero', null, optelya_hero_head((array) optelya_field('head', $pageId), 'optelya_local_link') + ['breadcrumb' => optelya_page_breadcrumb($pageId)]); ?>
 
     <?php if ($studies !== []) : ?>
         <section class="section">

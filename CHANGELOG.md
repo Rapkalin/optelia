@@ -10,6 +10,28 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.5.0
+
+### Ajouté
+
+- **Page flexible** (gabarit G7) : toute page de *Pages* autre que l'accueil,
+  les listes et les pages Contact se compose d'un en-tête, d'un visuel
+  facultatif et de blocs au choix, sans bloc imposé.
+- Ses blocs sont **tous ceux des autres pages**, avec les mêmes champs, rangés
+  par catégorie : Textes et médias, Arguments, Preuves, Catalogue, Contact.
+  Un bloc qui montre les données d'une fiche (preuves d'une solution, outils
+  d'un éditeur…) demande laquelle.
+
+### Modifié
+
+- Une page existante qui affichait le contenu de l'éditeur WordPress s'affiche
+  désormais en page flexible : son contenu se saisit dans un bloc Texte.
+
+### Corrigé
+
+- Une réponse laissée vide dans « Vos enjeux, nos réponses » (fiche industrie)
+  n'affiche plus de carte blanche.
+
 ## 5.4.0
 
 ### Ajouté

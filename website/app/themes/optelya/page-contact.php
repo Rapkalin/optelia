@@ -17,7 +17,7 @@ $pageId = (int) get_queried_object_id();
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
-    <?php get_template_part('components/hero', null, optelya_hero_head((array) optelya_field('head', $pageId), 'optelya_local_link') + ['breadcrumb' => optelya_contact_breadcrumb(OptelyaContactPage::Contact)]); ?>
+    <?php get_template_part('components/hero', null, optelya_hero_head((array) optelya_field('head', $pageId), 'optelya_local_link') + ['breadcrumb' => optelya_page_breadcrumb($pageId)]); ?>
     <?php get_template_part('components/contact-block', null, optelya_contact_of(optelya_field('contact', $pageId), '')); ?>
 </main>
 

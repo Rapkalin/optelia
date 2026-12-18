@@ -59,7 +59,7 @@ function optelya_has_contact_block(): bool
 
     return match (true) {
         is_front_page() => optelya_has_block((int) get_option('page_on_front'), $contact),
-        is_page() => optelya_current_contact_page() === OptelyaContactPage::Contact,
+        is_page() => optelya_current_contact_page() === OptelyaContactPage::Contact || optelya_has_block((int) get_queried_object_id(), OptelyaFlexibleBlock::Contact->value),
         // Its form takes the registrations, or a request once they are closed; not when another site takes them.
         is_singular(OptelyaPostType::Event->value) => optelya_event_state(optelya_current_event()) !== OptelyaEventState::External,
         // A list of types, never an empty one: WordPress reads [] as « any ».
@@ -142,6 +142,23 @@ function optelya_built_url(OptelyaPostType $type, string $url): string
 function optelya_breadcrumb_home(): array
 {
     return ['label' => __('Accueil', 'optelya'), 'url' => home_url('/')];
+}
+
+/**
+ * Breadcrumb of a page of Pages: the homepage, its parents, then itself.
+ *
+ * @return list<array{label: string, url: string}>
+ */
+function optelya_page_breadcrumb(int $pageId): array
+{
+    return [
+        optelya_breadcrumb_home(),
+        ...array_map(
+            static fn(int $parentId): array => ['label' => get_the_title($parentId), 'url' => (string) get_permalink($parentId)],
+            array_reverse(array_map('intval', get_post_ancestors($pageId))),
+        ),
+        ['label' => get_the_title($pageId), 'url' => ''],
+    ];
 }
 
 /**

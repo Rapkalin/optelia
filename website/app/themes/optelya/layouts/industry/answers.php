@@ -15,7 +15,7 @@ if (! defined('ABSPATH')) {
 $context = (array) ($args ?? []);
 
 $catalog = optelya_catalog();
-$answers = array_map(static function (array $row) use ($catalog): array {
+$answers = array_values(array_filter(array_map(static function (array $row) use ($catalog): array {
     $solutions = array_values(array_filter(array_map(static fn(int $id): ?array => $catalog['solutions'][$id] ?? null, optelya_ids($row['solutions'] ?? []))));
     $products = implode(' · ', array_column($solutions, 'title'));
 
@@ -27,7 +27,7 @@ $answers = array_map(static function (array $row) use ($catalog): array {
         'proof' => optelya_study_proof(optelya_study((int) ($row['proof'] ?? 0))),
         'link' => $solutions !== [] ? optelya_view_link($solutions[0], OptelyaPostType::Solution) : [],
     ];
-}, optelya_rows($context['block']['answers'] ?? null));
+}, optelya_rows($context['block']['answers'] ?? null)), static fn(array $answer): bool => $answer['title'] !== '' || $answer['text'] !== '' || $answer['products'] !== ''));
 $sectionClass = $context['section_class'];
 ?>
 <?php if ($answers !== []) : ?>

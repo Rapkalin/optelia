@@ -16,15 +16,10 @@ if (! defined('ABSPATH')) {
 get_header();
 
 $solutionId = (int) get_the_ID();
-$product = get_the_title($solutionId);
-$vendorId = (int) optelya_field('vendor', $solutionId);
-$vendor = $vendorId > 0 ? get_the_title($vendorId) : '';
 $blocks = optelya_blocks($solutionId);
-
-$proofsBlock = optelya_block($blocks, 'proofs');
-$proofs = $proofsBlock !== null ? array_values(array_filter(array_map('optelya_study_card', optelya_ids(optelya_field('proofs', $solutionId))))) : [];
-$applications = $proofsBlock !== null && $proofs === [] ? optelya_title_text_rows($proofsBlock['applications'] ?? null) : [];
-$proofSection = $proofs !== [] ? OptelyaSection::Studies : OptelyaSection::Applications;
+$context = optelya_solution_context($solutionId, $blocks);
+$product = $context['name'];
+$vendor = $context['vendor'];
 $secondaryLabel = optelya_text(optelya_field('secondary_label', $solutionId));
 ?>
 
@@ -37,23 +32,14 @@ $secondaryLabel = optelya_text(optelya_field('secondary_label', $solutionId));
         'primary' => optelya_contact_link(),
         'secondary' => [
             'label' => OptelyaCatalog::withName($secondaryLabel, $product),
-            'url' => $proofs !== [] || $applications !== [] ? $proofSection->anchor() : '',
+            'url' => $context['proofs'] !== [] || $context['applications'] !== [] ? $context['proof_section']->anchor() : '',
             'target' => '',
         ],
         /* translators: 1: product name, 2: vendor name */
         'media' => optelya_head_media($solutionId, __('Capture d’interface', 'optelya'), sprintf(__('%1$s — visuel à fournir par %2$s', 'optelya'), $product, $vendor)),
     ]); ?>
 
-    <?php optelya_render_blocks(OptelyaPostType::Solution, $blocks, [
-        'post_id' => $solutionId,
-        'name' => $product,
-        'vendor_id' => $vendorId,
-        'vendor' => $vendor,
-        'proofs' => $proofs,
-        'applications' => $applications,
-        'proof_section' => $proofSection,
-        'section_class' => optelya_section_classes(),
-    ]); ?>
+    <?php optelya_render_blocks(OptelyaPostType::Solution, $blocks, $context + ['section_class' => optelya_section_classes()]); ?>
 </main>
 
 <?php

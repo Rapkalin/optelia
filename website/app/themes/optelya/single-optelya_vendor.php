@@ -18,9 +18,9 @@ if (! defined('ABSPATH')) {
 get_header();
 
 $vendorId = (int) get_the_ID();
-$vendor = get_the_title($vendorId);
 $blocks = optelya_blocks($vendorId);
-$solutions = optelya_solutions_of($vendorId);
+$context = optelya_vendor_context($vendorId);
+$vendor = $context['name'];
 ?>
 
 <main id="<?php echo esc_attr(OPTELYA_MAIN_CONTENT_ID); ?>">
@@ -31,20 +31,14 @@ $solutions = optelya_solutions_of($vendorId);
         'primary' => optelya_contact_link(),
         'secondary' => [
             'label' => optelya_text(optelya_field('tools_link', $vendorId)),
-            'url' => $solutions !== [] && optelya_block($blocks, 'tools') !== null ? OptelyaSection::Tools->anchor() : '',
+            'url' => $context['solutions'] !== [] && optelya_block($blocks, 'tools') !== null ? OptelyaSection::Tools->anchor() : '',
             'target' => '',
         ],
         /* translators: %s: vendor name */
         'media' => optelya_head_media($vendorId, __('Visuel éditeur', 'optelya'), sprintf(__('Logo et capture %s — à fournir', 'optelya'), $vendor)),
     ]); ?>
 
-    <?php optelya_render_blocks(OptelyaPostType::Vendor, $blocks, [
-        'post_id' => $vendorId,
-        'name' => $vendor,
-        'vendor_id' => $vendorId,
-        'solutions' => $solutions,
-        'section_class' => optelya_section_classes(),
-    ]); ?>
+    <?php optelya_render_blocks(OptelyaPostType::Vendor, $blocks, $context + ['section_class' => optelya_section_classes()]); ?>
 </main>
 
 <?php

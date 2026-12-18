@@ -10,6 +10,7 @@ dans le code les chaînes d'interface et le formulaire (voir
 | Logo et couleur de fond de l'en-tête, accroche, titre et description pour les moteurs de recherche, image de partage, profils de l'entreprise (LinkedIn…), bouton de l'en-tête, titre de la colonne contact, adresse, message « bientôt disponible » | *Réglages → Configuration* — sans logo, le nom du site s'affiche |
 | Pages d'erreur (404, 500) et page de maintenance : titres, textes, boutons | *Réglages → Configuration*, onglet « Pages d'erreur ». Les cartes de la 404 se font seules, une par liste en ligne ; leur texte est l'introduction de la liste. Avant une intervention prévue, écrire l'heure de retour dans le texte de maintenance |
 | Page Contact (`/contact/`) et page « Demande envoyée » atteinte après une demande : en-tête, titre du formulaire, études proposées | *Pages → Contact* et *Pages → Demande envoyée* (5.4.0). Elles ne vont pas à la corbeille |
+| Toute autre page (Services, Formation…) : en-tête, visuel facultatif, blocs au choix | *Pages → Ajouter* — voir [Une page flexible](#une-page-flexible-550) |
 | Adresse qui reçoit les demandes du formulaire de contact, et leurs compteurs par mois | *Contact → Configuration* et *Contact → Tableau de bord* — administrateurs et éditeurs seulement |
 | Liens de l'en-tête et du pied de page, et lesquels sont « bientôt disponibles » | *Apparence → Menus* — voir [Une section pas encore construite](#une-section-pas-encore-construite) |
 | Logiciels, éditeurs, industries, études de cas, enjeux | *Solutions*, *Éditeurs*, *Industries*, *Études de cas* — voir [Le catalogue](#le-catalogue) |
@@ -296,6 +297,36 @@ nombre de places est atteint.
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à
 blocs](#ajouter-un-type-à-blocs).
 
+### Une page flexible (5.5.0)
+
+Toute page de *Pages* autre que l'accueil, les pages de liste et les pages
+Contact est une **page flexible** (gabarit G7, `page.php`) : un en-tête (surtitre,
+titre, texte, deux liens), un **visuel facultatif** (sans lui, l'en-tête prend
+toute la largeur), puis des blocs au choix. **Aucun bloc n'est imposé** ; une
+page neuve n'en a aucun.
+
+Le menu « Ajouter un bloc » propose **tous les blocs des autres pages**, avec
+les mêmes champs, rangés en 5 catégories que porte leur nom :
+
+| Catégorie | Blocs |
+| --- | --- |
+| Textes et médias | Texte · Image et texte · Vidéos · Carrousel d'images · Démonstration · Le regard d'Optelya |
+| Arguments | Enjeux et industries · Bénéfices · Apports par lecteur · Ce qu'Optelya ajoute · Vos enjeux, nos réponses · Problème, solution, résultat · Détails techniques |
+| Preuves | Résultats chiffrés · Références (logos) · Preuves · Études chiffrées · Chiffres de l'industrie · Études et vidéo · À lire aussi · Étude complète (PDF) |
+| Catalogue | Outils · Autres solutions de l'éditeur |
+| Contact | Contact |
+
+- **Un bloc qui montre les données d'une fiche** (les preuves d'une solution,
+  les outils d'un éditeur, les chiffres d'une industrie, le PDF d'une étude…)
+  porte entre parenthèses le type de fiche et demande laquelle. Seules les
+  fiches publiées sont proposées ; si la fiche est dépubliée, le bloc disparaît.
+- Un bloc repris de l'accueil ou d'une fiche ne figure **qu'une fois** par page
+  (il porte une ancre) ; ceux des événements (texte, image et texte, vidéos,
+  carrousel) peuvent revenir.
+- **Avec un bloc Contact**, le bouton « Parler à un expert » de l'en-tête mène
+  au formulaire de la page.
+- Les blocs repris de l'accueil gardent leur fond ; les autres alternent seuls.
+
 ### Référencement et partage d'une page
 
 Dans la **colonne de droite** de chaque fiche (et de chaque page sauf
@@ -427,7 +458,15 @@ un gabarit n'a pas de layout, ou si une section peut être ajoutée deux fois.
 
 Le gabarit de la fiche (`single-optelya_<type>.php`) rend l'en-tête puis
 `optelya_render_blocks()` (`inc/blocks.php`), qui choisit le fichier par le nom
-du layout, filtré par la liste des fichiers présents.
+du layout, filtré par la liste des fichiers présents. Les valeurs calculées par
+la fiche viennent de `optelya_block_context()` (`inc/block-contexts.php`), que
+la page flexible appelle aussi sur la fiche choisie dans le bloc.
+
+3. Proposer le bloc à la page flexible : un cas dans
+   `inc/enums/OptelyaFlexibleBlock.php`, avec sa catégorie et, s'il lit des
+   données de la fiche, son type dans `source()`.
+   `tests/Unit/FlexiblePageTest.php` échoue si un bloc manque, ou si un bloc
+   qui lit une fiche ne la demande pas.
 
 ### Ajouter un type à blocs
 

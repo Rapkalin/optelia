@@ -185,6 +185,25 @@ final class OptelyaCatalog
      * page when it has that section too: the header button then opens the
      * page's own contact block.
      */
+    /**
+     * The section anchors of a block not yet used on the page, the others
+     * dropped: several blocks may target the same one (#etudes).
+     *
+     * @param list<string> $seen anchors already on the page, completed
+     */
+    public static function firstAnchors(string $html, array &$seen): string
+    {
+        return (string) preg_replace_callback('/(<section\b[^>]*?)\s+id="([^"]*)"/', static function (array $match) use (&$seen): string {
+            if (in_array($match[2], $seen, true)) {
+                return $match[1];
+            }
+
+            $seen[] = $match[2];
+
+            return $match[0];
+        }, $html);
+    }
+
     public static function localAnchor(string $url, string $anchor, bool $pageHasIt): string
     {
         return $pageHasIt && parse_url($url, PHP_URL_FRAGMENT) === $anchor ? '#' . $anchor : $url;
