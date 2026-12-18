@@ -180,8 +180,10 @@ function optelya_form_is_posted(OptelyaForm $form): bool
 }
 
 /**
- * A success redirects (refreshing does not send twice); a failure renders the
- * page again with what was typed.
+ * A success redirects (refreshing does not send twice): a contact request to
+ * the page « Demande envoyée » (decision 16), a registration back to its
+ * event with its message. A failure renders the page again with what was
+ * typed.
  *
  * @param array{values: array<string, string>, invalid: list<OptelyaContactField>} $checked
  */
@@ -193,6 +195,13 @@ function optelya_form_finish(OptelyaForm $form, OptelyaContactOutcome $outcome, 
         optelya_contact_state(['outcome' => $outcome] + $checked);
 
         return;
+    }
+
+    $confirmation = $form === OptelyaForm::Contact ? optelya_confirmation_url() : '';
+
+    if ($confirmation !== '') {
+        wp_safe_redirect($confirmation, 303);
+        exit;
     }
 
     $page = get_permalink();

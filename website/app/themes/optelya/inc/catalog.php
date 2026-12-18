@@ -59,6 +59,7 @@ function optelya_has_contact_block(): bool
 
     return match (true) {
         is_front_page() => optelya_has_block((int) get_option('page_on_front'), $contact),
+        is_page() => optelya_current_contact_page() === OptelyaContactPage::Contact,
         // Its form takes the registrations, or a request once they are closed; not when another site takes them.
         is_singular(OptelyaPostType::Event->value) => optelya_event_state(optelya_current_event()) !== OptelyaEventState::External,
         // A list of types, never an empty one: WordPress reads [] as « any ».

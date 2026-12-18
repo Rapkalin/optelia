@@ -382,3 +382,32 @@ function optelya_seed_study_texts_data(): array
         OptelyaPageText::StudiesContactTitle->value => 'Un cas proche du vôtre ? Parlons-en.',
     ];
 }
+
+/**
+ * Default texts of the contact pages (template G8), by page then field. The
+ * contact block takes its steps from the homepage's.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function optelya_seed_contact_pages_data(): array
+{
+    return [
+        OptelyaContactPage::Contact->value => [
+            'head' => [
+                'eyebrow' => 'Contact',
+                'title' => 'Parlons de votre projet de simulation.',
+                'lead' => 'Un expert vous répond rapidement, par e-mail, ou par téléphone si vous l’indiquez.',
+            ],
+            'contact' => ['title' => 'Décrivez votre besoin'],
+        ],
+        OptelyaContactPage::Confirmation->value => [
+            'head' => [
+                'eyebrow' => 'Demande envoyée',
+                'title' => 'Merci, votre demande est bien partie.',
+                'lead' => 'Un expert Optelya vous répond rapidement.',
+                'primary_link' => ['title' => 'Retour à l’accueil', 'url' => '{home}', 'target' => ''],
+            ],
+            'studies' => ['title' => 'En attendant, des cas proches', 'intro' => ''],
+        ],
+    ];
+}

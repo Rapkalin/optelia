@@ -1,0 +1,98 @@
+{
+    "key": "group_optelya_page_contact",
+    "title": "Page « Contact »",
+    "fields": [
+        {
+            "key": "field_optelya_page_contact_about",
+            "label": "Ce que règle cette page",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Les textes de la page Contact (/contact/) : son en-tête et son formulaire. Le formulaire lui-même (ses champs, ses destinataires) se règle dans Contact → Configuration. Cette page ne se supprime pas.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_page_contact_head",
+            "label": "En-tête",
+            "name": "head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Le délai de réponse annoncé ici doit être celui que tient l’équipe.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_page_contact_contact",
+            "label": "Formulaire",
+            "name": "contact",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_contact"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "optelya_page_contact"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Textes de la page Contact (gabarit G8, 5.4.0).",
+    "show_in_rest": 0,
+    "modified": 1798000000
+}

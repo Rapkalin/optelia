@@ -214,6 +214,7 @@ function optelya_meta_description(): string
         is_singular([OptelyaPostType::Industry->value, OptelyaPostType::Event->value]) => optelya_field('lead', $postId),
         is_singular(OptelyaPostType::Vendor->value) => optelya_field('tagline', $postId),
         is_singular(OptelyaPostType::Study->value) => optelya_field('summary', $postId),
+        optelya_current_contact_page() !== null => ((array) optelya_field('head', $postId))['lead'] ?? '',
         $listHead !== null => optelya_page_head($listHead)['lead'],
         default => '',
     });

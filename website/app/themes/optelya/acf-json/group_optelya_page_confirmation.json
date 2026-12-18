@@ -1,0 +1,98 @@
+{
+    "key": "group_optelya_page_confirmation",
+    "title": "Page « Demande envoyée »",
+    "fields": [
+        {
+            "key": "field_optelya_page_confirmation_about",
+            "label": "Ce que règle cette page",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "La page qui s’affiche après chaque demande envoyée par un formulaire de contact du site (décision 16). Elle n’est ni indexée ni dans le plan du site, et ne se supprime pas. Les inscriptions aux événements gardent leur message sur la page de l’événement.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_optelya_page_confirmation_head",
+            "label": "En-tête",
+            "name": "head",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_page_head"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_optelya_page_confirmation_studies",
+            "label": "Études proposées",
+            "name": "studies",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Au-dessus de 3 études publiées, les chiffrées d’abord. Sans étude publiée, la section ne s’affiche pas.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_optelya_part_heading"
+            ],
+            "display": "group",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "optelya_page_confirmation"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Textes de la page atteinte après une demande de contact (gabarit G8, 5.4.0).",
+    "show_in_rest": 0,
+    "modified": 1798000000
+}

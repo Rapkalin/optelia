@@ -10,6 +10,20 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.4.0
+
+### Ajouté
+
+- **Page Contact** (gabarit G8, `/contact/`) : un en-tête et le formulaire de
+  contact. Ses textes se saisissent sur la page, dans *Pages → Contact*.
+- **Page « Demande envoyée »** (`/contact/demande-envoyee/`, décision 16) :
+  après chaque demande envoyée depuis un formulaire de contact du site, la
+  personne y arrive : remerciement, retour à l'accueil, puis 3 études à lire.
+  Elle n'est ni indexée ni dans le plan du site. Les inscriptions aux
+  événements gardent leur message sur la page de l'événement.
+- Les deux pages sont créées au déploiement et ne peuvent pas être mises à la
+  corbeille.
+
 ## 5.3.0
 
 ### Ajouté

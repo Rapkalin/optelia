@@ -10,13 +10,16 @@ Section *Contact* de l'accueil (`#expert`). Le traitement est dans
 1. Le visiteur remplit 3 champs obligatoires (nom, e-mail, société) et 2
    facultatifs (téléphone, projet).
 2. Le formulaire est envoyé **à la page elle-même**, sans JavaScript.
-3. Réussite → redirection `?contact=sent#contact-status` (un rafraîchissement ne
-   renvoie pas la demande) et message de confirmation.
+3. Réussite → redirection (303, un rafraîchissement ne renvoie pas la demande)
+   vers la page **« Demande envoyée »** (`/contact/demande-envoyee/`, décision
+   16, 5.4.0 ; `inc/contact-pages.php`). Si cette page n'est pas publiée, ou
+   pour une inscription à un événement : retour sur la page avec
+   `?contact=…#contact-status` et le message de confirmation.
 4. Échec → la page revient avec le message, les valeurs saisies et les champs
    en défaut signalés (`aria-invalid`), chacun avec un message qui dit quoi
    corriger (RGAA 11.11).
 
-Dans les deux cas, la page revient sur l'ancre `#contact-status` : le message
+Quand la page revient (échec, inscription), elle revient sur l'ancre `#contact-status` : le message
 de résultat, focalisable (`tabindex="-1"`). Le navigateur lui donne le focus à
 l'arrivée, sans script, et le titre de la page commence par « Erreur : » ou
 « Demande envoyée : ». Viser la section (`#expert`) ne marchait pas : en
