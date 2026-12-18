@@ -28,6 +28,9 @@ final class OptelyaEvent
     /** Address parameter of the year on the page of every event (?annee=2026). */
     public const string YEAR_PARAMETER = 'annee';
 
+    /** Address parameter of the agenda's preview, with the events pending review (?apercu=1). */
+    public const string PREVIEW_PARAMETER = 'apercu';
+
     private const array WEEKDAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
     private const array MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     private const array SHORT_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -246,5 +249,24 @@ final class OptelyaEvent
     private static function time(string $value): string
     {
         return preg_match('/^([01]\d|2[0-3]):([0-5]\d)(:[0-5]\d)?$/', trim($value), $matches) === 1 ? $matches[1] . ':' . $matches[2] : '';
+    }
+
+    /**
+     * The published events, then those pending review not among them, each
+     * marked by a first tag.
+     *
+     * @param array<array<string, mixed>> $published
+     * @param list<array<string, mixed>>  $pending
+     * @return list<array<string, mixed>>
+     */
+    public static function withPending(array $published, array $pending, string $pendingTag): array
+    {
+        $ids = array_column($published, 'id');
+        $marked = array_map(
+            static fn(array $event): array => ['tags' => [$pendingTag, ...(array) ($event['tags'] ?? [])]] + $event,
+            array_filter($pending, static fn(array $event): bool => ! in_array($event['id'] ?? null, $ids, true)),
+        );
+
+        return [...array_values($published), ...array_values($marked)];
     }
 }

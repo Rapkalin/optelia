@@ -10,6 +10,18 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.0
+
+### Ajouté
+
+- **Aperçu de l'agenda** : sur un événement en attente de relecture, le lien
+  « Voir dans l'agenda (aperçu) » de l'encadré *Publier* ouvre la page
+  Événements avec sa frise telle qu'elle sera une fois l'événement publié. Les
+  événements en relecture y portent la pastille « En attente de relecture » et
+  mènent à leur aperçu. Réservé aux comptes qui modifient les pages (chacun
+  voit ceux qu'il peut modifier) ; les visiteurs ne voient rien de changé, et
+  l'aperçu n'est pas indexé.
+
 ## 5.5.0
 
 ### Ajouté

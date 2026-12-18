@@ -293,6 +293,12 @@ nombre de places est atteint.
 *Tous les événements* (`/evenements/tous/`) les classe par année
 (`?annee=2025`) ; une année sans événement répond « page introuvable ».
 
+**Avant de publier un événement en attente de relecture**, le lien « Voir dans
+l'agenda (aperçu) » de l'encadré *Publier* ouvre l'agenda (`/evenements/?apercu=1`)
+avec sa frise, cet événement compris, marqué « En attente de relecture » (5.6.0).
+Seuls les comptes qui modifient les pages y ont accès, chacun pour les
+événements qu'il peut modifier ; l'aperçu n'est ni indexé ni mis en cache.
+
 **Les prochains types de contenu suivent la même règle** (service…) :
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à
 blocs](#ajouter-un-type-à-blocs).

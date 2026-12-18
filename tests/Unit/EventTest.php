@@ -96,3 +96,14 @@ it('tells where an event stands: ended first, then external, open or closed', fu
         ->and(OptelyaEvent::state($days, OptelyaEvent::REGISTRATION_EXTERNAL, '2026-12-08', $before))->toBe(OptelyaEventState::External)
         ->and(OptelyaEvent::state($days, OptelyaEvent::REGISTRATION_EXTERNAL, '', optelya_test_now('2026-12-10 12:00')))->toBe(OptelyaEventState::Ended);
 });
+
+it('adds the events pending review after the published ones, marked, each once', function (): void {
+    $published = [7 => ['id' => 7, 'tags' => ['Webinaire']]];
+    $pending = [['id' => 7, 'tags' => []], ['id' => 9, 'tags' => ['Formation']], ['id' => 11]];
+
+    expect(OptelyaEvent::withPending($published, $pending, 'En attente'))->toBe([
+        ['id' => 7, 'tags' => ['Webinaire']],
+        ['tags' => ['En attente', 'Formation'], 'id' => 9],
+        ['tags' => ['En attente'], 'id' => 11],
+    ]);
+});
