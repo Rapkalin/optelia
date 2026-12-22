@@ -25,7 +25,7 @@ enum OptelyaPostType: string
     /**
      * Statuses a field linking contents offers: published, and pending review
      * so a fiche can be linked before it is published. Never drafts. On the
-     * site, a linked content shows once published.
+     * site, a linked content shows once published (optelya_is_shown()).
      */
     public const array LINKABLE_STATUSES = ['publish', 'pending'];
 

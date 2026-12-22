@@ -115,7 +115,8 @@ function optelya_built_types(bool $archive = false): array
  */
 function optelya_is_live_list(OptelyaPostType $type): bool
 {
-    return optelya_is_built($type, true) && optelya_catalog()[$type->catalogKey()] !== [];
+    // Even in a preview: a list with nothing published answers 404.
+    return optelya_is_built($type, true) && optelya_published_catalog()[$type->catalogKey()] !== [];
 }
 
 /**
@@ -324,16 +325,40 @@ function optelya_title_text_rows(mixed $value): array
 }
 
 /**
- * Published IDs of a content type, in the order of the admin (page order,
- * then creation).
+ * Whether the current page is the preview of a content by someone who can
+ * edit it: the contents pending review it links to show, as they will once
+ * published.
+ */
+function optelya_is_content_preview(): bool
+{
+    return did_action('wp') > 0 && is_preview() && current_user_can('edit_post', (int) get_queried_object_id());
+}
+
+/**
+ * Whether the current page shows a linked content: published, or pending
+ * review in a preview by someone who can edit it.
+ */
+function optelya_is_shown(int $postId): bool
+{
+    return match (get_post_status($postId)) {
+        'publish' => true,
+        'pending' => optelya_is_content_preview() && current_user_can('edit_post', $postId),
+        default => false,
+    };
+}
+
+/**
+ * IDs of a content type in the order of the admin (page order, then
+ * creation).
  *
+ * @param list<string> $statuses
  * @return list<int>
  */
-function optelya_published_ids(OptelyaPostType $type): array
+function optelya_ordered_ids(OptelyaPostType $type, array $statuses): array
 {
     return array_map('intval', get_posts([
         'post_type' => $type->value,
-        'post_status' => 'publish',
+        'post_status' => $statuses,
         'numberposts' => -1,
         'fields' => 'ids',
         'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC'],
@@ -349,10 +374,9 @@ function optelya_ids(mixed $value): array
 }
 
 /**
- * The published catalogue as plain values, in display order: the one read
- * behind the lists, the pages and the vendor labels of every card. Cached
- * (OptelyaCacheKey::Catalog), emptied whenever a content of the catalogue or
- * an issue changes.
+ * The catalogue as plain values, in display order: the one read behind the
+ * lists, the pages and the vendor labels of every card. The published one,
+ * and in a content's preview those pending review too, never cached.
  *
  * @return array{
  *     issues: list<array{slug: string, name: string, description: string, order: int}>,
@@ -364,6 +388,21 @@ function optelya_ids(mixed $value): array
  * }
  */
 function optelya_catalog(): array
+{
+    static $preview = null;
+
+    return optelya_is_content_preview()
+        ? $preview ??= optelya_build_catalog(OptelyaPostType::LINKABLE_STATUSES)
+        : optelya_published_catalog();
+}
+
+/**
+ * The published catalogue, cached (OptelyaCacheKey::Catalog), emptied whenever
+ * a content of the catalogue or an issue changes.
+ *
+ * @return array<string, mixed> See optelya_catalog().
+ */
+function optelya_published_catalog(): array
 {
     static $catalog = null;
 
@@ -377,14 +416,15 @@ function optelya_catalog(): array
 }
 
 /**
+ * @param list<string> $statuses
  * @return array<string, mixed> See optelya_catalog().
  */
-function optelya_build_catalog(): array
+function optelya_build_catalog(array $statuses = ['publish']): array
 {
     $ids = [];
 
     foreach (OptelyaPostType::cases() as $type) {
-        $ids[$type->catalogKey()] = optelya_published_ids($type);
+        $ids[$type->catalogKey()] = array_values(array_filter(optelya_ordered_ids($type, $statuses), 'optelya_is_shown'));
     }
 
     // Posts, fields and issues in a few queries, not one per card.
@@ -395,7 +435,7 @@ function optelya_build_catalog(): array
     $text = static fn(int $id, string $name): string => optelya_text(optelya_field($name, $id));
     // Every entry: its ID, title and address, then the fields of its type; keyed by ID.
     $entries = static fn(string $kind, callable $fields): array => array_combine($ids[$kind], array_map(
-        static fn(int $id): array => ['id' => $id, 'title' => get_the_title($id), 'url' => (string) get_permalink($id), 'slug' => (string) get_post_field('post_name', $id)] + $fields($id),
+        static fn(int $id): array => ['id' => $id, 'title' => get_the_title($id), 'url' => (string) (get_post_status($id) === 'publish' ? get_permalink($id) : get_preview_post_link($id)), 'slug' => (string) get_post_field('post_name', $id)] + $fields($id),
         $ids[$kind],
     ));
 

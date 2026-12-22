@@ -121,7 +121,8 @@ function optelya_flexible_layout(OptelyaFlexibleBlock $block): ?array
 
 /**
  * Renders the blocks of a flexible page in their order. A block that shows a
- * content's data takes it from the content chosen, while it is published.
+ * content's data takes it from the content chosen, while it is shown
+ * (optelya_is_shown()).
  */
 function optelya_render_flexible_blocks(int $pageId): void
 {
@@ -165,7 +166,7 @@ function optelya_render_flexible_block(OptelyaFlexibleBlock $block, ?OptelyaPost
     $source = $block->source();
     $sourceId = (int) ($fields[OptelyaFlexibleBlock::SOURCE_FIELD] ?? 0);
 
-    if ($source !== null && (get_post_type($sourceId) !== $source->value || get_post_status($sourceId) !== 'publish')) {
+    if ($source !== null && (get_post_type($sourceId) !== $source->value || ! optelya_is_shown($sourceId))) {
         return;
     }
 

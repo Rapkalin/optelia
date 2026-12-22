@@ -10,6 +10,17 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.3
+
+### Corrigé
+
+- **Prévisualisation d'une fiche ou d'une page** : les fiches liées encore en
+  attente de relecture (éditeur, solutions, industries, études, fiche d'un bloc
+  de page flexible) s'y affichent, telles qu'elles seront une fois publiées,
+  et mènent à leur propre aperçu. Jusqu'ici, seules les fiches déjà publiées y
+  apparaissaient. Chacun voit les fiches qu'il peut modifier ; rien ne change
+  pour les visiteurs, et les brouillons restent masqués.
+
 ## 5.6.2
 
 ### Corrigé

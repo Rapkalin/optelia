@@ -152,6 +152,8 @@ flexible…) : tout champ de liaison propose les fiches **publiées et en attent
 de relecture**, jamais les brouillons, chacune suivie de son statut
 (« — Publié » ou « — En attente de relecture »). On peut ainsi tout relier
 avant de publier ; sur le site, une fiche liée n'apparaît qu'une fois publiée.
+La **prévisualisation** montre aussi les fiches liées en attente de relecture
+que le compte peut modifier (`optelya_is_shown()`, `inc/catalog.php`) (5.6.3).
 La règle s'applique à tout le site, y compris aux champs ajoutés plus tard
 (`optelya_linkable_statuses()`, `inc/content-types.php`) (5.6.1).
 
