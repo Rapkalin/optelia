@@ -31,11 +31,21 @@ function get_queried_object_id(): int
     return 10;
 }
 
-function current_user_can(string $capability, int $postId): bool
+function is_post_type_archive(): bool
 {
+    return $GLOBALS['optelya_test_list'] ?? false;
+}
+
+function current_user_can(string $capability, int $postId = 0): bool
+{
+    if ($capability === 'edit_pages') {
+        return $GLOBALS['optelya_test_editable'] !== [];
+    }
+
     return in_array($postId, $GLOBALS['optelya_test_editable'], true);
 }
 
+require_once OPTELYA_THEME_DIR . 'inc/enums/OptelyaPostType.php';
 require_once OPTELYA_THEME_DIR . 'inc/catalog.php';
 
 /**
@@ -61,4 +71,20 @@ it('shows a preview the contents pending review the user can edit, never drafts'
 it('ignores the preview parameter from whoever cannot edit the page', function (): void {
     expect(optelya_test_shown(true, []))->toBe([1])
         ->and(optelya_test_shown(true, [2, 4]))->toBe([1]);
+});
+
+it('shows a list its contents pending review only in its preview, by an editor', function (string $parameter, array $editable, array $shown): void {
+    $GLOBALS['optelya_test_list'] = true;
+    $_GET = $parameter === '' ? [] : [$parameter => '1'];
+
+    expect(optelya_test_shown(false, $editable))->toBe($shown);
+})->with([
+    'from the event' => ['apercu', [2], [1, 2]],
+    'WordPress button' => ['preview_id', [2], [1, 2]],
+    'WordPress link' => ['preview', [2], [1, 2]],
+    'no preview' => ['', [2], [1]],
+    'visitor' => ['preview_id', [], [1]],
+])->after(function (): void {
+    $GLOBALS['optelya_test_list'] = false;
+    $_GET = [];
 });

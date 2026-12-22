@@ -88,7 +88,7 @@ function optelya_study_page_url(int $page, array $query = []): string
     $url = (string) get_post_type_archive_link(OptelyaPostType::Study->value);
     $url = $page > 1 ? user_trailingslashit(trailingslashit($url) . 'page/' . $page) : $url;
 
-    return add_query_arg(array_map('rawurlencode', $query), $url);
+    return optelya_keep_list_preview(add_query_arg(array_map('rawurlencode', $query), $url));
 }
 
 /**
@@ -99,6 +99,10 @@ function optelya_study_list_query(WP_Query $query): void
 {
     if (! is_admin() && $query->is_main_query() && $query->is_post_type_archive(OptelyaPostType::Study->value)) {
         $query->set('posts_per_page', OptelyaCatalog::STUDIES_PER_PAGE);
+
+        if (optelya_is_list_preview()) {
+            $query->set('post_status', OptelyaPostType::LINKABLE_STATUSES);
+        }
     }
 }
 add_action('pre_get_posts', 'optelya_study_list_query');

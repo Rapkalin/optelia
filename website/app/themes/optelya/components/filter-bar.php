@@ -23,6 +23,9 @@ $reset = (string) ($args['reset'] ?? '');
 $searchName = OptelyaStudyFilter::Search->value;
 ?>
 <form class="card filter-bar" role="search" method="get" action="<?php echo esc_url((string) ($args['action'] ?? '')); ?>" aria-label="<?php esc_attr_e('Filtrer les études', 'optelya'); ?>" data-filter-bar>
+    <?php if (optelya_is_list_preview()) : /* A GET form drops the parameters of its action. */ ?>
+        <input type="hidden" name="<?php echo esc_attr(OptelyaPostType::PREVIEW_PARAMETER); ?>" value="1">
+    <?php endif; ?>
     <div class="filter-bar__fields">
         <?php foreach ($fields as $field) : ?>
             <div class="filter-bar__field">

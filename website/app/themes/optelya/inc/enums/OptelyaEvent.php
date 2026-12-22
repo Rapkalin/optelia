@@ -28,9 +28,6 @@ final class OptelyaEvent
     /** Address parameter of the year on the page of every event (?annee=2026). */
     public const string YEAR_PARAMETER = 'annee';
 
-    /** Address parameter of the agenda's preview, with the events pending review (?apercu=1). */
-    public const string PREVIEW_PARAMETER = 'apercu';
-
     private const array WEEKDAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
     private const array MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     private const array SHORT_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];

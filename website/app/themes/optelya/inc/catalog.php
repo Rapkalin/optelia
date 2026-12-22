@@ -240,10 +240,8 @@ function optelya_current_list(): ?OptelyaPostType
     // « any archive » to WordPress (with nothing published, every list showed).
     $type = is_post_type_archive() ? OptelyaPostType::tryFrom((string) get_query_var('post_type')) : null;
 
-    // The agenda's preview opens before any event is published.
-    $isShown = $type !== null && (optelya_is_live_list($type) || ($type === OptelyaPostType::Event && optelya_is_agenda_preview()));
-
-    return $isShown ? $type : null;
+    // A preview opens before anything is published.
+    return $type !== null && (optelya_is_live_list($type) || optelya_is_list_preview()) ? $type : null;
 }
 
 /**
@@ -328,13 +326,35 @@ function optelya_title_text_rows(mixed $value): array
 }
 
 /**
+ * A list as it will be once its contents pending review are published: for
+ * whoever can edit pages, never cached nor indexed. Opened by « Prévisualiser »
+ * on the page of the list's texts, whose address is the list's (WordPress adds
+ * `preview` or `preview_id`), or from an event pending review.
+ */
+function optelya_is_list_preview(): bool
+{
+    return is_post_type_archive()
+        && array_intersect_key($_GET, [OptelyaPostType::PREVIEW_PARAMETER => 1, 'preview' => 1, 'preview_id' => 1]) !== []
+        && current_user_can('edit_pages');
+}
+
+/**
+ * Address of a page of a list, kept in its preview.
+ */
+function optelya_keep_list_preview(string $url): string
+{
+    return optelya_is_list_preview() ? add_query_arg(OptelyaPostType::PREVIEW_PARAMETER, '1', $url) : $url;
+}
+
+/**
  * Whether the current page is the preview of a content by someone who can
- * edit it: the contents pending review it links to show, as they will once
- * published.
+ * edit it, or of a list: the contents pending review it links to show, as
+ * they will once published.
  */
 function optelya_is_content_preview(): bool
 {
-    return did_action('wp') > 0 && is_preview() && current_user_can('edit_post', (int) get_queried_object_id());
+    return did_action('wp') > 0
+        && (optelya_is_list_preview() || (is_preview() && current_user_can('edit_post', (int) get_queried_object_id())));
 }
 
 /**
@@ -437,8 +457,9 @@ function optelya_build_catalog(array $statuses = ['publish']): array
 
     $text = static fn(int $id, string $name): string => optelya_text(optelya_field($name, $id));
     // Every entry: its ID, title and address, then the fields of its type; keyed by ID.
+    // Pending review, a content may have no slug yet: the filters of the studies need one.
     $entries = static fn(string $kind, callable $fields): array => array_combine($ids[$kind], array_map(
-        static fn(int $id): array => ['id' => $id, 'title' => get_the_title($id), 'url' => (string) (get_post_status($id) === 'publish' ? get_permalink($id) : get_preview_post_link($id)), 'slug' => (string) get_post_field('post_name', $id)] + $fields($id),
+        static fn(int $id): array => ['id' => $id, 'title' => get_the_title($id), 'url' => (string) (get_post_status($id) === 'publish' ? get_permalink($id) : get_preview_post_link($id)), 'slug' => (string) get_post_field('post_name', $id) ?: sanitize_title(get_the_title($id))] + $fields($id),
         $ids[$kind],
     ));
 

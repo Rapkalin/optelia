@@ -100,6 +100,7 @@ add_action('wp_head', 'optelya_print_archive_canonical', 1);
 function optelya_noindex_unbuilt_pages(array $robots): array
 {
     return match (true) {
+        optelya_is_list_preview() => wp_robots_no_robots($robots),
         optelya_is_indexable() || is_404() || is_search() => $robots,
         // Its studies are worth following, not its copy of the list.
         optelya_is_filtered_study_list() => ['noindex' => true] + $robots,

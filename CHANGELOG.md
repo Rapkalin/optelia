@@ -10,6 +10,16 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.10
+
+### Corrigé
+
+- **Aperçu des listes** : « Prévisualiser » sur les pages Solutions, Industries
+  et Études de cas montre la liste avec ses fiches en attente de relecture, même
+  si rien n'est encore publié. Il répondait « page introuvable ». Les filtres et
+  les pages suivantes des études restent en aperçu. Rien ne change pour les
+  visiteurs.
+
 ## 5.6.9
 
 ### Corrigé

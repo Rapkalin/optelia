@@ -318,6 +318,10 @@ Seuls les comptes qui modifient les pages y ont accès, chacun pour les
 s'ouvre même si aucun événement n'est encore publié (5.6.8).
 « Prévisualiser » sur la page *Pages → Événements* ouvre le même aperçu (5.6.9).
 
+**Avant de publier le catalogue**, « Prévisualiser » sur les pages Solutions,
+Industries et Études de cas montre de même la liste avec ses fiches en attente
+de relecture (5.6.10), jamais les brouillons (`optelya_is_list_preview()`).
+
 **Les prochains types de contenu suivent la même règle** (service…) :
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à
 blocs](#ajouter-un-type-à-blocs).

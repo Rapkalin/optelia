@@ -29,6 +29,9 @@ enum OptelyaPostType: string
      */
     public const array LINKABLE_STATUSES = ['publish', 'pending'];
 
+    /** In the address of a list, its preview (optelya_is_list_preview()). */
+    public const string PREVIEW_PARAMETER = 'apercu';
+
     /**
      * Address of the content: /solutions/optimus/.
      */

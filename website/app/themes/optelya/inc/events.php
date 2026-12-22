@@ -49,25 +49,12 @@ function optelya_now(): DateTimeImmutable
  */
 function optelya_events(): array
 {
-    $events = optelya_is_agenda_preview()
-        ? OptelyaEvent::withPending(optelya_catalog()['events'], optelya_pending_events(), __('En attente de relecture', 'optelya'))
+    $events = optelya_is_list_preview()
+        ? OptelyaEvent::withPending(optelya_published_catalog()['events'], optelya_pending_events(), __('En attente de relecture', 'optelya'))
         : array_values(optelya_catalog()['events']);
     usort($events, static fn(array $a, array $b): int => OptelyaEvent::startsAt($a['days']) <=> OptelyaEvent::startsAt($b['days']));
 
     return $events;
-}
-
-/**
- * The agenda and its lists as they will be once the events pending review are
- * published: for whoever can edit pages, never cached nor indexed. Opened from
- * an event pending review, or by « Prévisualiser » on the page « Événements »,
- * whose address is the list's (WordPress adds `preview` or `preview_id`).
- */
-function optelya_is_agenda_preview(): bool
-{
-    return is_post_type_archive(OptelyaPostType::Event->value)
-        && array_intersect_key($_GET, [OptelyaEvent::PREVIEW_PARAMETER => 1, 'preview' => 1, 'preview_id' => 1]) !== []
-        && current_user_can('edit_pages');
 }
 
 /**
@@ -86,16 +73,6 @@ function optelya_pending_events(): array
 }
 
 /**
- * @param array<string, bool|string> $robots
- * @return array<string, bool|string>
- */
-function optelya_agenda_preview_robots(array $robots): array
-{
-    return optelya_is_agenda_preview() ? wp_robots_no_robots($robots) : $robots;
-}
-add_filter('wp_robots', 'optelya_agenda_preview_robots');
-
-/**
  * On an event pending review, the link to the agenda that shows it.
  */
 function optelya_agenda_preview_link(WP_Post $post): void
@@ -104,7 +81,7 @@ function optelya_agenda_preview_link(WP_Post $post): void
         return;
     }
 
-    $url = add_query_arg(OptelyaEvent::PREVIEW_PARAMETER, '1', (string) get_post_type_archive_link(OptelyaPostType::Event->value));
+    $url = add_query_arg(OptelyaPostType::PREVIEW_PARAMETER, '1', (string) get_post_type_archive_link(OptelyaPostType::Event->value));
     printf('<div class="misc-pub-section"><a href="%s" target="_blank" rel="noopener">%s</a></div>', esc_url($url), esc_html__('Voir dans l’agenda (aperçu)', 'optelya'));
 }
 add_action('post_submitbox_misc_actions', 'optelya_agenda_preview_link');
@@ -182,7 +159,7 @@ function optelya_all_events_url(int $year = 0): string
 {
     $url = trailingslashit((string) get_post_type_archive_link(OptelyaPostType::Event->value)) . OPTELYA_ALL_EVENTS_PATH . '/';
 
-    $url = optelya_is_agenda_preview() ? add_query_arg(OptelyaEvent::PREVIEW_PARAMETER, '1', $url) : $url;
+    $url = optelya_keep_list_preview($url);
 
     return $year === 0 || $year === optelya_default_events_year() ? $url : add_query_arg(OptelyaEvent::YEAR_PARAMETER, $year, $url);
 }
