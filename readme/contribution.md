@@ -385,8 +385,10 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
   et signé (décision 15) : sans texte, le bloc ne s'affiche pas. Le client n'est
   affiché que sur les cartes chiffrées ;
 
-- le fil d'Ariane (Accueil › Solutions › éditeur › produit) — une étape dont la
-  page n'est pas encore construite s'affiche sans lien ;
+- le fil d'Ariane : Accueil › liste du type de la fiche (Solutions, Éditeurs,
+  Industries, Études de cas, Événements) › fiche, avec l'éditeur avant le nom
+  d'une solution (5.6.7). Une étape sans page en ligne s'affiche sans lien :
+  « Éditeurs » toujours, il n'y a pas de liste des éditeurs ;
 - « Voir les 31 études Optimus » : nombre d'études publiées qui citent la
   solution ;
 - la ligne « Un éditeur établi » des panneaux : l'ancienneté de l'éditeur, ou

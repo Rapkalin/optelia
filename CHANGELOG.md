@@ -10,6 +10,16 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.7
+
+### Corrigé
+
+- **Fil d'Ariane** : la page d'un éditeur affiche « Accueil › Éditeurs › nom »
+  et non plus « Solutions ». Chaque fiche suit désormais une règle unique, tirée
+  de son propre type. « Éditeurs » est sans lien : cette liste n'existe pas.
+- Une solution publiée ne cite plus, dans son fil d'Ariane, son titre et ses
+  données pour les moteurs, un éditeur encore en attente de relecture.
+
 ## 5.6.6
 
 ### Corrigé

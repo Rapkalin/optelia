@@ -181,28 +181,35 @@ function optelya_list_url(OptelyaPostType $type): string
 }
 
 /**
- * Home › Solutions › vendor › product: shown by the page, marked up for the
- * search engines (inc/seo.php).
- *
- * @return list<array{label: string, url: string}>
+ * The vendor of a solution, 0 without one or while it is not shown
+ * (optelya_is_shown()).
  */
-function optelya_solution_breadcrumb(int $solutionId): array
+function optelya_solution_vendor(int $solutionId): int
 {
     $vendorId = (int) optelya_field('vendor', $solutionId);
 
+    return optelya_is_shown($vendorId) ? $vendorId : 0;
+}
+
+/**
+ * Home › the list of the content's own type › the content; the vendor of a
+ * solution before it.
+ *
+ * @return list<array{label: string, url: string}>
+ */
+function optelya_content_breadcrumb(OptelyaPostType $type, string $title, int $vendorId = 0): array
+{
     return [
         optelya_breadcrumb_home(),
-        optelya_breadcrumb_list(OptelyaPostType::Solution),
+        optelya_breadcrumb_list($type),
         ...($vendorId > 0 ? [['label' => get_the_title($vendorId), 'url' => optelya_built_url(OptelyaPostType::Vendor, (string) get_permalink($vendorId))]] : []),
-        ['label' => get_the_title($solutionId), 'url' => ''],
+        ['label' => $title, 'url' => ''],
     ];
 }
 
 /**
- * Breadcrumb of the current page of the catalogue: list (Home › Industries),
- * vendor (Home › Solutions › vendor), industry (Home › Industries › sector),
- * study or event.
- * Empty elsewhere.
+ * Breadcrumb of the current page of the catalogue, a list or a content: shown
+ * by the page, marked up for the search engines (inc/seo.php). Empty elsewhere.
  *
  * @return list<array{label: string, url: string}>
  */
@@ -219,16 +226,9 @@ function optelya_catalog_breadcrumb(): array
     }
 
     $postId = (int) get_queried_object_id();
-    $current = ['label' => get_the_title($postId), 'url' => ''];
+    $type = is_singular() ? OptelyaPostType::tryFrom((string) get_post_type($postId)) : null;
 
-    return match (true) {
-        is_singular(OptelyaPostType::Solution->value) => optelya_solution_breadcrumb($postId),
-        is_singular(OptelyaPostType::Vendor->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Solution), $current],
-        is_singular(OptelyaPostType::Industry->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Industry), $current],
-        is_singular(OptelyaPostType::Study->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Study), $current],
-        is_singular(OptelyaPostType::Event->value) => [optelya_breadcrumb_home(), optelya_breadcrumb_list(OptelyaPostType::Event), $current],
-        default => [],
-    };
+    return $type === null ? [] : optelya_content_breadcrumb($type, get_the_title($postId), $type === OptelyaPostType::Solution ? optelya_solution_vendor($postId) : 0);
 }
 
 /**
@@ -252,7 +252,7 @@ function optelya_current_list(): ?OptelyaPostType
  */
 function optelya_solution_document_title(array $parts): array
 {
-    $vendorId = is_singular(OptelyaPostType::Solution->value) ? (int) optelya_field('vendor', (int) get_queried_object_id()) : 0;
+    $vendorId = is_singular(OptelyaPostType::Solution->value) ? optelya_solution_vendor((int) get_queried_object_id()) : 0;
 
     if ($vendorId <= 0) {
         return $parts;

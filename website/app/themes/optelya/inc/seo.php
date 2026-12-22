@@ -282,7 +282,7 @@ function optelya_structured_data(string $url, ?array $image): array
 
     if ($isSolution) {
         $solutionId = (int) get_queried_object_id();
-        $vendorId = (int) optelya_field('vendor', $solutionId);
+        $vendorId = optelya_solution_vendor($solutionId);
         $nodes[] = OptelyaShareTags::product(
             get_the_title($solutionId),
             optelya_meta_description(),
