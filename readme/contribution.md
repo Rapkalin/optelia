@@ -310,7 +310,8 @@ nombre de places est atteint.
 l'agenda (aperçu) » de l'encadré *Publier* ouvre l'agenda (`/evenements/?apercu=1`)
 avec sa frise, cet événement compris, marqué « En attente de relecture » (5.6.0).
 Seuls les comptes qui modifient les pages y ont accès, chacun pour les
-événements qu'il peut modifier ; l'aperçu n'est ni indexé ni mis en cache.
+événements qu'il peut modifier ; l'aperçu n'est ni indexé ni mis en cache. Il
+s'ouvre même si aucun événement n'est encore publié (5.6.8).
 
 **Les prochains types de contenu suivent la même règle** (service…) :
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à

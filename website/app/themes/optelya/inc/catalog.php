@@ -240,7 +240,10 @@ function optelya_current_list(): ?OptelyaPostType
     // « any archive » to WordPress (with nothing published, every list showed).
     $type = is_post_type_archive() ? OptelyaPostType::tryFrom((string) get_query_var('post_type')) : null;
 
-    return $type instanceof OptelyaPostType && optelya_is_live_list($type) ? $type : null;
+    // The agenda's preview opens on the events pending review, before any is published.
+    $isShown = $type !== null && (optelya_is_live_list($type) || ($type === OptelyaPostType::Event && optelya_is_agenda_preview() && optelya_pending_events() !== []));
+
+    return $isShown ? $type : null;
 }
 
 /**
