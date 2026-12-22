@@ -10,6 +10,14 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.2
+
+### Corrigé
+
+- **Détails techniques** (fiches solution et étude de cas) : une ligne sans
+  texte s'affiche comme un simple élément de liste, sans « + » ni clic. Seules
+  les lignes qui ont un texte se déplient ; les deux peuvent se mélanger.
+
 ## 5.6.1
 
 ### Corrigé

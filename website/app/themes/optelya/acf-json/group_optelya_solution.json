@@ -697,7 +697,7 @@
                                     "name": "text",
                                     "aria-label": "",
                                     "type": "textarea",
-                                    "instructions": "",
+                                    "instructions": "Vide : le titre s’affiche seul, sans « + » ni dépliant.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -1079,5 +1079,5 @@
     "active": true,
     "description": "Page d'un logiciel (gabarit G4b).",
     "show_in_rest": 0,
-    "modified": 1797700000
+    "modified": 1797800000
 }

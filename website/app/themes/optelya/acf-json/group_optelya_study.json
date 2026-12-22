@@ -463,7 +463,7 @@
                                     "name": "text",
                                     "aria-label": "",
                                     "type": "textarea",
-                                    "instructions": "",
+                                    "instructions": "Vide : le titre s’affiche seul, sans « + » ni dépliant.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -934,5 +934,5 @@
     "active": true,
     "description": "Étude de cas (fiche G6, cartes et preuves).",
     "show_in_rest": 0,
-    "modified": 1797800000
+    "modified": 1797900000
 }

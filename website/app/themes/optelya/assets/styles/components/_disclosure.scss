@@ -1,7 +1,7 @@
 @use '../basics/variables' as *;
 @use '../basics/mixins' as *;
 
-// Collapsed details, native <details>.
+// Collapsed details, native <details>; a plain row when there is nothing to open.
 .disclosure {
   @include list-reset;
   background: $color-white;
@@ -12,15 +12,19 @@
     border-top: 1px solid $color-card-divider;
   }
 
-  &__summary {
+  &__title {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
     min-height: $touch-target;
+    margin: 0;
     padding: 16px $card-padding;
     font-weight: $font-weight-semibold;
     font-size: $font-size-lg;
+  }
+
+  &__title--toggle {
     cursor: pointer;
     list-style: none;
 
