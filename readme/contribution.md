@@ -190,6 +190,10 @@ servent. Changer un libellé ou une consigne dans le composant le change sur
 tous les écrans. Le visuel et la vidéo de l'éditeur et de l'industrie
 reprennent les noms de champs de la solution.
 
+**Le visuel d'en-tête s'affiche toujours en entier** (5.6.9) : jamais rogné, avec
+des bandes s'il n'a pas la forme du cadre (16/10). Seule la vidéo de l'accueil
+remplit son cadre.
+
 ### Une fiche se saisit sur elle-même (4.0.0)
 
 **Règle décidée le 14/12/2026 : pas de texte commun à plusieurs fiches.** Tout
@@ -312,6 +316,7 @@ avec sa frise, cet événement compris, marqué « En attente de relecture » (5
 Seuls les comptes qui modifient les pages y ont accès, chacun pour les
 événements qu'il peut modifier ; l'aperçu n'est ni indexé ni mis en cache. Il
 s'ouvre même si aucun événement n'est encore publié (5.6.8).
+« Prévisualiser » sur la page *Pages → Événements* ouvre le même aperçu (5.6.9).
 
 **Les prochains types de contenu suivent la même règle** (service…) :
 en-tête fixe, puis leurs propres blocs — voir [Ajouter un type à

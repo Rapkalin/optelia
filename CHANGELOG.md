@@ -10,6 +10,18 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.9
+
+### Corrigé
+
+- **Visuels d'en-tête** (solutions, éditeurs, industries, pages) : l'image
+  s'affiche en entier, elle n'est plus rognée. Des bandes apparaissent quand elle
+  n'a pas la forme du cadre (choix validé par le client). La vidéo de l'accueil
+  remplit toujours son cadre.
+- **Aperçu de l'agenda depuis *Pages → Événements*** : « Prévisualiser » montre
+  l'agenda avec les événements en attente de relecture, au lieu de « page
+  introuvable ». Sans événement, l'aperçu affiche le message prévu.
+
 ## 5.6.8
 
 ### Corrigé

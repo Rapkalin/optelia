@@ -59,12 +59,14 @@ function optelya_events(): array
 
 /**
  * The agenda and its lists as they will be once the events pending review are
- * published: for whoever can edit pages, never cached nor indexed.
+ * published: for whoever can edit pages, never cached nor indexed. Opened from
+ * an event pending review, or by « Prévisualiser » on the page « Événements »,
+ * whose address is the list's (WordPress adds `preview` or `preview_id`).
  */
 function optelya_is_agenda_preview(): bool
 {
     return is_post_type_archive(OptelyaPostType::Event->value)
-        && isset($_GET[OptelyaEvent::PREVIEW_PARAMETER])
+        && array_intersect_key($_GET, [OptelyaEvent::PREVIEW_PARAMETER => 1, 'preview' => 1, 'preview_id' => 1]) !== []
         && current_user_can('edit_pages');
 }
 

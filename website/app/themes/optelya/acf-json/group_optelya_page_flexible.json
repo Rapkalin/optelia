@@ -48,7 +48,7 @@
             "name": "visual_part",
             "aria-label": "",
             "type": "clone",
-            "instructions": "Facultatif : sans visuel, l’en-tête occupe toute la largeur. L’image remplit son cadre sans être déformée ; ce qui dépasse est rogné.",
+            "instructions": "Facultatif : sans visuel, l’en-tête occupe toute la largeur. L’image s’affiche en entier, sans être rognée ; des bandes apparaissent si elle n’a pas la forme du cadre (16/10).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
