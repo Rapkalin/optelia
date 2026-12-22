@@ -160,3 +160,9 @@ it('splits the studies 12 a page, one page at least', function () {
         ->and(OptelyaCatalog::studyPages(13))->toBe(2)
         ->and(OptelyaCatalog::studyPages(39))->toBe(4);
 });
+
+it('tells a figure from a sentence typed in its place', function (): void {
+    expect(OptelyaCatalog::isShortFigure('−25 à −35 %'))->toBeTrue()
+        ->and(OptelyaCatalog::isShortFigure('7,5 λ → 3 λ'))->toBeTrue()
+        ->and(OptelyaCatalog::isShortFigure('Réduction de 5 % de la consommation de carburant'))->toBeFalse();
+});

@@ -10,6 +10,14 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.6
+
+### Corrigé
+
+- **Cartes d'étude** : une phrase saisie dans « Chiffre clé » (plus de
+  12 caractères) s'affiche à la taille d'un titre de carte, et non plus en très
+  grand. L'aide du champ rappelle d'y mettre un chiffre court.
+
 ## 5.6.5
 
 ### Corrigé

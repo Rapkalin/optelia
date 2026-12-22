@@ -16,6 +16,14 @@ final class OptelyaCatalog
     /** A product without a figured study still shows its weight from this many studies on. */
     public const STUDIES_SHOWN_FROM = 3;
 
+    /** « −25 à −35 % » is a figure; anything longer is a sentence, too big in the size of a figure. */
+    private const int FIGURE_LENGTH = 12;
+
+    public static function isShortFigure(string $figure): bool
+    {
+        return mb_strlen($figure) <= self::FIGURE_LENGTH;
+    }
+
     /** Value of the « all » filter of the solutions list, and its address parameter (?enjeu=…). */
     public const ALL_ISSUES = 'tous';
     public const ISSUE_PARAMETER = 'enjeu';

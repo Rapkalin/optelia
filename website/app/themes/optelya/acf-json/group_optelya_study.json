@@ -28,7 +28,7 @@
             "name": "figure",
             "aria-label": "",
             "type": "text",
-            "instructions": "Seulement un chiffre vérifié dans le PDF de l'étude. Vide : l'étude n'apparaît pas dans les preuves chiffrées.",
+            "instructions": "Seulement un chiffre vérifié dans le PDF de l'étude, court : « −5 % ». Ce qu'il mesure va dans « Résultat ». Au-delà de 12 caractères, il s'affiche en plus petit. Vide : l'étude n'apparaît pas dans les preuves chiffrées.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -934,5 +934,5 @@
     "active": true,
     "description": "Étude de cas (fiche G6, cartes et preuves).",
     "show_in_rest": 0,
-    "modified": 1797900000
+    "modified": 1798000000
 }

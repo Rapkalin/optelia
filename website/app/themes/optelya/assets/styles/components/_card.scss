@@ -66,6 +66,13 @@ $card-footer-gap: 10px;
     font-weight: 800;
     font-size: $font-size-figure;
     line-height: 1;
+
+    // A sentence typed as the figure takes the size of a card's title.
+    &--sentence {
+      @include display-heading;
+      font-size: $font-size-3xl;
+      line-height: normal;
+    }
   }
 
   &__figure-label {

@@ -70,7 +70,7 @@ $class = 'card' . ($text('when') !== '' ? ' event-card' : '') . ($stretched ? ' 
         <?php endif; ?>
     <?php endif; ?>
     <?php if ($text('figure') !== '') : ?>
-        <p class="card__figure"><?php echo esc_html($text('figure')); ?><span class="card__figure-label"><?php echo esc_html($text('figure_label')); ?></span></p>
+        <p class="card__figure<?php echo OptelyaCatalog::isShortFigure($text('figure')) ? '' : ' card__figure--sentence'; ?>"><?php echo esc_html($text('figure')); ?><span class="card__figure-label"><?php echo esc_html($text('figure_label')); ?></span></p>
     <?php endif; ?>
     <?php if ($text('text') !== '') : ?>
         <p class="card__text"><?php echo esc_html($text('text')); ?></p>
