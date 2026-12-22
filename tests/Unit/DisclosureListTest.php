@@ -16,9 +16,10 @@ if (! function_exists('esc_html')) {
  */
 function disclosureListOutput(array $items): string
 {
-    $args = ['items' => $items];
     ob_start();
-    require OPTELYA_THEME_DIR . 'components/disclosure-list.php';
+    (static function (array $args): void {
+        require OPTELYA_THEME_DIR . 'components/disclosure-list.php';
+    })(['items' => $items]);
 
     return (string) ob_get_clean();
 }

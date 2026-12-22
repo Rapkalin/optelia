@@ -18,7 +18,7 @@ La CI tourne sur **GitHub Actions**, sur le modèle de LCDS.
 | --- | --- |
 | **PHP (qualité, tests, CVE)** | `composer check` (Pint, PHPCS/Slevomat, PHPStan), `composer test` (Pest), `composer audit --locked`. |
 | **Détection de secrets (gitleaks)** | Sur les commits poussés ou ceux de la PR. `fetch-depth: 0` sert à résoudre cette plage, pas à scanner tout l'historique. |
-| **Build front (webpack)** | `npm ci` puis `npm run build` : vérifie que la compilation passe. |
+| **Build front (webpack)** | `npm ci`, `npm run build` puis `npm run lint` : la compilation passe, le JS et le SCSS sont propres. |
 
 **La CI lit les versions d'outils dans le dépôt** au lieu de les répéter :
 

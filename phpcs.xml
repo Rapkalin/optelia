@@ -1,13 +1,14 @@
 <?xml version="1.0"?>
-<ruleset name="optelya-types">
+<ruleset name="optelya">
     <description>
-        Enforce native type declarations on parameters, return values and
-        properties. Code style (braces, spacing, colon) is handled by Pint;
-        this ruleset intentionally checks type hints only.
+        Native type declarations on parameters, return values and properties,
+        and unused or dead code. Code style (braces, spacing, colon) is handled
+        by Pint.
     </description>
 
     <!-- Project-owned code only. -->
     <file>website/app/themes/optelya</file>
+    <file>tests</file>
 
     <!-- Generated / third-party code we ship but do not own. -->
     <exclude-pattern>*/dist/*</exclude-pattern>
@@ -20,15 +21,31 @@
     <!-- Parameters must declare a native type hint (array<…> generics not required). -->
     <rule ref="SlevomatCodingStandard.TypeHints.ParameterTypeHint">
         <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingTraversableTypeHintSpecification"/>
+        <exclude-pattern>/tests/*</exclude-pattern>
     </rule>
 
     <!-- Functions/methods must declare a native return type. -->
     <rule ref="SlevomatCodingStandard.TypeHints.ReturnTypeHint">
         <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification"/>
+        <exclude-pattern>/tests/*</exclude-pattern>
     </rule>
 
     <!-- Typed properties must declare a native type. -->
     <rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHint">
         <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingTraversableTypeHintSpecification"/>
+        <exclude-pattern>/tests/*</exclude-pattern>
     </rule>
+
+    <!-- Unused or dead code. Not UnusedParameter: WordPress imposes the
+         signature of its hooks. Unused functions and components:
+         tests/Unit/DeadCodeTest.php. -->
+    <rule ref="SlevomatCodingStandard.Variables.UnusedVariable"/>
+    <rule ref="SlevomatCodingStandard.Variables.UselessVariable"/>
+    <rule ref="SlevomatCodingStandard.Variables.DuplicateAssignmentToVariable"/>
+    <rule ref="SlevomatCodingStandard.Functions.UnusedInheritedVariablePassedToClosure"/>
+    <rule ref="SlevomatCodingStandard.Namespaces.UnusedUses"/>
+    <rule ref="SlevomatCodingStandard.Exceptions.DeadCatch"/>
+    <rule ref="Generic.CodeAnalysis.EmptyStatement"/>
+    <rule ref="Generic.CodeAnalysis.UnconditionalIfStatement"/>
+    <rule ref="Squiz.PHP.NonExecutableCode"/>
 </ruleset>

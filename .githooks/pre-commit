@@ -4,13 +4,16 @@
 #
 #   - PHP : style Laravel Pint (preset PER, pint.json) + déclaration native des
 #           types via PHPCS/Slevomat (phpcs.xml) + analyse statique PHPStan
-#           (phpstan.neon).
+#           (phpstan.neon) ;
+#   - JS et SCSS du thème : ESLint + Stylelint (npm run lint).
+#
+# Le contrôle complet (tests, build, CVE) est bin/check.sh.
 #
 # Les outils tournent DANS LE CONTENEUR 'php' quand il est démarré (même version
 # de PHP que la CI), sinon sur les binaires de l'hôte — website/vendor étant
 # bind-monté, les deux chemins voient les mêmes fichiers.
 #
-# Chaque vérification ne se déclenche que si un fichier PHP est stagé, et BLOQUE
+# Chaque vérification ne se déclenche que si un fichier concerné est stagé, et BLOQUE
 # le commit en cas de non-conformité. Aucun fichier n'est jamais modifié : la
 # correction reste manuelle (voir les messages).
 #
@@ -22,6 +25,18 @@
 set -euo pipefail
 
 BIN="website/vendor/bin"
+
+STAGED_FRONT=$(git diff --cached --name-only --diff-filter=ACM -- 'website/app/themes/optelya/*.js' 'website/app/themes/optelya/*.scss' 'website/app/themes/optelya/*.css' || true)
+
+if [ -n "$STAGED_FRONT" ]; then
+    echo "▶ pre-commit : JS et SCSS (ESLint, Stylelint)…"
+    if ! docker compose run --rm -T node npm run --silent lint; then
+        echo "✖ JS ou SCSS non conforme (voir ci-dessus)."
+        echo "  → Corrige puis re-stage (git add) et recommite."
+        exit 1
+    fi
+    echo "✔ JS et SCSS conformes."
+fi
 
 # Fichiers PHP stagés (Ajoutés / Copiés / Modifiés).
 STAGED_PHP=$(git diff --cached --name-only --diff-filter=ACM -- '*.php' || true)

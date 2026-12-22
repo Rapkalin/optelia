@@ -79,3 +79,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/build-theme
+
+      - name: npm run lint
+        working-directory: website/app/themes/optelya
+        run: npm run lint

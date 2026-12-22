@@ -27,6 +27,9 @@ d'infrastructure, c'est la référence.
 
 - **Le projet tourne dans Docker.** Toute commande PHP / Composer / WP-CLI passe
   par `docker compose exec php …` — voir [`readme/docker.md`](readme/docker.md).
+- **`bin/check.sh` DOIT être au vert avant de rendre la main pour un commit**
+  (PHP, JS, SCSS, tests, build, CVE), quel que soit le fichier modifié. Une
+  alerte remontée par GitHub et pas par lui = une règle à lui ajouter.
 - **`composer check` et `composer test` DOIVENT être au vert** avant tout
   commit PHP — voir [`readme/qualite-code.md`](readme/qualite-code.md).
 - **Types natifs obligatoires**, **PHPStan niveau 6**, style **PER** (Pint),

@@ -835,15 +835,6 @@ function optelya_catalog_text(OptelyaCatalogSetting|OptelyaPageText $setting): s
 }
 
 /**
- * A text of the settings, « {nom} » and « {éditeur} » replaced by the names
- * of the page and of its vendor.
- */
-function optelya_catalog_text_for(OptelyaCatalogSetting|OptelyaPageText $setting, string $name, string $vendor = ''): string
-{
-    return OptelyaCatalog::withName(optelya_catalog_text($setting), $name, $vendor);
-}
-
-/**
  * Title and intro of a section (part « titre de section »), « {nom} » and
  * « {éditeur} » replaced by the names of the page and of its vendor.
  *

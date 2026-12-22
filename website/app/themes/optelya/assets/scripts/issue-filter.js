@@ -9,7 +9,6 @@ export function initIssueFilter() {
     }
 
     const bar = root.querySelector('[role="group"]');
-    const options = bar.querySelector('.issue-filter__options');
     const buttons = [...bar.querySelectorAll('[data-filter]')];
     const parts = [...root.querySelectorAll('[data-filters]')];
     const count = root.querySelector('[data-issue-count]');
@@ -31,7 +30,13 @@ export function initIssueFilter() {
 
         if (remember) {
             const url = new URL(window.location.href);
-            slug === all ? url.searchParams.delete(parameter) : url.searchParams.set(parameter, slug);
+
+            if (slug === all) {
+                url.searchParams.delete(parameter);
+            } else {
+                url.searchParams.set(parameter, slug);
+            }
+
             window.history.replaceState(null, '', url);
         }
     };

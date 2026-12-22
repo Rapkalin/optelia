@@ -1,5 +1,11 @@
 # Qualité du code
 
+**Avant chaque commit : `bin/check.sh`.** Une seule commande, contrôles en
+parallèle : style, types et code mort PHP, PHPStan, tests, `composer.lock`, CVE
+(Composer et npm), ESLint, Stylelint, build. Rien ne se commite tant qu'une
+ligne est en `✖`. Une alerte CodeQL de GitHub qu'il n'a pas vue = une règle à
+ajouter ici, pas seulement une ligne à corriger.
+
 `composer check` enchaîne trois outils sur le PHP du projet (thème +
 mu-plugins). Il tourne au pré-commit (`.githooks/pre-commit`) et en CI.
 
@@ -9,9 +15,11 @@ mu-plugins). Il tourne au pré-commit (`.githooks/pre-commit`) et en CI.
 | Outil | Rôle | Config |
 | --- | --- | --- |
 | **Pint** (preset PER) | Style | `pint.json` |
-| **PHPCS + Slevomat** | Types natifs obligatoires (paramètre, retour, propriété) | `phpcs.xml` |
+| **PHPCS + Slevomat** | Types natifs obligatoires (paramètre, retour, propriété) ; variables, imports et code inutilisés (tests compris) | `phpcs.xml` |
 | **PHPStan** niveau 6 | Analyse statique | `phpstan.neon` |
-| **Pest** | Tests, hors WordPress | `tests/` |
+| **Pest** | Tests, hors WordPress ; `DeadCodeTest` : aucune fonction ni composant du thème sans usage | `tests/` |
+| **ESLint** | JS : variables inutilisées, expressions sans effet, comparaisons douteuses | `eslint.config.js` (thème) |
+| **Stylelint** | SCSS : propriétés inconnues, doublons, blocs vides | `stylelint.config.js` (thème) |
 
 > **Modules maison** (`rapkalin-*`, paquets Composer) : ni analysés ni testés
 > ici, chacun a sa CI dans son dépôt. PHPStan connaît seulement les symboles de

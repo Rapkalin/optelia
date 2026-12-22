@@ -10,6 +10,16 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.4
+
+### Corrigé
+
+- Script du filtre par enjeu : variable inutilisée retirée (alerte de l'analyse
+  de code GitHub). Rien ne change à l'affichage.
+- Vérification globale du code avant chaque commit (`bin/check.sh`) : le
+  JavaScript, les styles et le code PHP inutilisé sont désormais contrôlés
+  chez nous, au commit et avant tout déploiement.
+
 ## 5.6.3
 
 ### Corrigé
