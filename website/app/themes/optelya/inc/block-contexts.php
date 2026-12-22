@@ -37,7 +37,7 @@ function optelya_solution_context(int $solutionId, array $blocks): array
     // A vendor pending review shows once published, like any linked content.
     $vendorId = isset(optelya_catalog()['vendors'][$vendorId]) ? $vendorId : 0;
     $proofsBlock = optelya_block($blocks, 'proofs');
-    $proofs = $proofsBlock !== null ? array_values(array_filter(array_map('optelya_study_card', optelya_ids(optelya_field('proofs', $solutionId))))) : [];
+    $proofs = $proofsBlock !== null ? optelya_study_cards(array_values(array_filter(array_map('optelya_study', optelya_ids(optelya_field('proofs', $solutionId)))))) : [];
     $applications = $proofsBlock !== null && $proofs === [] ? optelya_title_text_rows($proofsBlock['applications'] ?? null) : [];
 
     return [
@@ -47,6 +47,7 @@ function optelya_solution_context(int $solutionId, array $blocks): array
         'vendor' => $vendorId > 0 ? get_the_title($vendorId) : '',
         'proofs' => $proofs,
         'applications' => $applications,
+        'industries' => optelya_industry_links(optelya_ids($proofsBlock['industries'] ?? [])),
         'proof_section' => $proofs !== [] ? OptelyaSection::Studies : OptelyaSection::Applications,
     ];
 }

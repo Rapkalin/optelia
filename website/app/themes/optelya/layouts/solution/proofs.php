@@ -2,7 +2,7 @@
 
 /**
  * Proofs: the studies chosen on the solution, or without any, its
- * applications and their sectors.
+ * applications; then its industries, whatever stands above them.
  *
  * @package optelya
  */
@@ -17,32 +17,35 @@ $context = (array) ($args ?? []);
 $product = $context['name'];
 $proofs = $context['proofs'];
 $applications = $context['applications'];
-$proofSection = $context['proof_section'];
+$industries = $context['industries'];
 $sectionClass = $context['section_class'];
+
+if ($proofs === [] && $applications === [] && $industries === []) {
+    return;
+}
+
+$heading = optelya_block_heading($context);
 ?>
-<?php if ($proofs !== []) : ?>
-    <?php $studiesLabel = OptelyaCatalog::studiesLabel(optelya_studies_count($context['post_id']), $product, count($proofs), optelya_label_text(OptelyaLabel::StudiesOne), optelya_label_text(OptelyaLabel::StudiesMany)); ?>
-    <section id="<?php echo esc_attr($proofSection->value); ?>" class="<?php echo esc_attr($sectionClass()); ?>">
-        <div class="section__inner">
+<section id="<?php echo esc_attr($context['proof_section']->value); ?>" class="<?php echo esc_attr($sectionClass()); ?>">
+    <div class="section__inner">
+        <?php if ($proofs !== []) : ?>
+            <?php $studiesLabel = OptelyaCatalog::studiesLabel(optelya_studies_count($context['post_id']), $product, count($proofs), optelya_label_text(OptelyaLabel::StudiesOne), optelya_label_text(OptelyaLabel::StudiesMany)); ?>
             <div class="section__header">
-                <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
+                <?php get_template_part('components/section-heading', null, $heading); ?>
                 <?php get_template_part('components/link', null, ['link' => optelya_all_studies_link($studiesLabel, OptelyaStudyFilter::Solution, $context['post_id']), 'class' => 'text-link']); ?>
             </div>
-            <?php get_template_part('components/card-grid', null, ['cards' => $proofs]); ?>
-        </div>
-    </section>
-<?php elseif ($applications !== []) : ?>
-    <section id="<?php echo esc_attr($proofSection->value); ?>" class="<?php echo esc_attr($sectionClass()); ?>">
-        <div class="section__inner">
+        <?php else : ?>
             <?php get_template_part('components/section-heading', null, [
-                'title' => optelya_block_heading($context)['title'],
-                'intro' => optelya_text($context['block']['applications_source'] ?? ''),
+                'title' => $heading['title'],
+                'intro' => $applications !== [] ? optelya_text($context['block']['applications_source'] ?? '') : '',
             ]); ?>
-            <?php get_template_part('components/card-grid', null, ['cards' => $applications]); ?>
-            <?php get_template_part('components/sectors-band', null, [
-                'label' => optelya_text($context['block']['sectors_label'] ?? ''),
-                'links' => optelya_industry_links(optelya_ids($context['block']['industries'] ?? [])),
-            ]); ?>
-        </div>
-    </section>
-<?php endif; ?>
+        <?php endif; ?>
+        <?php if ($proofs !== [] || $applications !== []) : ?>
+            <?php get_template_part('components/card-grid', null, ['cards' => $proofs !== [] ? $proofs : $applications]); ?>
+        <?php endif; ?>
+        <?php get_template_part('components/sectors-band', null, [
+            'label' => optelya_text($context['block']['sectors_label'] ?? ''),
+            'links' => $industries,
+        ]); ?>
+    </div>
+</section>

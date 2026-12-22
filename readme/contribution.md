@@ -140,7 +140,7 @@ Cinq types de contenu, liés entre eux par des **relations** (on choisit un
 
 | Type | Adresse | Porte |
 | --- | --- | --- |
-| **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, bénéfices (facultatifs, autant que voulu), vidéo, études de preuve **ou** applications + industries, détails techniques, fiche PDF, bloc contact, libellés |
+| **Solution** (logiciel ou formation) | `/solutions/<nom>/` | éditeur, promesse, **phrase de carte**, visuel, bénéfices (facultatifs, autant que voulu), vidéo, études de preuve **ou** applications, industries, détails techniques, fiche PDF, bloc contact, libellés |
 | **Éditeur** | `/editeurs/<nom>/` | positionnement (sous son nom, texte de sa carte), ancienneté (« développe ses logiciels depuis 1996 »), visuel, introduction du tableau des outils, vidéo, bloc contact, libellés |
 | **Industrie** | `/industries/<nom>/` | accroche (sous le nom du secteur), texte d'introduction, visuel ; sa **carte** (phrase, exemples d'applications, étude citée) ; ses **enjeux et réponses** (titre, texte, logiciels, étude preuve) ; **autres études du secteur** (choisies, sinon automatiques) ; sans étude : titre, texte et cas proches ; vidéo ; bloc contact ; libellés |
 | **Étude de cas** | `/etudes-de-cas/<nom>/` | résumé (sous le titre, sur les cartes), chiffre clé et ce qu'il mesure, client, source, solutions et industrie liées (publiées ou en attente de relecture, affichées une fois publiées), PDF en téléchargement direct, visuel ; puis ses blocs, libellés (5.2.0) |
@@ -154,6 +154,8 @@ de relecture**, jamais les brouillons, chacune suivie de son statut
 avant de publier ; sur le site, une fiche liée n'apparaît qu'une fois publiée.
 La **prévisualisation** montre aussi les fiches liées en attente de relecture
 que le compte peut modifier (`optelya_is_shown()`, `inc/catalog.php`) (5.6.3).
+Une fiche liée s'affiche toujours : une étude sans chiffre clé montre son titre,
+les industries d'une solution s'affichent avec ou sans études (5.6.5).
 La règle s'applique à tout le site, y compris aux champs ajoutés plus tard
 (`optelya_linkable_statuses()`, `inc/content-types.php`) (5.6.1).
 
@@ -397,7 +399,8 @@ voir [`seo.md`](seo.md). L'accueil se règle dans *Réglages → Configuration*.
   la fiche (5.0.0 ; avant, ceux de l'accueil).
 
 **Études ou applications** : une solution qui a des études de preuve les
-affiche ; sinon ses applications et ses industries. Le lien secondaire du hero
+affiche ; sinon ses applications. Ses industries s'affichent dans les deux cas
+(5.6.5). Le lien secondaire du hero
 vise l'une ou l'autre.
 
 **La vidéo de démonstration** ne se charge qu'au clic (MP4 ou WebM en

@@ -10,6 +10,18 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.6.5
+
+### Corrigé
+
+- **Fiche solution, industries liées** : elles s'affichent dès qu'elles sont
+  choisies. Jusqu'ici, elles n'apparaissaient que si la solution avait des
+  applications et aucune étude chiffrée.
+- **Fiche solution, études mises en avant** : une étude sans chiffre clé
+  s'affiche avec son titre et son résumé, au lieu de disparaître.
+- Comme les autres liens : en prévisualisation, les fiches publiées et en
+  attente de relecture ; sur le site, les fiches publiées seulement.
+
 ## 5.6.4
 
 ### Corrigé

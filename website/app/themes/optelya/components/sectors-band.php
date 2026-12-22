@@ -2,7 +2,7 @@
 
 /**
  * Band of sector pills, with an optional help line: on the homepage under the
- * issues, on a solution without study for its related industries.
+ * issues, on a solution for its related industries.
  *
  * @param string      $args['id']        Anchor ('' for none).
  * @param string      $args['help_text']

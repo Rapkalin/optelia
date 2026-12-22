@@ -142,7 +142,7 @@
             "name": "proofs",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "3 études au plus, d’industries différentes de préférence, avec un chiffre clé : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
+            "instructions": "3 études au plus, d’industries différentes de préférence, avec un chiffre clé (sans lui, la carte montre le titre et le résumé) : elles s’affichent dans le bloc « Preuves » et donnent la preuve de la carte de la solution. Le lien « Voir les N études » compte toutes les études reliées à ce logiciel. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -367,7 +367,7 @@
                             "name": "sectors_label",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Devant les pastilles des industries, quand la solution n’a pas d’étude.",
+                            "instructions": "Devant les pastilles des industries.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -489,7 +489,7 @@
                             "name": "industries",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Pastilles sous les applications. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
+                            "instructions": "Pastilles sous les études ou les applications, ou seules. Les fiches publiées et en attente de relecture sont proposées, avec leur statut ; une fiche en relecture n’apparaît sur la page qu’une fois publiée.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1079,5 +1079,5 @@
     "active": true,
     "description": "Page d'un logiciel (gabarit G4b).",
     "show_in_rest": 0,
-    "modified": 1797800000
+    "modified": 1797900000
 }
