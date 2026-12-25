@@ -77,13 +77,11 @@ function optelya_contact_record(OptelyaContactOutcome $outcome): void
 
 /**
  * Attempts per visitor and hour. The address is hashed with the site's salt
- * and forgotten after the hour. REMOTE_ADDR only: X-Forwarded-For is typed by
- * the client.
+ * and forgotten after the hour.
  */
 function optelya_contact_is_rate_limited(): bool
 {
-    $address = $_SERVER['REMOTE_ADDR'] ?? '';
-    $key = 'optelya_contact_' . substr(wp_hash(is_string($address) ? $address : ''), 0, 20);
+    $key = 'optelya_contact_' . substr(wp_hash(rapkalin_security_client_ip()), 0, 20);
     $attempts = (int) get_transient($key);
 
     if ($attempts >= OptelyaContactForm::MAX_PER_HOUR) {

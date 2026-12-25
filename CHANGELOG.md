@@ -10,6 +10,43 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.7.0
+
+### Ajouté
+
+- **Vidéo d'en-tête** sur les solutions, éditeurs, industries, études, événements
+  et pages : champ « Vidéo du visuel ». Elle remplace les images animées, qui
+  tournaient sans bouton pause et pesaient jusqu'à 15 Mo. L'image sert d'affiche.
+- **Données pour les moteurs** : un événement annonce ses dates, son lieu et son
+  organisateur ; une étude de cas est décrite comme un article, avec sa source et
+  ses solutions ; une solution est reliée à la fiche de son éditeur.
+
+### Amélioré
+
+- **Images plus légères** : les grandes tailles sont converties en WebP, pour les
+  images déjà en ligne (au déploiement) comme pour les nouvelles. L'original et
+  l'image de partage ne changent pas. Le navigateur choisit aussi une taille
+  adaptée à la place réelle du visuel.
+
+### Corrigé
+
+- **Sous-menu « Solutions »** : il sortait de l'écran entre 960 et 1400 px depuis
+  la publication de six éditeurs.
+- Une page de liste au titre laissé vide affiche le nom de la liste, et un bloc
+  contact sans titre n'affiche plus de titre vide.
+- « Sous-titres français » ne s'affiche plus sur une vidéo sans sous-titres.
+- La description d'une industrie reprend son accroche quand l'introduction est vide.
+
+### Sécurité
+
+- La liste des comptes n'est plus lisible par une variante de son adresse.
+- L'adresse de connexion personnalisée n'est plus révélée par deux pages de
+  WordPress (`rapkalin-security` 1.2.1). **À faire : changer `LOGIN_SLUG`.**
+- Un lien est refusé dans le champ « Nom » des formulaires, les tentatives sont
+  comptées par réseau en IPv6, et les commentaires sont fermés partout.
+- Déploiement : actions tierces figées par empreinte, configuration du serveur
+  retirée des journaux publics.
+
 ## 5.6.10
 
 ### Corrigé

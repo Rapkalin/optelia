@@ -95,6 +95,13 @@ add_action('init', 'optelya_remove_legacy_head_links');
 add_filter('xmlrpc_enabled', '__return_false');
 
 /**
+ * No comments: no page shows any, but WordPress accepted them on every media,
+ * without an account.
+ */
+add_filter('comments_open', '__return_false');
+add_filter('pings_open', '__return_false');
+
+/**
  * Block author enumeration: ?author=N and /author/<login>/ both answer 404,
  * whether the account exists or not. The site has no author archive; a
  * redirect for known accounts and a 404 for unknown ones would still tell them
@@ -114,7 +121,8 @@ add_action('template_redirect', 'optelya_block_author_enumeration', 1);
 
 /**
  * Close the REST users endpoint to anonymous callers — the JSON equivalent of
- * the ?author=N leak above.
+ * the ?author=N leak above. The router ignores case: /wp/v2/Users is the same
+ * address.
  *
  * @param mixed $result Short-circuit value; non-null replaces the response.
  */
@@ -124,7 +132,7 @@ function optelya_restrict_rest_users(mixed $result, \WP_REST_Server $server, \WP
         return $result;
     }
 
-    if (! is_user_logged_in() && str_starts_with((string) $request->get_route(), '/wp/v2/users')) {
+    if (! is_user_logged_in() && str_starts_with(strtolower((string) $request->get_route()), '/wp/v2/users')) {
         return new \WP_Error(
             'rest_user_cannot_view',
             __('Authentification requise.', 'optelya'),
@@ -160,7 +168,7 @@ add_filter('login_errors', 'optelya_generic_login_error');
 
 /**
  * No speculative loading: WordPress prints it as an inline script, which the
- * Content-Security-Policy (`script-src 'self'`) refuses. A one-page site made
- * of anchors gains nothing from it.
+ * Content-Security-Policy (`script-src 'self'`) refuses. Pages this light
+ * gain little from it.
  */
 add_filter('wp_speculation_rules_configuration', '__return_null');

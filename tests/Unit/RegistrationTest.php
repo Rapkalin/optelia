@@ -60,7 +60,7 @@ it('keeps a registration three months after the end of the event, not a minute m
 it('fills the e-mail written in the admin, an unknown mark left as typed', function (): void {
     $values = ['participant' => 'Ada Lovelace', 'événement' => 'Optimus', 'date' => 'jeudi 14 janvier 2027', 'accès' => 'Teams', 'annulation' => 'https://example.com/x'];
 
-    expect(OptelyaRegistration::fill('Bonjour {participant}, « {événement} » le {date}, {accès} : {annulation}. {inconnu}', $values))
+    expect(OptelyaLabel::fill('Bonjour {participant}, « {événement} » le {date}, {accès} : {annulation}. {inconnu}', $values))
         ->toBe('Bonjour Ada Lovelace, « Optimus » le jeudi 14 janvier 2027, Teams : https://example.com/x. {inconnu}')
         ->and(array_keys($values))->toBe(array_keys(OptelyaRegistrationMail::PLACEHOLDERS));
 });

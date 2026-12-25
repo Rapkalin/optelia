@@ -15,7 +15,7 @@ if (! defined('ABSPATH')) {
 
 /**
  * Pages, and the content types whose page is built (optelya_built_types()):
- * indexed and in the sitemap. A type without template yet (studies) answers
+ * indexed and in the sitemap. A type without template yet answers
  * 404, page and list (optelya_refuse_unused_pages()); shipping the template
  * is enough to show and index it.
  *
@@ -212,7 +212,8 @@ function optelya_meta_description(): string
 
     return $written !== '' ? $written : optelya_text(match (true) {
         is_singular(OptelyaPostType::Solution->value) => optelya_field('promise', $postId),
-        is_singular([OptelyaPostType::Industry->value, OptelyaPostType::Event->value]) => optelya_field('lead', $postId),
+        is_singular(OptelyaPostType::Event->value) => optelya_field('lead', $postId),
+        is_singular(OptelyaPostType::Industry->value) => optelya_text(optelya_field('lead', $postId)) !== '' ? optelya_field('lead', $postId) : optelya_field('claim', $postId),
         is_singular(OptelyaPostType::Vendor->value) => optelya_field('tagline', $postId),
         is_singular(OptelyaPostType::Study->value) => optelya_field('summary', $postId),
         optelya_current_contact_page() !== null, is_page() && optelya_is_flexible_page($postId) => ((array) optelya_field('head', $postId))['lead'] ?? '',
@@ -250,9 +251,43 @@ function optelya_share_image(): ?array
 }
 
 /**
+ * What a page of the catalogue presents: the product of a solution, an event,
+ * the article of a study. Null on the others.
+ *
+ * @return array<string, mixed>|null
+ */
+function optelya_main_entity(string $url, string $home, string $imageUrl): ?array
+{
+    $postId = (int) get_queried_object_id();
+    $title = get_the_title($postId);
+    $description = optelya_meta_description();
+
+    if (is_singular(OptelyaPostType::Solution->value)) {
+        $vendorId = optelya_solution_vendor($postId);
+
+        return OptelyaShareTags::product($title, $description, $url, $vendorId > 0 ? get_the_title($vendorId) : '', $vendorId > 0 ? (string) get_permalink($vendorId) : '', $imageUrl);
+    }
+
+    if (is_singular(OptelyaPostType::Event->value)) {
+        $event = optelya_current_event();
+
+        return OptelyaShareTags::event($title, $description, $url, OptelyaEvent::startsAt($event['days']), OptelyaEvent::endsAt($event['days']), $event['place'], $event['organizer'] !== '' ? $event['organizer'] : optelya_event_vendor($event), $imageUrl);
+    }
+
+    if (is_singular(OptelyaPostType::Study->value)) {
+        $solutions = optelya_catalog()['solutions'];
+        $cited = array_intersect_key($solutions, array_flip(optelya_catalog()['studies'][$postId]['solutions'] ?? []));
+
+        return OptelyaShareTags::article($title, $description, $url, $home, (string) get_post_time('c', false, $postId), (string) get_post_modified_time('c', false, $postId), optelya_text(optelya_field('source', $postId)), array_column($cited, 'url'), $imageUrl);
+    }
+
+    return null;
+}
+
+/**
  * schema.org graph: the organisation and its website on every page, then on a
- * page of the catalogue the page itself, its breadcrumb and, on a solution,
- * its product.
+ * page of the catalogue the page itself, its breadcrumb and what it presents
+ * (optelya_main_entity()).
  *
  * @param array{url: string, width: int, height: int, alt: string}|null $image
  * @return array{'@context': string, '@graph': list<array<string, mixed>>}
@@ -274,23 +309,11 @@ function optelya_structured_data(string $url, ?array $image): array
     ];
 
     $breadcrumb = optelya_catalog_breadcrumb();
-    $isSolution = is_singular(OptelyaPostType::Solution->value);
-
     if ($breadcrumb !== []) {
-        $nodes[] = OptelyaShareTags::webPage($url, wp_get_document_title(), $home, $isSolution ? OptelyaShareTags::productId($url) : '', is_post_type_archive() ? 'CollectionPage' : 'WebPage');
+        $entity = optelya_main_entity($url, $home, $image['url'] ?? '');
+        $nodes[] = OptelyaShareTags::webPage($url, wp_get_document_title(), $home, $entity['@id'] ?? '', is_post_type_archive() ? 'CollectionPage' : 'WebPage');
         $nodes[] = OptelyaShareTags::breadcrumb($breadcrumb, $url);
-    }
-
-    if ($isSolution) {
-        $solutionId = (int) get_queried_object_id();
-        $vendorId = optelya_solution_vendor($solutionId);
-        $nodes[] = OptelyaShareTags::product(
-            get_the_title($solutionId),
-            optelya_meta_description(),
-            $url,
-            $vendorId > 0 ? get_the_title($vendorId) : '',
-            $image['url'] ?? '',
-        );
+        $nodes = $entity !== null ? [...$nodes, $entity] : $nodes;
     }
 
     return OptelyaShareTags::graph($nodes);

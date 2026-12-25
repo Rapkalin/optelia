@@ -209,11 +209,6 @@ function optelya_seed_catalog_pages(): string
 }
 
 /**
- * The section titles of the solution page arrived in the settings in 2.2.0:
- * the two the vendor page already had move to the shared settings (what was
- * written there is kept), then the empty ones get the words the page showed.
- */
-/**
  * Texts of Événements → Réglages (3.2.0), from the mockups G11–G13. Only into
  * empty fields, once per environment.
  */
@@ -335,17 +330,12 @@ function optelya_seed_event_texts(): string
         $shared[$name] = optelya_seed_is_empty($setting) ? $default : $setting;
     }
 
-    $eventIds = get_posts([
-        'post_type' => OptelyaPostType::Event->value,
-        'post_status' => ['publish', 'future', 'draft', 'pending', 'private'],
-        'posts_per_page' => -1,
-        'fields' => 'ids',
-    ]);
+    $eventIds = optelya_seed_post_ids(OptelyaPostType::Event);
     $filled = 0;
 
     foreach ($eventIds as $eventId) {
         foreach ($shared as $name => $value) {
-            $filled += (int) optelya_seed_fill($name, $value, (int) $eventId);
+            $filled += (int) optelya_seed_fill($name, $value, $eventId);
         }
     }
 
@@ -500,6 +490,11 @@ function optelya_seed_vendor_readers(): string
     return sprintf('Panneaux « Ce qu’Optelya ajoute » recopiés sur %d fiche(s).', $filled);
 }
 
+/**
+ * The section titles of the solution page arrived in the settings in 2.2.0:
+ * the two the vendor page already had move to the shared settings (what was
+ * written there is kept), then the empty ones get the words the page showed.
+ */
 function optelya_seed_page_headings(): string
 {
     if (get_option(OPTELYA_PAGE_HEADINGS_SEEDED_OPTION)) {

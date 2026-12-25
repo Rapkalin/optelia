@@ -189,11 +189,6 @@ final class OptelyaCatalog
     }
 
     /**
-     * A link to a section of the homepage (`…/#expert`) kept on the current
-     * page when it has that section too: the header button then opens the
-     * page's own contact block.
-     */
-    /**
      * The section anchors of a block not yet used on the page, the others
      * dropped: several blocks may target the same one (#etudes).
      *
@@ -212,6 +207,11 @@ final class OptelyaCatalog
         }, $html);
     }
 
+    /**
+     * A link to a section of the homepage (`…/#expert`) kept on the current
+     * page when it has that section too: the header button then opens the
+     * page's own contact block.
+     */
     public static function localAnchor(string $url, string $anchor, bool $pageHasIt): string
     {
         return $pageHasIt && parse_url($url, PHP_URL_FRAGMENT) === $anchor ? '#' . $anchor : $url;

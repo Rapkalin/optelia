@@ -1,8 +1,8 @@
 <?php
 
 /**
- * What became of a contact form submission. Counted per month on Tools →
- * Contact; the value is also the `contact` query parameter after a redirect.
+ * What became of a contact form submission. Counted per month on Contact →
+ * Tableau de bord; the value is also the `contact` query parameter after a redirect.
  *
  * @package optelya
  */

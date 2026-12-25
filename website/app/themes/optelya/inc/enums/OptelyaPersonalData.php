@@ -37,8 +37,8 @@ final class OptelyaPersonalData
     }
 
     /**
-     * Name, e-mail or page containing the search, case and accents ignored by
-     * the case only (the e-mail is what is searched for, the rest helps).
+     * Name, e-mail or page containing the search, case ignored, accents
+     * not (the e-mail is what is searched for, the rest helps).
      *
      * @param array{name: string, email: string, page: string} $row
      */

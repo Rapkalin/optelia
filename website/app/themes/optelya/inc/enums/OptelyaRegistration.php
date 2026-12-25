@@ -106,21 +106,4 @@ final class OptelyaRegistration
     {
         return substr(hash_hmac('sha256', $id . '|' . strtolower($email), $secret), 0, 32);
     }
-
-    /**
-     * The « {…} » of an e-mail written in Événements → Réglages, replaced;
-     * an unknown one is left as typed.
-     *
-     * @param array<string, string> $values Keyed by OptelyaRegistrationMail::PLACEHOLDERS.
-     */
-    public static function fill(string $text, array $values): string
-    {
-        $pairs = [];
-
-        foreach ($values as $name => $value) {
-            $pairs['{' . $name . '}'] = $value;
-        }
-
-        return strtr($text, $pairs);
-    }
 }

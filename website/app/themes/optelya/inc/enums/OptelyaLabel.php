@@ -357,7 +357,8 @@ enum OptelyaLabel: string
     }
 
     /**
-     * The label with its tokens replaced: ['n' => 3] fills « {n} ».
+     * A label or an e-mail with its tokens replaced: ['n' => 3] fills « {n} ».
+     * An unknown one is left as typed.
      *
      * @param array<string, string|int> $values
      */

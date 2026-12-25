@@ -28,6 +28,7 @@ $head['lead'] = $cards !== [] ? $head['lead'] : '';
     <?php if ($cards !== []) : ?>
         <section class="section">
             <div class="section__inner">
+                <h2 class="visually-hidden"><?php esc_html_e('Pages du site', 'optelya'); ?></h2>
                 <?php get_template_part('components/card-grid', null, ['cards' => $cards, 'keep_width' => true]); ?>
             </div>
         </section>

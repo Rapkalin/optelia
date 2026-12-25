@@ -26,10 +26,15 @@ n'a **pas** été rejoué.
 | Critère | Constat | Correction |
 | --- | --- | --- |
 | 3.3 Contraste des composants | Bordure des champs du formulaire à 2,58:1 sur blanc (3:1 requis) | `$color-input-border` passe à #7A837A : 3,92:1 |
-| 6.1 Liens explicites | Trois liens « Lire l'étude » identiques | Chaque lien porte, pour les lecteurs d'écran, le chiffre et le résultat de sa carte (composant `link`, paramètre `context`) |
+| 6.1 Liens explicites | Trois liens « Lire l'étude » identiques | La carte entière est le lien : le chiffre et le résultat font partie de son intitulé (`components/card.php`) |
 | 9.1 Titres | Titres des cartes « enjeux » et des profils « Pour l'ingénieur calcul… » balisés en texte simple | Balisés en `<h3>`, sans changement visuel |
 | 9.3 Listes | Menus, pied de page et pastilles de secteur sans `<ul>`/`<li>` | Rendus en listes (`components/menu-links.php`, classe `.link-list`) |
 | 11.11 Aide à la correction | Même message « Valeur manquante ou invalide » pour tous les champs | Message par cas : champ obligatoire, longueur maximale, format attendu de l'e-mail et du téléphone avec un exemple |
+
+**5.7.0 (audit du 25/12/2026)** : 9.1, plus de titre vide (liste, bloc contact) ni de
+saut de niveau sur la 404 ; 13.8, une vidéo d'en-tête a un bouton pause et ne démarre
+pas en mouvement réduit. **Une image animée (WebP, GIF) reste non conforme** : la
+remplacer par une vidéo.
 
 Corrigés aussi, au-delà des critères :
 

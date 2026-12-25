@@ -9,7 +9,8 @@ $submenu-toggle: 32px;
 
 .submenu {
   // The panel hangs from the header (sticky, so positioned), right under its
-  // border whatever the height of the logo; horizontally, from its own place.
+  // border whatever the height of the logo, and centered on it: aligned on its
+  // link, it left the screen once six vendors were published.
   position: static;
 
   &__trigger {
@@ -57,18 +58,21 @@ $submenu-toggle: 32px;
   &__panel {
     position: absolute;
     top: calc(100% + 1px);
-    margin-left: -28px;
+    right: $gutter;
+    left: $gutter;
+    margin: 0 auto;
     z-index: 1;
     display: grid;
     gap: 20px;
+    box-sizing: border-box;
     width: max-content;
-    max-width: min(90vw, $container-width);
+    max-width: min(100% - 2 * $gutter, $container-width);
     padding: 24px 28px;
     background: $color-white;
     color: $color-ink;
     border: 1px solid $color-card-border;
     border-radius: $radius-card;
-    box-shadow: 0 12px 32px rgb(15 29 43 / 14%);
+    box-shadow: 0 12px 32px rgba($color-ink, 0.14);
     font-weight: normal;
     letter-spacing: normal;
     text-transform: none;
@@ -80,14 +84,14 @@ $submenu-toggle: 32px;
 
   &__groups {
     @include list-reset;
-    display: grid;
-    grid-auto-columns: minmax(150px, auto);
-    grid-auto-flow: column;
-    gap: 16px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
   }
 
   &__group {
     @include stack(10px);
+    min-width: 150px;
   }
 
   &__vendor {
@@ -135,15 +139,14 @@ $submenu-toggle: 32px;
       position: static;
       width: auto;
       max-width: none;
-      margin-left: 0;
-      margin-bottom: 12px;
+      margin: 0 0 12px;
       padding: 16px 20px;
       box-shadow: none;
     }
 
     &__groups {
-      grid-auto-flow: row;
-      grid-auto-columns: auto;
+      flex-direction: column;
+      gap: 16px;
     }
   }
 }

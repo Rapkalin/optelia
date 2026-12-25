@@ -40,8 +40,8 @@ final class OptelyaContactForm
     public const string STATUS_ANCHOR = 'contact-status';
 
     /**
-     * No human fills five fields in less. The site has no page cache, so a day
-     * is a generous upper bound.
+     * No human fills five fields in less. A day at most: longer than a page stays
+     * in the page cache (12 h), whose token would otherwise be refused.
      */
     public const int MIN_SECONDS = 3;
 

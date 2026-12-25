@@ -285,7 +285,8 @@ function optelya_seed_studies(): string
  */
 function optelya_home_contact(): array
 {
-    $texts = optelya_contact_of(optelya_home_contact_section(), '');
+    $home = optelya_rows(optelya_field(OPTELYA_BLOCKS_FIELD, (int) get_option('page_on_front')));
+    $texts = optelya_contact_of(optelya_block($home, 'contact') ?? [], '');
 
     return ['lead' => $texts['lead'], 'steps' => array_map(static fn(string $step): array => ['text' => $step], $texts['steps']), 'notice' => $texts['notice']];
 }
@@ -299,7 +300,7 @@ function optelya_seed_post_ids(OptelyaPostType $type): array
 {
     return array_map('intval', get_posts([
         'post_type' => $type->value,
-        'post_status' => ['publish', 'future', 'draft', 'pending', 'private'],
+        'post_status' => OptelyaPostType::ADMIN_STATUSES,
         'numberposts' => -1,
         'fields' => 'ids',
     ]));

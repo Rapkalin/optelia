@@ -111,6 +111,7 @@ enum OptelyaContactField: string
         }
 
         return match ($this) {
+            self::Name => __('Nom et prénom seuls, sans adresse de site ni d’e-mail.', 'optelya'),
             self::Email => __('Adresse e-mail attendue, par exemple nom@entreprise.fr.', 'optelya'),
             self::Phone => __('Chiffres, espaces et + ( ) . - uniquement, par exemple 01 23 45 67 89.', 'optelya'),
             default => __('Valeur non valide.', 'optelya'),
@@ -128,6 +129,8 @@ enum OptelyaContactField: string
         }
 
         return match ($this) {
+            // It opens the e-mail sent to the address typed: a link here would be spam sent by the site.
+            self::Name => preg_match('#[/@]|www\.#i', $value) !== 1,
             self::Email => filter_var($value, FILTER_VALIDATE_EMAIL) !== false,
             self::Phone => preg_match('/^\+?[\d\s().-]{6,}$/', $value) === 1,
             default => true,

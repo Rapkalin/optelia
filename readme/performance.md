@@ -58,6 +58,23 @@ Brotli, CDN : gain négligeable à ce poids.
 le `.env`) : accueil de 459 à 40 ms, fiche solution de 153 à 55 ms, mesuré en
 local — voir [`cache.md`](cache.md).
 
+## Images en WebP (5.7.0)
+
+Audit du 25/12/2026, catalogue publié : les visuels d'en-tête en PNG portaient le
+LCP mobile à 5,1 s (industrie) et 4,7 s (événement).
+
+- **`inc/images.php`** remplace les tailles affichées (`medium_large`, `large`,
+  `1536x1536`, `2048x2048`) par une copie WebP quand elle est plus légère. Restent
+  tels quels : l'original, l'image de partage (tous les réseaux ne lisent pas le
+  WebP) et les petites tailles (icône du site, logos).
+- Images déjà en ligne : converties une fois par environnement par l'amorçage
+  (`optelya_webp_seeded`) ; leurs anciens fichiers restent en place. En local :
+  37 fichiers, 23 → 4,4 Mo.
+- **`sizes`** du visuel d'en-tête (`components/hero.php`) = largeur réelle du
+  cadre. **À revoir si la grille de `.hero__inner` change.**
+- **Images animées** (WebP, GIF) : jamais converties ni réduites par WordPress.
+  Utiliser le champ « Vidéo du visuel ».
+
 ## Pages des événements hors cache de pages (3.2.0)
 
 L'agenda, *Tous les événements* et les fiches événement ne passent pas par le

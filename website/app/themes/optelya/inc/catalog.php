@@ -26,24 +26,18 @@ function optelya_register_catalogue_settings(): void
         return;
     }
 
-    $pages = [
-        OPTELYA_EVENT_SETTINGS_PAGE => [OptelyaPostType::Event, __('Réglages des événements', 'optelya')],
-    ];
-
-    foreach ($pages as $slug => [$type, $title]) {
-        acf_add_options_sub_page([
-            'page_title' => $title,
-            'menu_title' => __('Réglages', 'optelya'),
-            'menu_slug' => $slug,
-            'parent_slug' => 'edit.php?post_type=' . $type->value,
-            'capability' => OptelyaRole::SETTINGS_CAPABILITY,
-            // Read on every page of the list: loaded with the other options, not one query each.
-            'autoload' => true,
-            'redirect' => false,
-            'update_button' => __('Enregistrer', 'optelya'),
-            'updated_message' => __('Réglages enregistrés.', 'optelya'),
-        ]);
-    }
+    acf_add_options_sub_page([
+        'page_title' => __('Réglages des événements', 'optelya'),
+        'menu_title' => __('Réglages', 'optelya'),
+        'menu_slug' => OPTELYA_EVENT_SETTINGS_PAGE,
+        'parent_slug' => 'edit.php?post_type=' . OptelyaPostType::Event->value,
+        'capability' => OptelyaRole::SETTINGS_CAPABILITY,
+        // Loaded with the other options, not one query each.
+        'autoload' => true,
+        'redirect' => false,
+        'update_button' => __('Enregistrer', 'optelya'),
+        'updated_message' => __('Réglages enregistrés.', 'optelya'),
+    ]);
 }
 add_action('acf/init', 'optelya_register_catalogue_settings');
 
@@ -262,23 +256,6 @@ function optelya_solution_document_title(array $parts): array
     return ['title' => $parts['title'] ?? '', 'vendor' => get_the_title($vendorId)] + $parts;
 }
 add_filter('document_title_parts', 'optelya_solution_document_title');
-
-/**
- * The homepage's contact section, by field names (title, lead, steps,
- * notice): what every page copied when it got its own (5.0.0).
- *
- * @return array<string, mixed>
- */
-function optelya_home_contact_section(): array
-{
-    foreach (optelya_rows(optelya_field('sections', (int) get_option('page_on_front'))) as $section) {
-        if (($section['acf_fc_layout'] ?? '') === 'contact') {
-            return $section;
-        }
-    }
-
-    return [];
-}
 
 /**
  * A contact block as components/contact-block.php takes it, from its part
@@ -910,7 +887,8 @@ function optelya_page_head(OptelyaCatalogSetting|OptelyaPageText $setting): arra
     $head = optelya_hero_head((array) optelya_catalog_option($setting), 'optelya_local_link');
     $list = $setting instanceof OptelyaPageText ? $setting->list() : null;
     // « {n} études de cas » on the page and in its title alike.
-    $head['title'] = $list === null ? $head['title'] : OptelyaLabel::fill($head['title'], ['n' => count(optelya_catalog()[$list->catalogKey()])]);
+    // Left empty, the list's name: a page always has its title (RGAA 9.1).
+    $head['title'] = $list === null ? $head['title'] : OptelyaLabel::fill($head['title'] !== '' ? $head['title'] : $list->plural(), ['n' => count(optelya_catalog()[$list->catalogKey()])]);
 
     return $head;
 }
@@ -954,13 +932,14 @@ function optelya_band(OptelyaCatalogSetting|OptelyaPageText $setting): array
 
 /**
  * The visual of a page's head (part « visuel »), its placeholder until one is
- * chosen.
+ * chosen. With a video, the image is its poster.
  *
- * @return array{poster_id: int, caption: string, placeholder_label: string, placeholder_text: string}
+ * @return array{video_id: int, poster_id: int, caption: string, placeholder_label: string, placeholder_text: string}
  */
 function optelya_head_media(int $postId, string $placeholderLabel, string $placeholderText): array
 {
     return [
+        'video_id' => optelya_attachment_id(optelya_field('visual_video', $postId)),
         'poster_id' => optelya_attachment_id(optelya_field('visual', $postId)),
         'caption' => optelya_text(optelya_field('visual_caption', $postId)),
         'placeholder_label' => $placeholderLabel,
@@ -983,15 +962,17 @@ function optelya_video(array $block, string $name): ?array
         return null;
     }
 
+    $captionsUrl = (string) wp_get_attachment_url(optelya_attachment_id($block['video_captions'] ?? null));
+
     return [
         'video_url' => (string) wp_get_attachment_url($videoId),
         'poster_url' => (string) wp_get_attachment_image_url(optelya_attachment_id($block['video_poster'] ?? null), 'large'),
-        'captions_url' => (string) wp_get_attachment_url(optelya_attachment_id($block['video_captions'] ?? null)),
+        'captions_url' => $captionsUrl,
         /* translators: %s: product or vendor name */
         'title' => optelya_label(OptelyaLabel::VideoPlay, ['nom' => $name]),
         /* translators: %s: product or vendor name */
         'player_label' => sprintf(__('Vidéo de démonstration %s', 'optelya'), $name),
-        'meta' => implode(' · ', array_filter([optelya_text($block['video_duration'] ?? ''), optelya_label(OptelyaLabel::VideoSubtitles)])),
+        'meta' => implode(' · ', array_filter([optelya_text($block['video_duration'] ?? ''), $captionsUrl !== '' ? optelya_label(OptelyaLabel::VideoSubtitles) : ''])),
         'transcript' => optelya_text($block['video_transcript'] ?? ''),
     ];
 }

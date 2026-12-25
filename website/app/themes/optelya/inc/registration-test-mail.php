@@ -40,7 +40,7 @@ function optelya_is_event_settings_screen(): bool
  */
 function optelya_test_mail_values(): array
 {
-    $ids = get_posts(['post_type' => OptelyaPostType::Event->value, 'post_status' => ['publish', 'future', 'draft', 'pending', 'private'], 'numberposts' => 1, 'fields' => 'ids']);
+    $ids = get_posts(['post_type' => OptelyaPostType::Event->value, 'post_status' => OptelyaPostType::ADMIN_STATUSES, 'numberposts' => 1, 'fields' => 'ids']);
     $event = $ids !== [] ? optelya_event((int) $ids[0]) : null;
     $user = wp_get_current_user();
 

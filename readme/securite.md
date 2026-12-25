@@ -59,9 +59,20 @@ Depuis la 3.6.1 (audit du 14/12/2026), aussi :
 | `app/themes/*/acf-json/` | Structure complète des champs |
 | `readme.html`, `license.txt`, `wp-admin/install.php` du cœur | Signature WordPress, sans usage public |
 | Drop-ins (`php-error.php`, `db-error.php`, `maintenance.php`), `advanced-cache.php`, `wp-cache-config.php` | Chargés par WordPress, jamais appelés en HTTP (ils répondaient 200 vide ou 500) |
-| Tout `.php`, `.phtml`, `.phar` sous `app/uploads/` | Défense de dernier rang : le thème y écrit les pages 500 et maintenance | Le listage des dossiers est
-coupé par `IndexIgnore *` : `Options -Indexes` exigerait `AllowOverride
+| Tout `.php`, `.phtml`, `.phar` sous `app/uploads/` | Défense de dernier rang : le thème y écrit les pages 500 et maintenance |
+
+Le listage des dossiers est coupé par `IndexIgnore *` : `Options -Indexes` exigerait `AllowOverride
 Options`, que beaucoup de mutualisés refusent avec une erreur 500.
+
+### Audit du 25/12/2026 (5.7.0)
+
+- **Routes REST** : le routeur de WordPress ignore la casse. Tout contrôle fondé
+  sur le chemin doit la neutraliser (`/wp/v2/Users` contournait le nôtre).
+- **`wp-signup.php` et `wp-activate.php`** redirigeaient vers l'adresse de connexion
+  personnalisée : 404 depuis `rapkalin-security` 1.2.1.
+- **Actions GitHub tierces épinglées par empreinte** (celles qui voient la clé SSH
+  ou les jetons) : pour en monter une, remplacer l'empreinte **et** le commentaire
+  de version.
 
 ### CSP
 

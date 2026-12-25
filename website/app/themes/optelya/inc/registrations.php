@@ -15,13 +15,15 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-/** Field of acf-json/group_optelya_contact_settings.json: the addresses an event can send its registrations to. */
+/** Field of acf-json/group_optelya_event.json: the addresses an event can send its registrations to. */
 const OPTELYA_EVENT_RECIPIENT_FIELD = 'field_optelya_event_recipient';
 const OPTELYA_EVENT_RECIPIENT_CHANGE_META = '_optelya_recipient_change';
 const OPTELYA_REGISTRATION_PURGE_HOOK = 'optelya_purge_registrations';
 const OPTELYA_REGISTRATION_REMINDER_HOOK = 'optelya_remind_registrations';
 /** Filter of the registrations list: one event. Not « optelya_event », the events' own query var. */
 const OPTELYA_REGISTRATION_EVENT_QUERY = 'registrations_of';
+/** Back from a bulk action: how many it changed. */
+const OPTELYA_REGISTRATION_CHANGED_QUERY = 'optelya_changed';
 const OPTELYA_REGISTRATION_STATUSES = ['publish', 'trash'];
 /** The personal link: the event's page, with these two parameters. */
 const OPTELYA_CANCEL_ID_QUERY = 'inscription';
@@ -104,7 +106,7 @@ add_action('untrashed_post', 'optelya_registration_untrashed');
  */
 function optelya_registration_removable_args(array $args): array
 {
-    $args[] = 'optelya_changed';
+    $args[] = OPTELYA_REGISTRATION_CHANGED_QUERY;
 
     return $args;
 }
@@ -421,8 +423,8 @@ function optelya_send_registration_mail(OptelyaRegistrationMail $mail, string $t
 
     return wp_mail(
         $to,
-        $subjectPrefix . OptelyaRegistration::fill($subject !== '' ? $subject : $values['événement'], $values),
-        OptelyaRegistration::fill($text, $values),
+        $subjectPrefix . OptelyaLabel::fill($subject !== '' ? $subject : $values['événement'], $values),
+        OptelyaLabel::fill($text, $values),
         ['Reply-To: ' . $replyTo],
     );
 }
@@ -588,13 +590,13 @@ function optelya_registration_handle_bulk(string $sendback, string $action, arra
         }
     }
 
-    return add_query_arg('optelya_changed', $changed, $sendback);
+    return add_query_arg(OPTELYA_REGISTRATION_CHANGED_QUERY, $changed, $sendback);
 }
 add_filter('handle_bulk_actions-edit-' . OptelyaRegistration::POST_TYPE, 'optelya_registration_handle_bulk', 10, 3);
 
 function optelya_registration_changed_notice(): void
 {
-    $changed = isset($_GET['optelya_changed']) ? absint($_GET['optelya_changed']) : null;
+    $changed = isset($_GET[OPTELYA_REGISTRATION_CHANGED_QUERY]) ? absint($_GET[OPTELYA_REGISTRATION_CHANGED_QUERY]) : null;
 
     if ($changed === null || ! optelya_is_registrations_screen()) {
         return;

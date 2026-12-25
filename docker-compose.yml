@@ -75,7 +75,7 @@ services:
       - db_data:/var/lib/mysql
     ports:
       # Exposé sur 3311 : 3306, 3307, 3308 et 3310 sont déjà pris sur le poste de dev.
-      - "${DB_PORT:-3311}:3306"
+      - "127.0.0.1:${DB_PORT:-3311}:3306"
     healthcheck:
       # $$ échappe le $ pour Compose : la variable est résolue DANS le conteneur.
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
@@ -94,7 +94,7 @@ services:
     container_name: optelya-phpmyadmin
     restart: unless-stopped
     ports:
-      - "${PMA_PORT:-8041}:80"
+      - "127.0.0.1:${PMA_PORT:-8041}:80"
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
@@ -114,7 +114,7 @@ services:
     container_name: optelya-mailpit
     restart: unless-stopped
     ports:
-      - "${MAILPIT_PORT:-8042}:8025"
+      - "127.0.0.1:${MAILPIT_PORT:-8042}:8025"
     networks:
       - optelya-network
 

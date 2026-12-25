@@ -15,8 +15,6 @@ if (! defined('ABSPATH')) {
 get_header();
 
 $catalog = optelya_catalog();
-$solutions = [];
-
 $solutionsOf = static fn(string $issue): array => array_values(array_filter($catalog['solutions'], static fn(array $solution): bool => $solution['issue'] === $issue));
 $blocks = [['slug' => OptelyaCatalog::ALL_ISSUES, 'name' => optelya_label(OptelyaLabel::FilterAll), 'heading' => optelya_heading(OptelyaPageText::SolutionsAll)]];
 $solutions = [];

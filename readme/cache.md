@@ -105,7 +105,7 @@ du module.
 
 | Clé | Contenu | Vidée par | Durée |
 | --- | --- | --- | --- |
-| `Catalog` | Tout le catalogue publié en valeurs simples (`optelya_catalog()`) : éditeurs, solutions, industries, études, enjeux, dans l'ordre d'affichage | publication, modification ou retrait d'un contenu des 4 types ; écriture d'un de leurs champs lus ; modification d'un enjeu | 24 h |
+| `Catalog` | Tout le catalogue publié en valeurs simples (`optelya_catalog()`) : éditeurs, solutions, industries, études, événements, enjeux, dans l'ordre d'affichage | publication, modification ou retrait d'un contenu des 5 types ; écriture d'un de leurs champs lus ; modification d'un enjeu | 24 h |
 
 Lu par les listes, les fiches et les étiquettes d'éditeur de **toutes** les
 cartes (accueil compris) : une lecture au lieu d'une requête par carte.

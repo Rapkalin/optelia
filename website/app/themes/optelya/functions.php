@@ -41,6 +41,7 @@ require_once __DIR__ . '/inc/enums/OptelyaCacheKey.php';
 require_once __DIR__ . '/inc/enums/OptelyaSystemPage.php';
 require_once __DIR__ . '/inc/security.php';
 require_once __DIR__ . '/inc/setup.php';
+require_once __DIR__ . '/inc/images.php';
 require_once __DIR__ . '/inc/template.php';
 require_once __DIR__ . '/inc/acf.php';
 require_once __DIR__ . '/inc/options.php';

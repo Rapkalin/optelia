@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "090175e2c2b1cde0ee9a0f027e75da2b",
+    "content-hash": "faee8e91cc78b5ce5a071ed8faf887a4",
     "packages": [
         {
             "name": "composer/installers",
@@ -631,16 +631,16 @@
         },
         {
             "name": "rapkalin/rapkalin-security",
-            "version": "v1.2.0",
+            "version": "1.2.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:Rapkalin/rapkalin-security.git",
-                "reference": "b9b69b26db450fcbd61031063fba650900ac57ba"
+                "reference": "2bdb98117bbdaa93ebbc23007bc1c004465c2044"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Rapkalin/rapkalin-security/zipball/b9b69b26db450fcbd61031063fba650900ac57ba",
-                "reference": "b9b69b26db450fcbd61031063fba650900ac57ba",
+                "url": "https://api.github.com/repos/Rapkalin/rapkalin-security/zipball/2bdb98117bbdaa93ebbc23007bc1c004465c2044",
+                "reference": "2bdb98117bbdaa93ebbc23007bc1c004465c2044",
                 "shasum": ""
             },
             "require": {
@@ -692,10 +692,10 @@
             ],
             "description": "Login protection (limited attempts, custom login address) and journals for administrators: logins, activity, site errors.",
             "support": {
-                "source": "https://github.com/Rapkalin/rapkalin-security/tree/v1.2.0",
+                "source": "https://github.com/Rapkalin/rapkalin-security/tree/1.2.1",
                 "issues": "https://github.com/Rapkalin/rapkalin-security/issues"
             },
-            "time": "2026-11-06T14:53:43+00:00"
+            "time": "2026-12-25T18:25:04+00:00"
         },
         {
             "name": "roots/bedrock-autoloader",

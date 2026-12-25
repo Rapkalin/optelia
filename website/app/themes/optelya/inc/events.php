@@ -50,7 +50,7 @@ function optelya_now(): DateTimeImmutable
 function optelya_events(): array
 {
     $events = optelya_is_list_preview()
-        ? OptelyaEvent::withPending(optelya_published_catalog()['events'], optelya_pending_events(), __('En attente de relecture', 'optelya'))
+        ? OptelyaEvent::withPending(optelya_published_catalog()['events'], optelya_pending_events(), OptelyaPostType::statusLabel('pending'))
         : array_values(optelya_catalog()['events']);
     usort($events, static fn(array $a, array $b): int => OptelyaEvent::startsAt($a['days']) <=> OptelyaEvent::startsAt($b['days']));
 

@@ -36,7 +36,9 @@ $outcome = $state['outcome'];
 <section id="<?php echo esc_attr(OptelyaSection::Contact->value); ?>" class="section section--contact">
     <div class="contact">
         <div class="contact__intro">
-            <h2 class="section-title"><?php echo esc_html($title); ?></h2>
+            <?php if ($title !== '') : ?>
+                <h2 class="section-title"><?php echo esc_html($title); ?></h2>
+            <?php endif; ?>
             <?php if ($lead !== '') : ?>
                 <p class="contact__lead"><?php echo esc_html($lead); ?></p>
             <?php endif; ?>

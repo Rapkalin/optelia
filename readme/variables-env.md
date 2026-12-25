@@ -12,7 +12,7 @@ Inventaire tiré du code au 05/11/2026 : `config/application.php`,
 ## À renseigner sur un serveur
 
 Le destinataire du formulaire de contact n'est **pas** dans le `.env` : il se
-règle dans *Réglages → Configuration* (voir [`contact.md`](contact.md)).
+règle dans *Contact → Configuration* (voir [`contact.md`](contact.md)).
 
 | Variable | Rôle | Remarque |
 | --- | --- | --- |

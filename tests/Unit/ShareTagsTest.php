@@ -79,15 +79,16 @@ it('marks up the visible breadcrumb, the current page at its own address', funct
 
 it('presents a product made by its vendor, on a page published by the organisation', function () {
     $url = 'https://example.test/solutions/optimus/';
-    $product = OptelyaShareTags::product('Optimus', 'Promesse', $url, 'Noesis Solutions', '');
+    $product = OptelyaShareTags::product('Optimus', 'Promesse', $url, 'Noesis Solutions', 'https://example.test/editeurs/noesis/', '');
     $page = OptelyaShareTags::webPage($url, 'Optimus', 'https://example.test/', $product['@id']);
 
     expect($product['@type'])->toBe('Product');
-    expect($product['manufacturer'])->toBe(['@type' => 'Organization', 'name' => 'Noesis Solutions']);
+    expect($product['manufacturer'])->toBe(['@type' => 'Organization', 'name' => 'Noesis Solutions', 'url' => 'https://example.test/editeurs/noesis/']);
     expect($product)->not->toHaveKey('image');
     expect($page['about'])->toBe(['@id' => $product['@id']]);
+    expect($page['breadcrumb'])->toBe(['@id' => OptelyaShareTags::breadcrumb([], $url)['@id']]);
     expect($page['publisher'])->toBe(['@id' => OptelyaShareTags::organizationId('https://example.test/')]);
-    expect(OptelyaShareTags::product('Optimus', '', $url, '', ''))->not->toHaveKeys(['manufacturer', 'description']);
+    expect(OptelyaShareTags::product('Optimus', '', $url, '', '', ''))->not->toHaveKeys(['manufacturer', 'description']);
 });
 
 it('writes the characters of WordPress titles, not their HTML entities', function () {
@@ -116,4 +117,28 @@ it('marks a list as a collection page, about nothing in particular', function ()
     expect($page['@type'])->toBe('CollectionPage')
         ->and($page)->not->toHaveKey('about')
         ->and(OptelyaShareTags::webPage('https://example.test/a/', 'A', 'https://example.test/', '')['@type'])->toBe('WebPage');
+});
+
+it('dates an event with its time zone, and tells an online one from a place', function (string $place, ?string $mode, ?string $location) {
+    $paris = new DateTimeZone('Europe/Paris');
+    $event = OptelyaShareTags::event('Webinaire', '', 'https://example.test/e/', new DateTimeImmutable('2027-01-14 10:00', $paris), new DateTimeImmutable('2027-01-14 11:30', $paris), $place, 'Optelya', '');
+
+    expect($event['startDate'])->toBe('2027-01-14T10:00:00+01:00')
+        ->and($event['endDate'])->toBe('2027-01-14T11:30:00+01:00')
+        ->and($event['eventAttendanceMode'] ?? null)->toBe($mode)
+        ->and($event['location']['@type'] ?? null)->toBe($location)
+        ->and($event)->not->toHaveKeys(['description', 'image']);
+})->with([
+    ['En ligne', 'https://schema.org/OnlineEventAttendanceMode', 'VirtualLocation'],
+    ['Lyon, Cité internationale', null, 'Place'],
+    ['', null, null],
+]);
+
+it('publishes a study without signing it: its source is cited, its solutions linked', function () {
+    $study = OptelyaShareTags::article('Alléger un bus', '', 'https://example.test/s/', 'https://example.test/', '2026-12-01T10:00:00+01:00', '2026-12-02T10:00:00+01:00', 'étude Noesis Solutions', ['https://example.test/solutions/optimus/'], '');
+
+    expect($study['publisher'])->toBe(['@id' => OptelyaShareTags::organizationId('https://example.test/')])
+        ->and($study)->not->toHaveKey('author')
+        ->and($study['citation'])->toBe('étude Noesis Solutions')
+        ->and($study['about'])->toBe([['@id' => OptelyaShareTags::productId('https://example.test/solutions/optimus/')]]);
 });

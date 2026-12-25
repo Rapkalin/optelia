@@ -204,7 +204,7 @@ Avant le premier déploiement :
 3. créer le dossier et le `.env` :
 
    ```bash
-   mkdir -p ~/preprod-optelya/shared/{plugins,mu-plugins,uploads,cache}
+   mkdir -p ~/preprod-optelya/shared/{plugins,uploads,cache}
    ```
 
 4. déposer ACF Pro dans `shared/plugins/` :
@@ -325,6 +325,7 @@ for p in shared/plugins/*/; do ln -nsf "$PWD/${p%/}" "website/app/plugins/$(base
 
 - **OPcache** n'est pas vidé par le déploiement : la commande de rechargement de
   PHP-FPM est en commentaire dans `deploy.yml`.
-- **Le déploiement écrit en base sur deux points seulement** : l'activation des
-  plugins de `shared/plugins/` et le contenu initial, posé une fois par
-  environnement (`optelya_seeded`). Aucune migration, aucun `search-replace`.
+- **Le déploiement écrit en base** : `wp core update-db`, l'activation des plugins
+  de `shared/plugins/`, puis `optelya_seed()` — le contenu initial et les
+  migrations de contenu, chacune jouée une fois par environnement (option
+  `optelya_…_seeded`). Aucun `search-replace`.

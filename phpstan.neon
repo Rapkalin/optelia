@@ -29,6 +29,7 @@ parameters:
     # RapkalinCacheEntry), their code is not analysed here.
     scanDirectories:
         - website/app/mu-plugins/rapkalin-cache/includes
+        - website/app/mu-plugins/rapkalin-security/includes
 
     ignoreErrors:
         # array<…> generics are intentionally out of scope: the project's type

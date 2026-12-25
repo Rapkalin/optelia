@@ -26,7 +26,7 @@ function optelya_study_filters(): array
     }
 
     $catalog = optelya_catalog();
-    $read = static fn(OptelyaStudyFilter $filter): string => sanitize_text_field(wp_unslash((string) ($_GET[$filter->value] ?? '')));
+    $read = static fn(OptelyaStudyFilter $filter): string => is_string($_GET[$filter->value] ?? null) ? sanitize_text_field(wp_unslash($_GET[$filter->value])) : '';
     $idOf = static fn(array $entries, string $slug): int => (int) (array_values(array_filter($entries, static fn(array $entry): bool => $slug !== '' && $entry['slug'] === $slug))[0]['id'] ?? 0);
     $industry = $idOf($catalog['industries'], sanitize_title($read(OptelyaStudyFilter::Industry)));
     $solution = $idOf($catalog['solutions'], sanitize_title($read(OptelyaStudyFilter::Solution)));
@@ -126,11 +126,15 @@ function optelya_study_filter_fields(): array
 {
     $catalog = optelya_catalog();
     $query = optelya_study_filters()['query'];
-    $options = static fn(array $entries, string $field): array => array_values(array_filter(array_map(
-        static fn(int|string $id, int $count): ?array => ($entries[$id]['slug'] ?? '') !== '' ? ['value' => $entries[$id]['slug'], 'label' => sprintf('%s (%d)', $entries[$id]['title'], $count)] : null,
-        array_keys(OptelyaCatalog::citations($catalog['studies'], $field)),
-        OptelyaCatalog::citations($catalog['studies'], $field),
-    )));
+    $options = static function (array $entries, string $field) use ($catalog): array {
+        $citations = OptelyaCatalog::citations($catalog['studies'], $field);
+
+        return array_values(array_filter(array_map(
+            static fn(int|string $id, int $count): ?array => ($entries[$id]['slug'] ?? '') !== '' ? ['value' => $entries[$id]['slug'], 'label' => sprintf('%s (%d)', $entries[$id]['title'], $count)] : null,
+            array_keys($citations),
+            $citations,
+        )));
+    };
     $issuesCited = OptelyaCatalog::citations($catalog['studies'], 'issues');
     $fields = [
         [OptelyaStudyFilter::Industry, $options($catalog['industries'], 'industry')],

@@ -61,7 +61,7 @@ jobs:
 
       # Version lue dans composer.json (config.platform.php), comme en CI.
       - name: Installer PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           coverage: none
 
@@ -125,7 +125,7 @@ jobs:
       # DEPLOY_KEY_PASS et DEPLOY_FINGERPRINT vides = ignorés — voir
       # readme/deploiement.md.
       - name: Sauvegarder la release en place
-        uses: appleboy/ssh-action@v1.2.5
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
@@ -162,7 +162,7 @@ jobs:
       # `--exclude=shared` avait ainsi supprimé
       # wp-includes/blocks/navigation-link/shared/ du cœur WordPress.
       - name: Envoyer la release (rsync)
-        uses: burnett01/rsync-deployments@v9
+        uses: burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2 # v9
         with:
           switches: >-
             -avzr --delete
@@ -188,7 +188,7 @@ jobs:
 
       # Liens vers shared/ recréés à CHAQUE déploiement, puis purge des caches.
       - name: Relier shared/ et purger les caches
-        uses: appleboy/ssh-action@v1.2.5
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
@@ -228,8 +228,8 @@ jobs:
               cp "$REFERENCE" "$ROOT/shared/.htaccess"
               echo "shared/.htaccess initialisé depuis le fichier versionné."
             elif ! diff -q "$REFERENCE" "$ROOT/shared/.htaccess" >/dev/null 2>&1; then
-              echo "::warning::shared/.htaccess diverge du fichier versionné. Le serveur applique shared/.htaccess : reporter les changements à la main."
-              diff -u "$ROOT/shared/.htaccess" "$REFERENCE" || true
+              echo "::warning::shared/.htaccess diverge du fichier versionné. Le serveur applique shared/.htaccess : reporter les changements à la main. Les voir, en SSH : diff ~/${{ inputs.remote_path }}/shared/.htaccess ~/${{ inputs.remote_path }}/website/.htaccess.dist"
+              # Pas de diff ici : le dépôt est public, ce journal aussi.
             fi
             link_shared "$ROOT/shared/.htaccess" "$ROOT/website/.htaccess"
 

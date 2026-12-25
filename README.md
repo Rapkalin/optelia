@@ -1,9 +1,9 @@
-cd # Optelya
+# Optelya
 
 Le site d'**Optelya**, distributeur de logiciels de simulation et
 d'optimisation (Noesis Solutions, Sigmetrix, FunctionBay).
 
-![wordpress](https://img.shields.io/badge/wordpress-v7.1-0678BE.svg?style=flat-square)
+![wordpress](https://img.shields.io/badge/wordpress-v7.2-0678BE.svg?style=flat-square)
 ![php](https://img.shields.io/badge/PHP-v8.5-828cb7.svg?style=flat-square)
 ![composer](https://img.shields.io/badge/composer-v2-126E75.svg?style=flat-square)
 ![Node](https://img.shields.io/badge/node-v26-644D31.svg?style=flat-square)

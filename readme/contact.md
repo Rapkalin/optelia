@@ -73,9 +73,15 @@ cookie, pas de bandeau de consentement.
 - **`REMOTE_ADDR` seulement** : `X-Forwarded-For` est saisi par le client. Si le
   site passe un jour derrière un proxy ou un CDN, tous les visiteurs partagent
   l'IP du proxy : la limite serait alors à revoir.
-- **Pas de cache de page** sur le site aujourd'hui. Un cache servirait un jeton
-  figé : les envois seraient refusés au bout de 24 h. Exclure la page du cache
-  ou revoir le jeton si un cache est ajouté.
+- **Le jeton vit 24 h, le cache de page 12 h** : une page en cache porte un jeton
+  figé, qui reste valable. Ne pas allonger le cache au-delà (voir
+  [`cache.md`](cache.md)).
+- **En IPv6, la limite compte par réseau (/64)** et non par adresse : un abonné
+  dispose de tout un /64 (`rapkalin_security_client_ip()`, partagée avec la
+  connexion).
+- **Nom sans adresse** : `/`, `@` et `www.` y sont refusés. L'e-mail d'inscription
+  commence par ce nom et part vers une adresse non vérifiée : un lien en ferait
+  un envoi de spam au nom du site.
 - **Noms de champs préfixés `contact_`** : `name` est une variable de requête
   publique de WordPress, et l'envoyer transforme la page en 404 (constaté en
   recette).
@@ -234,7 +240,9 @@ Décision du 12/12/2026, alignée sur la pratique de la CNIL pour ses propres
 événements (référentiel « gestion commerciale » : 3 ans pour la prospection,
 inutile ici). Une tâche quotidienne (`optelya_purge_registrations`, WP-Cron)
 **efface définitivement** les inscriptions des événements finis depuis trois
-mois, corbeille comprise, et celles des événements supprimés. ### WP-Cron et cron du serveur
+mois, corbeille comprise, et celles des événements supprimés.
+
+### WP-Cron et cron du serveur
 
 L'effacement (quotidien) et le rappel (horaire) passent par WP-Cron, que les
 visites déclenchent. Si WP-Cron est coupé (`DISABLE_WP_CRON='true'` dans le
@@ -242,10 +250,11 @@ visites déclenchent. Si WP-Cron est coupé (`DISABLE_WP_CRON='true'` dans le
 15 minutes :
 
 ```
-*/15 * * * * cd <dossier du site>/current && wp cron event run --due-now >/dev/null 2>&1
+*/15 * * * * cd ~/prod-optelya && php8.5 /usr/bin/wp cron event run --due-now >/dev/null
 ```
 
-Vérifier : `wp cron event list` doit montrer `optelya_purge_registrations` et
+Les erreurs ne sont pas masquées : cron les envoie par e-mail. Vérifier :
+`php8.5 /usr/bin/wp cron event list` doit montrer `optelya_purge_registrations` et
 `optelya_remind_registrations` avec une prochaine date proche.
 
 *Outils → Exporter / Effacer les données personnelles* retrouvent les

@@ -86,7 +86,7 @@ function optelya_menu_name(OptelyaMenuLocation $location): string
  */
 function optelya_catalog_submenu(): array
 {
-    $link = static fn(array $entry, OptelyaPostType $type): array => ['label' => $entry['title'], 'url' => optelya_built_url($type, $entry['url']), 'target' => ''];
+    $link = static fn(array $entry, OptelyaPostType $type): array => optelya_card_link($entry['title'], $type, $entry['url']);
     $groups = [];
 
     foreach (optelya_catalog()['vendors'] as $vendor) {

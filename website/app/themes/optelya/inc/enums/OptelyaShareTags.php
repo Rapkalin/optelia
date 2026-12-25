@@ -131,7 +131,7 @@ final class OptelyaShareTags
             ];
         }
 
-        return ['@type' => 'BreadcrumbList', 'itemListElement' => $elements];
+        return ['@type' => 'BreadcrumbList', '@id' => self::breadcrumbId($currentUrl), 'itemListElement' => $elements];
     }
 
     /**
@@ -149,8 +149,14 @@ final class OptelyaShareTags
             'name' => $title,
             'isPartOf' => ['@id' => self::websiteId($homeUrl)],
             'publisher' => ['@id' => self::organizationId($homeUrl)],
+            'breadcrumb' => ['@id' => self::breadcrumbId($url)],
             'about' => $aboutId !== '' ? ['@id' => $aboutId] : '',
         ], static fn(mixed $value): bool => $value !== '');
+    }
+
+    private static function breadcrumbId(string $url): string
+    {
+        return $url . '#breadcrumb';
     }
 
     public static function productId(string $url): string
@@ -163,7 +169,7 @@ final class OptelyaShareTags
      *
      * @return array<string, mixed>
      */
-    public static function product(string $name, string $description, string $url, string $vendor, string $imageUrl): array
+    public static function product(string $name, string $description, string $url, string $vendor, string $vendorUrl, string $imageUrl): array
     {
         return array_filter([
             '@type' => 'Product',
@@ -172,8 +178,60 @@ final class OptelyaShareTags
             'description' => $description,
             'url' => $url,
             'image' => $imageUrl,
-            'manufacturer' => $vendor !== '' ? ['@type' => 'Organization', 'name' => $vendor] : '',
+            'manufacturer' => $vendor !== '' ? array_filter(['@type' => 'Organization', 'name' => $vendor, 'url' => $vendorUrl]) : '',
         ], static fn(mixed $value): bool => $value !== '');
+    }
+
+    /**
+     * An event, its place as typed: « En ligne », « Webinar »… is no address.
+     *
+     * @return array<string, mixed>
+     */
+    public static function event(string $name, string $description, string $url, DateTimeImmutable $start, DateTimeImmutable $end, string $place, string $organizer, string $imageUrl): array
+    {
+        $isOnline = preg_match('/en ligne|à distance|visio|webin/iu', $place) === 1;
+
+        return array_filter([
+            '@type' => 'Event',
+            '@id' => $url . '#event',
+            'name' => $name,
+            'description' => $description,
+            'url' => $url,
+            'image' => $imageUrl,
+            'startDate' => $start->format(DATE_ATOM),
+            'endDate' => $end->format(DATE_ATOM),
+            'eventAttendanceMode' => $isOnline ? 'https://schema.org/OnlineEventAttendanceMode' : '',
+            'location' => match (true) {
+                $isOnline => ['@type' => 'VirtualLocation', 'url' => $url],
+                $place !== '' => ['@type' => 'Place', 'name' => $place, 'address' => $place],
+                default => '',
+            },
+            'organizer' => $organizer !== '' ? ['@type' => 'Organization', 'name' => $organizer] : '',
+        ], static fn(mixed $value): bool => $value !== '');
+    }
+
+    /**
+     * A case study: published by the organisation, which did not write it — its
+     * source is cited.
+     *
+     * @param list<string> $productUrls Pages of the solutions it is about.
+     * @return array<string, mixed>
+     */
+    public static function article(string $headline, string $description, string $url, string $homeUrl, string $published, string $modified, string $source, array $productUrls, string $imageUrl): array
+    {
+        return array_filter([
+            '@type' => 'Article',
+            '@id' => $url . '#article',
+            'headline' => $headline,
+            'description' => $description,
+            'url' => $url,
+            'image' => $imageUrl,
+            'datePublished' => $published,
+            'dateModified' => $modified,
+            'publisher' => ['@id' => self::organizationId($homeUrl)],
+            'citation' => $source,
+            'about' => array_map(static fn(string $productUrl): array => ['@id' => self::productId($productUrl)], $productUrls),
+        ], static fn(mixed $value): bool => $value !== '' && $value !== []);
     }
 
     /**

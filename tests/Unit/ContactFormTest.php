@@ -146,3 +146,14 @@ it('forgets the months beyond the retention', function () {
     expect(array_key_first($stats))->toBe('2026-03');
     expect(array_key_last($stats))->toBe('2024-04');
 });
+
+it('refuses a link in a name, which opens the e-mail sent to the address typed', function (string $name, bool $isValid) {
+    expect(OptelyaContactField::Name->isValid($name))->toBe($isValid);
+})->with([
+    ['Jean-François O’Neill', true],
+    ['Dr. M. Dupont', true],
+    ['Gagnez 1000 euros sur https://evil.example/x', false],
+    ['www.evil.example', false],
+    ['evil.example/x', false],
+    ['a@evil.example', false],
+]);

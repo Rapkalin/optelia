@@ -29,6 +29,9 @@ enum OptelyaPostType: string
      */
     public const array LINKABLE_STATUSES = ['publish', 'pending'];
 
+    /** Every content written in the admin, the bin left out. */
+    public const array ADMIN_STATUSES = ['publish', 'future', 'draft', 'pending', 'private'];
+
     /** In the address of a list, its preview (optelya_is_list_preview()). */
     public const string PREVIEW_PARAMETER = 'apercu';
 

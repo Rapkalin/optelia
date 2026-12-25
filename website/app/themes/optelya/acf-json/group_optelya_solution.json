@@ -92,36 +92,11 @@
             "append": ""
         },
         {
-            "key": "field_optelya_solution_visual",
+            "key": "field_optelya_solution_visual_part",
             "label": "Visuel",
-            "name": "visual",
+            "name": "visual_part",
             "aria-label": "",
-            "type": "image",
-            "instructions": "Capture d'interface ou visuel fourni par l'éditeur. Texte alternatif à renseigner dans la médiathèque. Vide : emplacement réservé.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "preview_size": "medium",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "jpg,jpeg,png,webp"
-        },
-        {
-            "key": "field_optelya_solution_visual_caption",
-            "label": "Légende du visuel",
-            "name": "visual_caption",
-            "aria-label": "",
-            "type": "text",
+            "type": "clone",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -130,11 +105,13 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "clone": [
+                "group_optelya_part_visual"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
         },
         {
             "key": "field_optelya_solution_proofs",

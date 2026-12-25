@@ -190,6 +190,10 @@ servent. Changer un libellé ou une consigne dans le composant le change sur
 tous les écrans. Le visuel et la vidéo de l'éditeur et de l'industrie
 reprennent les noms de champs de la solution.
 
+**Une animation dans l'en-tête = le champ « Vidéo du visuel »** (5.7.0) : MP4 ou
+WebM, sans son, 2 Mo au plus conseillés ; l'image devient son affiche. Jamais une
+image animée (WebP, GIF) : très lourde, et sans bouton pause.
+
 **Le visuel d'en-tête s'affiche toujours en entier** (5.6.9) : jamais rogné, avec
 des bandes s'il n'a pas la forme du cadre (16/10). Seule la vidéo de l'accueil
 remplit son cadre.
@@ -347,8 +351,9 @@ les mêmes champs, rangés en 5 catégories que porte leur nom :
 
 - **Un bloc qui montre les données d'une fiche** (les preuves d'une solution,
   les outils d'un éditeur, les chiffres d'une industrie, le PDF d'une étude…)
-  porte entre parenthèses le type de fiche et demande laquelle. Seules les
-  fiches publiées sont proposées ; si la fiche est dépubliée, le bloc disparaît.
+  porte entre parenthèses le type de fiche et demande laquelle. Les fiches
+  publiées et en relecture sont proposées ; le bloc ne s'affiche qu'une fois la
+  fiche publiée.
 - Un bloc repris de l'accueil ou d'une fiche ne figure **qu'une fois** par page
   (il porte une ancre) ; ceux des événements (texte, image et texte, vidéos,
   carrousel) peuvent revenir.

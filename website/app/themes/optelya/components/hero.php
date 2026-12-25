@@ -32,6 +32,8 @@ $videoId = (int) ($media['video_id'] ?? 0);
 $posterId = (int) ($media['poster_id'] ?? 0);
 $mime = $videoId > 0 ? (string) get_post_mime_type($videoId) : '';
 $imageSize = 'large';
+// Width of the frame, set by .hero__inner: half of the container, or all of it once the columns stack.
+$imageWidths = '(min-width: 1288px) 592px, (min-width: 1024px) calc(50vw - 52px), calc(100vw - 48px)';
 $posterUrl = $posterId > 0 ? (string) wp_get_attachment_image_url($posterId, $imageSize) : '';
 $caption = (string) ($media['caption'] ?? '');
 $eyebrow = (string) ($args['eyebrow'] ?? '');
@@ -71,7 +73,7 @@ $classes = 'hero' . ($media === null ? ' hero--text-only' : '') . ($breadcrumb !
                         <source src="<?php echo esc_url((string) wp_get_attachment_url($videoId)); ?>"<?php echo $mime !== '' ? ' type="' . esc_attr($mime) . '"' : ''; ?>>
                     </video>
                 <?php elseif ($posterId > 0) : ?>
-                    <?php echo wp_get_attachment_image($posterId, $imageSize, false, ['class' => 'hero__visual', 'loading' => 'eager', 'fetchpriority' => 'high']); ?>
+                    <?php echo wp_get_attachment_image($posterId, $imageSize, false, ['class' => 'hero__visual', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => $imageWidths]); ?>
                 <?php else : ?>
                     <div class="hero__placeholder">
                         <span class="hero__placeholder-label"><?php echo esc_html((string) ($media['placeholder_label'] ?? __('Visuel éditeur', 'optelya'))); ?></span>
