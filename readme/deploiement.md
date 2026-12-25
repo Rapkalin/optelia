@@ -193,7 +193,7 @@ LCDS** (même serveur).
 | `DEPLOY_KEY` | oui | Clé **privée** complète, en-têtes compris |
 | `DEPLOY_KEY_PASS` | non | Passphrase de la clé |
 | `DEPLOY_FINGERPRINT` | non | Empreinte SHA256 de l'hôte (`ssh-keyscan <host> \| ssh-keygen -lf -`) |
-| `WATCHA_TOKEN` | non | Veille des dépendances — **secret d'environnement**, un par environnement |
+| `YOJIMO_TOKEN` | non | Veille des dépendances — **secret d'environnement**, un par environnement |
 
 ## Première mise en service d'un environnement
 

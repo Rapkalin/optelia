@@ -355,31 +355,32 @@ jobs:
           sparse-checkout: composer.lock
           sparse-checkout-cone-mode: false
 
-      # Veille des dépendances (Watcha) : envoie la liste des paquets déployés.
-      # ⚠️ WATCHA_TOKEN doit être défini au niveau de l'ENVIRONNEMENT, pas du
+      # Veille des dépendances (Yojimo) : envoie la liste des paquets déployés.
+      # ⚠️ YOJIMO_TOKEN doit être défini au niveau de l'ENVIRONNEMENT, pas du
       # dépôt : un secret de dépôt s'applique à preprod ET à production, qui
-      # écriraient alors dans le même site Watcha en s'écrasant mutuellement.
-      - name: Signaler l'inventaire à Watcha
+      # écriraient alors dans le même site Yojimo en s'écrasant mutuellement.
+      - name: Signaler l'inventaire à Yojimo
         # Le déploiement a réussi : une veille injoignable ne doit pas le marquer en échec.
         continue-on-error: true
         env:
-          WATCHA_TOKEN: ${{ secrets.WATCHA_TOKEN }}
-          WATCHA_URL: ${{ vars.WATCHA_URL || secrets.WATCHA_URL }}
+          # Anciens noms WATCHA_* lus en attendant leur suppression sur GitHub.
+          YOJIMO_TOKEN: ${{ secrets.YOJIMO_TOKEN || secrets.WATCHA_TOKEN }}
+          YOJIMO_URL: ${{ vars.YOJIMO_URL || secrets.YOJIMO_URL || vars.WATCHA_URL || secrets.WATCHA_URL }}
         run: |
-          [ -n "$WATCHA_TOKEN" ] && [ -n "$WATCHA_URL" ] || { echo "Watcha non configuré : envoi ignoré."; exit 0; }
+          [ -n "$YOJIMO_TOKEN" ] && [ -n "$YOJIMO_URL" ] || { echo "Yojimo non configuré : envoi ignoré."; exit 0; }
           [ -s composer.lock ] || { echo "composer.lock absent : rien à envoyer."; exit 0; }
-          while [ "${WATCHA_URL%/}" != "$WATCHA_URL" ]; do WATCHA_URL="${WATCHA_URL%/}"; done
+          while [ "${YOJIMO_URL%/}" != "$YOJIMO_URL" ]; do YOJIMO_URL="${YOJIMO_URL%/}"; done
 
           body=$(mktemp)
           code=$(curl -sS --http1.1 -H "Expect:" -o "$body" -w '%{http_code}' \
-            -X POST "$WATCHA_URL/api/inventory" \
-            -H "X-Watcha-Token: $WATCHA_TOKEN" \
+            -X POST "$YOJIMO_URL/api/inventory" \
+            -H "X-Yojimo-Token: $YOJIMO_TOKEN" \
             -F "lock=@composer.lock") || code="000"
 
           if [ "$code" = "200" ]; then cat "$body"; echo; exit 0; fi
 
-          # Watcha explique lui-même chaque refus dans sa réponse.
+          # Yojimo explique lui-même chaque refus dans sa réponse.
           echo "Envoi de l'inventaire refusé (HTTP $code) :"
           head -c 500 "$body"; echo
-          [ "$code" = "000" ] && echo "→ Aucune réponse : vérifiez WATCHA_URL et le réseau."
+          [ "$code" = "000" ] && echo "→ Aucune réponse : vérifiez YOJIMO_URL et le réseau."
           exit 0

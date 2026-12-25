@@ -10,6 +10,14 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.7.1
+
+### Modifié
+
+- **Veille des vulnérabilités** : la liste des paquets déployés part vers Yojimo,
+  le nouveau nom de Watcha. Rien ne change sur le site. Les anciennes variables
+  `WATCHA_*` restent lues tant qu'elles existent sur GitHub.
+
 ## 5.7.0
 
 ### Ajouté
