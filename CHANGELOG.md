@@ -10,6 +10,14 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.7.2
+
+### Modifié
+
+- **Veille des vulnérabilités** : les anciens noms `WATCHA_*` ne sont plus lus,
+  seuls `YOJIMO_TOKEN` et `YOJIMO_URL` comptent. Un envoi refusé dit maintenant
+  s'il vient de Yojimo, du serveur web ou du réseau. Rien ne change sur le site.
+
 ## 5.7.1
 
 ### Modifié

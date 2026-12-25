@@ -193,7 +193,8 @@ LCDS** (même serveur).
 | `DEPLOY_KEY` | oui | Clé **privée** complète, en-têtes compris |
 | `DEPLOY_KEY_PASS` | non | Passphrase de la clé |
 | `DEPLOY_FINGERPRINT` | non | Empreinte SHA256 de l'hôte (`ssh-keyscan <host> \| ssh-keygen -lf -`) |
-| `YOJIMO_TOKEN` | non | Veille des dépendances — **secret d'environnement**, un par environnement |
+| `YOJIMO_TOKEN` | non | Veille des dépendances (Yojimo), jeton généré sur la fiche du site — **secret d'environnement**, un par environnement |
+| `YOJIMO_URL` | non | Racine de Yojimo, sans `/api/inventory` — **variable** de dépôt de préférence, secret accepté |
 
 ## Première mise en service d'un environnement
 
