@@ -1,0 +1,74 @@
+@use '../basics/variables' as *;
+@use '../basics/mixins' as *;
+
+// Cookie banner and panel (module rapkalin-consent, tarteaucitron.js). The
+// library's stylesheet arrives after this one and is built on ids and
+// !important: hence the doubled id and the !important kept here.
+#tarteaucitronRoot#tarteaucitronRoot {
+  font-family: $font-text;
+
+  button {
+    font-family: inherit;
+  }
+
+  #tarteaucitronAlertBig {
+    box-sizing: border-box;
+    padding: 20px $gutter;
+    border: 0;
+    border-top: 3px solid $color-accent;
+    background: $color-white;
+    color: $color-ink;
+    line-height: $line-height-text;
+  }
+
+  #tarteaucitronDisclaimerAlert {
+    display: block;
+    max-width: $heading-max-width;
+    margin: 0 auto 14px;
+    color: $color-ink;
+    text-align: center;
+    font-size: $font-size-base !important;
+  }
+
+  // Same size and same weight for « Tout accepter » and « Tout refuser »:
+  // refusing must be as easy as accepting (CNIL).
+  .tarteaucitronAllow,
+  .tarteaucitronDeny,
+  #tarteaucitronSaveButton,
+  #tarteaucitronCloseAlert,
+  #tarteaucitronPrivacyUrl,
+  #tarteaucitronPrivacyUrlDialog {
+    box-sizing: border-box;
+    min-height: $touch-target;
+    margin: 4px;
+    padding: 0 20px;
+    border: 1px solid $color-ink;
+    border-radius: $radius-control;
+    background: $color-ink !important;
+    color: $color-white !important;
+    font-size: $font-size-sm !important;
+    font-weight: $font-weight-semibold;
+    opacity: 1;
+  }
+
+  #tarteaucitronCloseAlert,
+  #tarteaucitronPrivacyUrl,
+  #tarteaucitronPrivacyUrlDialog {
+    background: $color-white !important;
+    color: $color-ink !important;
+  }
+
+  // The box ticked for the current choice, drawn in black by the library.
+  .tarteaucitronCheck::before,
+  .tarteaucitronCross::before {
+    color: $color-white !important;
+  }
+
+  @include below($breakpoint-compact) {
+    #tarteaucitronAlertBig button {
+      display: block;
+      width: 100%;
+      margin: 8px 0 0;
+    }
+  }
+}

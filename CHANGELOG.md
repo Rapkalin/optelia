@@ -10,6 +10,19 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.8.0
+
+### Ajouté
+
+- **Bandeau de cookies et mesure d'audience** : *Réglages → Cookies* permet de
+  choisir Matomo ou Google Analytics 4. L'outil ne se charge que chez les
+  visiteurs qui acceptent, et refuser est aussi simple qu'accepter. « Gérer mes
+  cookies », en bas de chaque page, permet de changer d'avis. **Tant qu'aucun
+  outil n'est configuré, rien ne change** : ni bandeau, ni cookie.
+- **Politique de confidentialité** : la page, vide, reçoit un premier texte au
+  déploiement, avec son titre et son adresse en français et un lien en pied de
+  page. Une page déjà remplie n'est jamais modifiée.
+
 ## 5.7.2
 
 ### Modifié

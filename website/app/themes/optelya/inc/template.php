@@ -100,3 +100,12 @@ function optelya_header_attributes(): string
         esc_attr($background),
     );
 }
+
+/**
+ * « Gérer mes cookies » (module rapkalin-consent), empty while the site loads
+ * no tracker. The guard keeps the footer standing without the module.
+ */
+function optelya_consent_button(): string
+{
+    return function_exists('rapkalin_consent_button') ? rapkalin_consent_button('site-footer__consent') : '';
+}

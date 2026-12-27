@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e857df5c19adaf18273d328ef66a37f",
+    "content-hash": "3d5127f2100bf16944ff8015bbf46250",
     "packages": [
         {
             "name": "composer/installers",
@@ -560,6 +560,74 @@
                 "issues": "https://github.com/Rapkalin/rapkalin-cache/issues"
             },
             "time": "2026-11-06T21:55:33+00:00"
+        },
+        {
+            "name": "rapkalin/rapkalin-consent",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:Rapkalin/rapkalin-consent.git",
+                "reference": "1d2f5a5c190f22cdb4de5268a8990101aaf7e8e9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Rapkalin/rapkalin-consent/zipball/1d2f5a5c190f22cdb4de5268a8990101aaf7e8e9",
+                "reference": "1d2f5a5c190f22cdb4de5268a8990101aaf7e8e9",
+                "shasum": ""
+            },
+            "require": {
+                "composer/installers": "^2.3",
+                "oscarotero/env": "^2.1",
+                "php": ">=8.5"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+                "laravel/pint": "^1.32.1",
+                "pestphp/pest": "^5.3.5",
+                "php-stubs/wordpress-stubs": "^7.1",
+                "phpstan/phpstan": "^2.3.5",
+                "slevomat/coding-standard": "^8.31.3",
+                "squizlabs/php_codesniffer": "^4.0.4",
+                "szepeviktor/phpstan-wordpress": "^2.0.4"
+            },
+            "type": "wordpress-muplugin",
+            "scripts": {
+                "lint": [
+                    "pint --test"
+                ],
+                "lint:fix": [
+                    "pint"
+                ],
+                "types": [
+                    "phpcs -q"
+                ],
+                "stan": [
+                    "phpstan analyse --memory-limit=1G"
+                ],
+                "check": [
+                    "@lint",
+                    "@types",
+                    "@stan"
+                ],
+                "test": [
+                    "pest"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Rapkalin",
+                    "email": "raphael@rapkalin.fr"
+                }
+            ],
+            "description": "Cookie consent banner (bundled tarteaucitron.js) and audience measurement loaded only once allowed: Matomo or Google Analytics 4.",
+            "support": {
+                "source": "https://github.com/Rapkalin/rapkalin-consent/tree/1.0.0",
+                "issues": "https://github.com/Rapkalin/rapkalin-consent/issues"
+            },
+            "time": "2026-12-27T17:34:10+00:00"
         },
         {
             "name": "rapkalin/rapkalin-mail",

@@ -67,6 +67,17 @@
     }
   }
 
+  // Looks like the links next to it, but opens a panel: a button.
+  &__consent {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $color-on-ink-muted;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
   // Not in the mockup: the site version, required on every environment.
   &__version {
     margin-left: auto;

@@ -95,13 +95,15 @@ y est renommé `.htaccess.dist` (voir plus bas).
 
 `rapkalin-mail` (*Réglages → Email*, voir [`email.md`](email.md)),
 `rapkalin-security` (*Comptes → Connexions*, *Outils → Activité* et *Outils →
-Journal*, voir [`journal.md`](journal.md)) et `rapkalin-cache` (purge des
+Journal*, voir [`journal.md`](journal.md)), `rapkalin-consent` (*Réglages →
+Cookies*, voir [`cookies.md`](cookies.md)) et `rapkalin-cache` (purge des
 caches, voir [`cache.md`](cache.md)) sont des **paquets Composer**, chacun dans
 son dépôt GitHub **privé** (décision du 06/11/2026) :
 
 | Paquet | Dépôt |
 | --- | --- |
 | `rapkalin/rapkalin-cache` | <https://github.com/Rapkalin/rapkalin-cache> |
+| `rapkalin/rapkalin-consent` | <https://github.com/Rapkalin/rapkalin-consent> |
 | `rapkalin/rapkalin-mail` | <https://github.com/Rapkalin/rapkalin-mail> |
 | `rapkalin/rapkalin-security` | <https://github.com/Rapkalin/rapkalin-security> |
 
@@ -113,7 +115,7 @@ avec la release, comme le reste. Un mu-plugin n'a pas besoin d'être activé.
   `composer update rapkalin/<module>`, committer `composer.lock` et déployer.
   Plus rien à copier sur le serveur.
 - **Accès aux dépôts privés** : un jeton GitHub *fine-grained*, en **lecture
-  seule** (*Contents : Read-only*), limité aux trois dépôts, avec une date
+  seule** (*Contents : Read-only*), limité aux quatre dépôts, avec une date
   d'expiration.
   - **en CI** : secret de **dépôt** `COMPOSER_AUTH`, au format
     `{"github-oauth":{"github.com":"<jeton>"}}`. C'est le seul secret que reçoit

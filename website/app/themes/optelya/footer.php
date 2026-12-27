@@ -51,6 +51,8 @@ $address = optelya_option_text(OptelyaSetting::Address);
     <div class="site-footer__legal">
         <?php get_template_part('components/menu-links', null, ['location' => OptelyaMenuLocation::Legal, 'class' => 'site-footer__legal-links']); ?>
 
+        <?php echo optelya_consent_button(); ?>
+
         <?php if ($version !== '') : ?>
             <span class="site-footer__version">
                 <?php printf(

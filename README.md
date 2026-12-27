@@ -56,6 +56,7 @@ Composer, dans des dépôts GitHub **privés**. Avant le premier démarrage, cr�
 | Variables du `.env` : obligatoires, facultatives, locales | [`readme/variables-env.md`](readme/variables-env.md) |
 | Performance : audit Lighthouse, réglages de cache | [`readme/performance.md`](readme/performance.md) |
 | Cache de page et cache applicatif (module `rapkalin-cache`) | [`readme/cache.md`](readme/cache.md) |
+| Cookies et mesure d'audience (module `rapkalin-consent`) | [`readme/cookies.md`](readme/cookies.md) |
 | Accessibilité : audit RGAA, reste à faire avant la mise en ligne | [`readme/accessibilite.md`](readme/accessibilite.md) |
 | Référencement : titre, partage, sitemap, avant la mise en ligne | [`readme/seo.md`](readme/seo.md) |
 | Environnement Docker, commandes, dépannage | [`readme/docker.md`](readme/docker.md) |

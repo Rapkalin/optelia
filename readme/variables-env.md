@@ -29,6 +29,15 @@ règle dans *Contact → Configuration* (voir [`contact.md`](contact.md)).
 | --- | --- |
 | `LOGIN_SLUG` | Adresse de connexion personnalisée (ex. `acces-equipe-7` → `https://<site>/acces-equipe-7/`). L'adresse réelle et l'admin déconnecté répondent alors 404. **À garder secrète et à noter** : c'est la seule porte d'entrée. Vide : connexion standard. Recommandée sur un serveur, différente par environnement |
 
+## Cookies et mesure d'audience (module `rapkalin-consent`)
+
+| Variable | Rôle |
+| --- | --- |
+| `CONSENT_ENABLED` | Vide : bandeau et mesure actifs en **production seulement**, pour qu'une base de production importée ailleurs n'envoie pas de visites. `true` : actifs ici aussi, pour tester. `false` : coupés |
+
+L'outil et ses identifiants se règlent dans *Réglages → Cookies*, voir
+[`cookies.md`](cookies.md).
+
 ## E-mails sortants (module `rapkalin-mail`)
 
 | Variable | Rôle |

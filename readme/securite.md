@@ -77,8 +77,9 @@ Options`, que beaucoup de mutualisés refusent avec une erreur 500.
 ### CSP
 
 ```
-default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
-img-src 'self' data:; font-src 'self'; connect-src 'self';
+default-src 'self'; script-src 'self' https://*.googletagmanager.com;
+style-src 'self' 'unsafe-inline'; img-src 'self' data: <Google>;
+font-src 'self'; connect-src 'self' <Google>;
 frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
 ```
 
@@ -89,6 +90,8 @@ frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
   script inline) par une condition `expr=` de `Header`. La page de connexion
   porte quand même un `Content-Security-Policy: frame-ancestors 'self'` : il
   est posé par WordPress lui-même, pas par ce bloc.
+- **`<Google>`** = `https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com` :
+  Google Analytics, chargé après accord — voir [`cookies.md`](cookies.md).
 - **`font-src 'self'`** tient parce que les polices sont **hébergées sur le
   site** (`@fontsource`, compilées dans `dist/fonts/`). Aucune requête vers
   Google Fonts.
