@@ -107,10 +107,12 @@ enum OptelyaFlexibleBlock: string
     }
 
     /**
-     * Name in the menu: its category first, then the content it needs.
+     * Name in the menu: its category first, then the content it needs. The
+     * issues of an industry are plain cards elsewhere, named for what they do.
      */
     public function label(string $label): string
     {
+        $label = $this === self::Answers ? __('Cartes titre et texte (comme les enjeux d’une industrie)', 'optelya') : $label;
         $source = $this->source();
 
         return $this->category()->label() . ' · ' . $label . ($source !== null ? ' (' . mb_strtolower($source->singular()) . ')' : '');

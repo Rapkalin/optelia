@@ -918,6 +918,26 @@
                             ]
                         },
                         {
+                            "key": "field_optelya_references_preview_only",
+                            "label": "Visible seulement en prévisualisation",
+                            "name": "preview_only",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Activé : les visiteurs ne voient pas ce bloc, le reste de la page est en ligne. Il s’affiche par le bouton « Prévisualiser », pour qui peut modifier la page. Le désactiver puis mettre à jour la page met le bloc en ligne.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        },
+                        {
                             "key": "field_optelya_references_autoplay",
                             "label": "Défilement automatique",
                             "name": "autoplay",

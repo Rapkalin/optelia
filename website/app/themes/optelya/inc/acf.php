@@ -101,6 +101,20 @@ function optelya_paragraphs(mixed $value): array
     return array_values(array_filter(array_map('trim', (array) preg_split('/\R\s*\R/u', optelya_text($value))), static fn(string $paragraph): bool => $paragraph !== ''));
 }
 
+/**
+ * The items of a paragraph written as a list, each line starting with « - »;
+ * none when it is plain text.
+ *
+ * @return list<string>
+ */
+function optelya_list_items(string $paragraph): array
+{
+    $lines = array_map('trim', (array) preg_split('/\R/u', $paragraph));
+    $items = array_filter($lines, static fn(string $line): bool => str_starts_with($line, '- '));
+
+    return count($items) === count($lines) ? array_values(array_map(static fn(string $line): string => trim(substr($line, 2)), $items)) : [];
+}
+
 function optelya_sub_text(string $selector): string
 {
     return optelya_text(optelya_sub_field($selector));

@@ -140,7 +140,8 @@
 .prose {
   max-width: 46em;
 
-  p {
+  p,
+  ul {
     margin: 0 0 1em;
     font-size: $font-size-lg;
     line-height: 1.6;
@@ -148,6 +149,10 @@
     &:last-child {
       margin-bottom: 0;
     }
+  }
+
+  ul {
+    padding-left: 1.25em;
   }
 }
 

@@ -15,6 +15,10 @@ $card-footer-gap: 10px;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, $card-min-width), 1fr));
   }
 
+  &--pairs {
+    @include auto-grid($card-pair-min-width);
+  }
+
   // Body and footer share the rows of the grid: on one line of cards, every
   // footer (its divider, then its link) starts at the same height.
   > .card:has(> .card__footer) {
@@ -83,9 +87,15 @@ $card-footer-gap: 10px;
   }
 
   &__text {
+    @include stack(0.75em);
     font-size: $font-size-base;
     line-height: $line-height-text;
     color: $color-text-muted;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25em;
   }
 
   &__footer {

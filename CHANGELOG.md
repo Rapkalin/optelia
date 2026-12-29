@@ -10,6 +10,29 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.9.0
+
+### Ajouté
+
+- **Mentions légales** : la page est créée et publiée avec le texte d'Optelya.
+- **Page Services** : préremplie avec les textes d'Optelya (quatre services en
+  cartes, les études proposées, la méthode, « Parler à un expert »). Elle garde
+  son statut, ou naît en brouillon ; une page qui a déjà des blocs n'est jamais
+  modifiée.
+- **Références de l'accueil** : une case « Visible seulement en
+  prévisualisation » masque le bloc aux visiteurs sans toucher au reste de la
+  page ; « Prévisualiser » le montre à qui peut modifier la page.
+- **Listes** : dans un bloc Texte ou une carte, des lignes qui commencent par
+  « - » forment une liste.
+
+### Modifié
+
+- **Politique de confidentialité** : le texte d'Optelya remplace le premier
+  texte. Les deux pages légales sont liées en bas de chaque page.
+- **Pages flexibles** : le bloc « Vos enjeux, nos réponses » s'appelle « Cartes
+  titre et texte », pour le trouver sur une page Services.
+- **Cartes** : les paragraphes d'un texte long sont conservés.
+
 ## 5.8.0
 
 ### Ajouté

@@ -70,7 +70,8 @@ it('asks for a content exactly on the blocks whose template reads one', function
 
 it('names a block after its category, and the content it needs', function (): void {
     expect(OptelyaFlexibleBlock::Proofs->label('Preuves'))->toBe('Preuves · Preuves (solution)')
-        ->and(OptelyaFlexibleBlock::Text->label('Texte'))->toBe('Textes et médias · Texte');
+        ->and(OptelyaFlexibleBlock::Text->label('Texte'))->toBe('Textes et médias · Texte')
+        ->and(OptelyaFlexibleBlock::Answers->label('Vos enjeux, nos réponses'))->toBe('Arguments · Cartes titre et texte (comme les enjeux d’une industrie)');
 });
 
 it('shows its field group on flexible pages only, without the editor', function (): void {

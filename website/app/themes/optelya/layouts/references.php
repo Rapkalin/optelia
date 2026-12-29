@@ -12,6 +12,10 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+if (optelya_sub_field('preview_only') && ! optelya_is_content_preview()) {
+    return;
+}
+
 $title = optelya_sub_text('title');
 $logos = array_values(array_filter(array_map(static fn(array $row): array => [
     'image_id' => optelya_attachment_id($row['image'] ?? null),

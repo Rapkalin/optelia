@@ -510,7 +510,7 @@
                             "name": "text",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Une ligne vide sépare deux paragraphes.",
+                            "instructions": "Une ligne vide sépare deux paragraphes. Des lignes qui commencent par « - » forment une liste.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -560,7 +560,7 @@
                             "name": "text",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Une ligne vide sépare deux paragraphes.",
+                            "instructions": "Une ligne vide sépare deux paragraphes. Des lignes qui commencent par « - » forment une liste.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {

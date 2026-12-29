@@ -34,7 +34,7 @@ $sectionClass = $context['section_class'];
     <section class="<?php echo esc_attr($sectionClass()); ?>">
         <div class="section__inner">
             <?php get_template_part('components/section-heading', null, optelya_block_heading($context)); ?>
-            <?php get_template_part('components/card-grid', null, ['cards' => $answers]); ?>
+            <?php get_template_part('components/card-grid', null, ['cards' => $answers, 'pairs' => count($answers) === 4]); ?>
         </div>
     </section>
 <?php endif; ?>

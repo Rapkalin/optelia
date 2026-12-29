@@ -41,7 +41,7 @@ deux surfaces de saisie, c'est la garantie d'en remplir une mauvaise.
 | **Enjeux et secteurs** | Titre, intro, cartes (icône, titre, texte, logiciels, lien), phrase d'aide, pastilles de secteur |
 | **Résultats chiffrés** | Titre, intro, lien « toutes les études », cartes chiffrées |
 | **Apports par lecteur** | Titre, panneaux (lecteur, fond sombre, apports) |
-| **Références (logos)** | Titre, intro, logos (image et nom de l'entreprise, lu par les lecteurs d'écran ; pas cliquables), défilement automatique activé ou non |
+| **Références (logos)** | Titre, intro, logos (image et nom de l'entreprise, lu par les lecteurs d'écran ; pas cliquables), défilement automatique activé ou non, **visible seulement en prévisualisation** (5.9.0 : bloc masqué aux visiteurs, le reste de la page en ligne) |
 | **Contact** | Titre, intro, étapes, mention sous le formulaire |
 
 **Chaque section ne peut figurer qu'une fois** (`max: 1`) : elle porte l'ancre
@@ -344,7 +344,7 @@ les mêmes champs, rangés en 5 catégories que porte leur nom :
 | Catégorie | Blocs |
 | --- | --- |
 | Textes et médias | Texte · Image et texte · Vidéos · Carrousel d'images · Démonstration · Le regard d'Optelya |
-| Arguments | Enjeux et industries · Bénéfices · Apports par lecteur · Ce qu'Optelya ajoute · Vos enjeux, nos réponses · Problème, solution, résultat · Détails techniques |
+| Arguments | Enjeux et industries · Bénéfices · Apports par lecteur · Ce qu'Optelya ajoute · **Cartes titre et texte** (le bloc « Vos enjeux, nos réponses » d'une industrie) · Problème, solution, résultat · Détails techniques |
 | Preuves | Résultats chiffrés · Références (logos) · Preuves · Études chiffrées · Chiffres de l'industrie · Études et vidéo · À lire aussi · Étude complète (PDF) |
 | Catalogue | Outils · Autres solutions de l'éditeur |
 | Contact | Contact |
@@ -360,6 +360,11 @@ les mêmes champs, rangés en 5 catégories que porte leur nom :
 - **Avec un bloc Contact**, le bouton « Parler à un expert » de l'en-tête mène
   au formulaire de la page.
 - Les blocs repris de l'accueil gardent leur fond ; les autres alternent seuls.
+- **Des sous-blocs côte à côte** (page Services) : bloc « Cartes titre et
+  texte », une ligne par carte, autant que voulu ; logiciels et étude restent
+  facultatifs.
+- **Texte long** (blocs Texte, Image et texte, et cartes) : une ligne vide
+  sépare deux paragraphes, des lignes commençant par « - » forment une liste.
 
 ### Référencement et partage d'une page
 
