@@ -67,7 +67,7 @@ require_once __DIR__ . '/inc/registration-test-mail.php';
 require_once __DIR__ . '/inc/personal-data.php';
 require_once __DIR__ . '/inc/system-pages.php';
 require_once __DIR__ . '/inc/seed.php';
-require_once __DIR__ . '/inc/seed-pages.php';
+require_once __DIR__ . '/inc/seed-services.php';
 require_once __DIR__ . '/inc/seed-catalog-data.php';
 require_once __DIR__ . '/inc/seed-catalog-pages-data.php';
 require_once __DIR__ . '/inc/seed-catalog.php';

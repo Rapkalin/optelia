@@ -10,6 +10,14 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.9.1
+
+### Ajouté
+
+- **Page Services, proposition** : un brouillon « Services – proposition » montre
+  la mise en page demandée, avec quatre cartes comme sur les pages Industries. La
+  page Services déjà créée n'est pas modifiée.
+
 ## 5.9.0
 
 ### Ajouté
