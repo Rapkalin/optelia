@@ -56,9 +56,10 @@ function drag(track) {
 }
 
 // A loop: the items are followed by a copy hidden from screen readers, and the
-// row jumps back by one set when it reaches the copy. It stops while hovered,
-// focused, dragged, for a moment after the visitor scrolls, and for good with
-// the pause button (RGAA 13.8).
+// row jumps back by one set when it reaches the copy. It stops while the row
+// itself (not its buttons: play must restart at once) is hovered, focused by
+// keyboard or dragged, for a moment after the visitor scrolls, and for good
+// with the pause button (RGAA 13.8).
 function autoplay(scroller, track) {
     if (track.scrollWidth <= track.clientWidth) {
         return;
@@ -74,7 +75,7 @@ function autoplay(scroller, track) {
 
     const loop = track.children[items.length].offsetLeft - items[0].offsetLeft;
     const pause = scroller.querySelector('[data-pause]');
-    const state = { paused: false, hovered: false, focused: false, holdUntil: 0 };
+    const state = { paused: false, hovered: false, holdUntil: 0 };
     let position = track.scrollLeft;
     let last = performance.now();
 
@@ -87,15 +88,14 @@ function autoplay(scroller, track) {
     pause.hidden = false;
     pause.addEventListener('click', () => {
         state.paused = !state.paused;
+        state.holdUntil = 0;
         pause.setAttribute('aria-pressed', String(state.paused));
         pause.setAttribute('aria-label', state.paused ? labels.play : labels.stop);
         pause.firstElementChild.textContent = state.paused ? '▶︎' : '❚❚';
     });
 
-    scroller.addEventListener('mouseenter', () => { state.hovered = true; });
-    scroller.addEventListener('mouseleave', () => { state.hovered = false; });
-    scroller.addEventListener('focusin', () => { state.focused = true; });
-    scroller.addEventListener('focusout', () => { state.focused = false; });
+    track.addEventListener('pointerenter', () => { state.hovered = true; });
+    track.addEventListener('pointerleave', () => { state.hovered = false; });
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => track.addEventListener(type, hold, { passive: true }));
     scroller.querySelectorAll('[data-dir]').forEach((button) => button.addEventListener('click', hold));
 
@@ -108,7 +108,7 @@ function autoplay(scroller, track) {
             position = track.scrollLeft;
         }
 
-        if (!state.paused && !state.hovered && !state.focused && !track.classList.contains('is-dragging') && now > state.holdUntil) {
+        if (!state.paused && !state.hovered && !track.matches(':focus-visible') && !track.classList.contains('is-dragging') && now > state.holdUntil) {
             position += (SPEED * elapsed) / 1000;
 
             if (position >= loop) {

@@ -72,9 +72,9 @@ ou WebP (WordPress refuse le SVG, qui peut contenir du script). Le visiteur la
 fait toujours défiler lui-même : flèches, glisser à la souris, doigt, clavier
 (flèches gauche et droite une fois la rangée sélectionnée). **Défilement
 automatique** coché : la rangée avance seule, en boucle (les logos sont suivis
-d'une copie masquée aux lecteurs d'écran), et s'arrête au survol, au focus
-clavier, quelques secondes après une manipulation, et avec le bouton pause
-(RGAA 13.8). Jamais pour le visiteur qui a demandé moins d'animations, ni
+d'une copie masquée aux lecteurs d'écran), et s'arrête au survol des logos,
+au focus clavier sur la rangée, quelques secondes après une manipulation, et
+avec le bouton pause (RGAA 13.8) ; le bouton lecture la relance aussitôt. Jamais pour le visiteur qui a demandé moins d'animations, ni
 quand tous les logos tiennent à l'écran. Code : `components/scroller.php`,
 `assets/scripts/scroller.js`.
 

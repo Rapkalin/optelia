@@ -10,6 +10,14 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.9.2
+
+### Corrigé
+
+- **Logos des références** : le bouton lecture relance le défilement tout de
+  suite, à chaque fois. Il ne s'arrête plus au survol des boutons, seulement au
+  survol des logos.
+
 ## 5.9.1
 
 ### Ajouté
