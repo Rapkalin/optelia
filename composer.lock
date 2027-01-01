@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "619438a276352fd08e4fe4d2560fab84",
+    "content-hash": "b77e605ebcf60e7dbbe50d45b24ca65f",
     "packages": [
         {
             "name": "composer/installers",
@@ -563,16 +563,16 @@
         },
         {
             "name": "rapkalin/rapkalin-consent",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:Rapkalin/rapkalin-consent.git",
-                "reference": "1d2f5a5c190f22cdb4de5268a8990101aaf7e8e9"
+                "reference": "5ab18db844d9dc6147306c2da235fdf69e1516bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Rapkalin/rapkalin-consent/zipball/1d2f5a5c190f22cdb4de5268a8990101aaf7e8e9",
-                "reference": "1d2f5a5c190f22cdb4de5268a8990101aaf7e8e9",
+                "url": "https://api.github.com/repos/Rapkalin/rapkalin-consent/zipball/5ab18db844d9dc6147306c2da235fdf69e1516bc",
+                "reference": "5ab18db844d9dc6147306c2da235fdf69e1516bc",
                 "shasum": ""
             },
             "require": {
@@ -624,10 +624,10 @@
             ],
             "description": "Cookie consent banner (bundled tarteaucitron.js) and audience measurement loaded only once allowed: Matomo or Google Analytics 4.",
             "support": {
-                "source": "https://github.com/Rapkalin/rapkalin-consent/tree/1.0.0",
+                "source": "https://github.com/Rapkalin/rapkalin-consent/tree/1.0.1",
                 "issues": "https://github.com/Rapkalin/rapkalin-consent/issues"
             },
-            "time": "2026-12-27T17:34:10+00:00"
+            "time": "2027-01-01T17:54:21+00:00"
         },
         {
             "name": "rapkalin/rapkalin-mail",

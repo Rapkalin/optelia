@@ -10,6 +10,21 @@ elle que le pied de page du site affiche, via `optelya_site_version()`.
 Versions `0.x` : développement initial, avant la mise en ligne. La `1.0.0`
 marque la mise en production, le 09/11/2026.
 
+## 5.9.3
+
+### Corrigé
+
+- **Cookies de Google Analytics** : ils expirent six mois après la dernière
+  visite, comme le choix du visiteur. Ils duraient 400 jours, plus que les 13 mois annoncés
+  dans la politique de confidentialité.
+- **Retrait de l'accord** : plus rien ne part vers Google, même en quittant la
+  page où le visiteur change d'avis.
+
+### Supprimé
+
+- **Page Services, proposition** : le site ne recrée plus ce brouillon s'il est
+  supprimé. Les pages existantes ne changent pas.
+
 ## 5.9.2
 
 ### Corrigé
